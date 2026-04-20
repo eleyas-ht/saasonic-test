@@ -1,0 +1,88 @@
+---
+import { Image } from 'astro:assets';
+import type { HeroData } from '../../lib/types';
+import { image } from '../../lib/images';
+
+interface Props {
+  hero: HeroData;
+}
+
+const { hero } = Astro.props;
+
+const shapeOne = image('breadcrumb-shape-one.svg');
+const dottedShape = image('dotted-shape.svg');
+const dottedShapeTwo = image('dotted-shape-two.svg');
+const rectangleShape = image('rectangle-shape.svg');
+---
+
+<section class="relative flex flex-col justify-center overflow-hidden bg-surface min-h-[536px] pt-24">
+
+  <!-- 10 vertical line shapes -->
+  <div class="pointer-events-none absolute inset-0 flex max-w-[1610px] w-full justify-between mx-auto">
+    {Array.from({ length: 10 }).map(() => (
+      <div class="h-full w-px bg-[#4d5761]/8" />
+    ))}
+  </div>
+
+  <!-- Main content -->
+  <div class="container-main relative z-[5] py-16">
+    <div class="flex flex-col items-center gap-6">
+
+      {hero.eyebrow && (
+        <span
+          data-reveal
+          class="inline-flex rounded-full border border-black/5 bg-white px-4 py-2 text-xs font-semibold uppercase tracking-[0.24em] text-primary transition duration-700 translate-y-6 opacity-0 scale-[0.98]"
+        >
+          {hero.eyebrow}
+        </span>
+      )}
+
+      <div class="max-w-[790px] text-center">
+        <h1
+          data-reveal
+          class="text-balance text-5xl font-bold leading-[1.1] text-secondary transition duration-700 translate-y-6 opacity-0 scale-[0.98] md:text-[56px]"
+        >
+          <Fragment set:html={hero.title} />
+        </h1>
+      </div>
+
+      {hero.description && (
+        <div class="max-w-[650px] text-center">
+          <p
+            data-reveal
+            class="text-lg leading-8 text-paragraph transition delay-100 duration-700 translate-y-6 opacity-0 scale-[0.98]"
+          >
+            {hero.description}
+          </p>
+        </div>
+      )}
+
+      {hero.primaryCta && (
+        <div data-reveal class="mt-4 transition delay-150 duration-700 translate-y-6 opacity-0 scale-[0.98]">
+          <a
+            href={hero.primaryCta.href}
+            class="inline-flex h-12 min-w-[180px] items-center justify-center gap-2 rounded-full bg-primary px-6 text-base font-medium text-white transition-shadow duration-300 hover:shadow-[0_8px_24px_rgba(255,118,89,0.4)]"
+          >
+            {hero.primaryCta.label}
+          </a>
+        </div>
+      )}
+
+    </div>
+  </div>
+
+  <!-- Decorative shape container -->
+  <div class="pointer-events-none absolute inset-0 overflow-hidden">
+    <div class="relative h-full max-w-[960px] mx-auto">
+      <Image src={shapeOne} alt="" class="absolute bottom-[62px] left-0" loading="lazy" />
+      <Image src={dottedShape} alt="" class="absolute top-[145px] left-[168px]" loading="lazy" />
+      <Image src={dottedShapeTwo} alt="" class="absolute top-[145px] right-[168px]" loading="lazy" />
+      <Image src={rectangleShape} alt="" class="absolute -bottom-7 right-[50px]" loading="lazy" />
+      <!-- Red blurry circle -->
+      <div class="absolute -bottom-[140px] left-0 h-[357px] w-[357px] rounded-full bg-[#ff76591a] blur-[86px]" />
+      <!-- Green blurry circle -->
+      <div class="absolute -bottom-[135px] right-7 h-[345px] w-[345px] rounded-full bg-[#01735866] opacity-[0.13] blur-[85px]" />
+    </div>
+  </div>
+
+</section>
