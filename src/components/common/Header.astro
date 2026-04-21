@@ -1,0 +1,454 @@
+---
+import { Image } from 'astro:assets';
+import { image } from '../../lib/images';
+import type { NavGroup } from '../../lib/types';
+
+interface Props {
+  theme?: 'light' | 'dark';
+  transparent?: boolean;
+  nav: NavGroup[];
+}
+
+const { theme = 'light', transparent = false, nav } = Astro.props;
+
+const dark = theme === 'dark';
+const lightLogo = image('brand-logo.png');
+const darkLogo = image('brand-logo-white.png');
+const arrowIcon = image('primary-arrow-right.svg');
+
+// Header wrapper — always fixed for smart sticky behaviour
+const headerClass = transparent
+  ? 'fixed inset-x-0 top-0 z-[999]'
+  : dark
+    ? 'fixed inset-x-0 top-0 z-[999] w-full bg-secondary'
+    : 'fixed inset-x-0 top-0 z-[999] w-full';
+
+// Use white logo for dark theme or transparent overlay on dark hero
+const useDarkLogo = dark;
+
+// Nav text colour — driven by theme only, not by transparent position
+const navTextClass = dark ? 'text-white' : 'text-secondary';
+---
+
+<header class={headerClass} data-sticky-header data-transparent={String(transparent)} data-theme={theme}>
+  <div class="container-main">
+    <div class="flex items-center justify-between gap-10 py-6 xl:gap-[134px]">
+
+      <!-- Logo -->
+      <a href="/" class="navbar-brand flex-none" aria-label="SaaSonic home">
+        <Image
+          src={useDarkLogo ? darkLogo : lightLogo}
+          alt="SaaSonic"
+          class="h-auto"
+          loading="eager"
+        />
+      </a>
+
+      <!-- Desktop nav + CTA (hidden below lg) -->
+      <div class="hidden lg:flex flex-1 items-center justify-between">
+
+        <!-- Nav items -->
+        <ul class="flex items-center m-0 p-0 list-none">
+          {nav.map((group) => (
+            <li class="nav-item relative">
+
+              {/* ── Plain link ── */}
+              {!group.links && !group.mega && group.href && (
+                <div class="nav-link-wrap relative inline-block">
+                  <a
+                    href={group.href}
+                    class:list={[
+                      'nav-link block px-[10px] xl:px-[14px] py-[4px] text-[16px] xl:text-[18px] font-medium tracking-[-0.16px] transition-colors duration-300 hover:text-primary no-underline',
+                      navTextClass
+                    ]}
+                  >
+                    {group.label}
+                  </a>
+                  {/* Indicator — hidden by default, shown on hover via CSS */}
+                  <div class="nav-indicator absolute bottom-[-2px] left-0 right-0 mx-auto h-1 w-[11px] rounded-full bg-primary"></div>
+                </div>
+              )}
+
+              {/* ── Regular dropdown ── */}
+              {group.links && !group.mega && (
+                <div class="nav-link-wrap relative inline-block">
+                  <button
+                    type="button"
+                    class:list={[
+                      'flex items-center gap-[10px] px-[10px] xl:px-[14px] py-[4px] text-[16px] xl:text-[18px] font-medium tracking-[-0.16px] transition-colors duration-300 hover:text-primary border-0 bg-transparent cursor-pointer',
+                      navTextClass
+                    ]}
+                  >
+                    {group.label}
+                    <span class="w-icon-dropdown-toggle text-[18px] leading-none" aria-hidden="true"></span>
+                  </button>
+                  {/* Indicator — shifted right accounts for chevron; hover-only via CSS */}
+                  <div class="nav-indicator absolute bottom-[-2px] left-0 right-[20px] mx-auto h-1 w-[11px] rounded-full bg-primary"></div>
+
+                  {/* Dropdown panel wrapper — covers the 20 px gap so hover stays live */}
+                  <div class="nav-dropdown-panel absolute left-0 top-full z-30 pt-5">
+                    <div class="min-w-[180px] rounded-lg border border-primary bg-white overflow-hidden shadow-[0_4px_16px_rgba(255,118,89,0.3)]">
+                      <div class="px-6 py-[14px]">
+                        {group.links.map((link) => (
+                          <a
+                            href={link.href}
+                            class="nav-dropdown-link flex items-center gap-3 py-1 text-base font-medium text-secondary hover:text-primary transition-colors duration-[400ms] no-underline"
+                          >
+                            <span class="dropdown-bar block h-1 rounded-[10px] bg-primary flex-none"></span>
+                            <span class="link-text">{link.label}</span>
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* ── Mega menu ── */}
+              {group.mega && (
+                <div class="nav-link-wrap relative inline-block">
+                  <button
+                    type="button"
+                    class:list={[
+                      'flex items-center gap-[10px] px-[10px] xl:px-[14px] py-[4px] text-[16px] xl:text-[18px] font-medium tracking-[-0.16px] transition-colors duration-300 hover:text-primary border-0 bg-transparent cursor-pointer',
+                      navTextClass
+                    ]}
+                  >
+                    {group.label}
+                    <span class="w-icon-dropdown-toggle text-[18px] leading-none" aria-hidden="true"></span>
+                  </button>
+                  <div class="nav-indicator absolute bottom-[-2px] left-0 right-[20px] mx-auto h-1 w-[11px] rounded-full bg-primary"></div>
+
+                  {/* Mega menu panel wrapper */}
+                  <div class="nav-dropdown-panel absolute left-0 top-full z-30 pt-5">
+                    <div class="rounded-lg border border-primary bg-white overflow-hidden shadow-[0_4px_16px_rgba(255,118,89,0.3)] -translate-x-[400px] xl:-translate-x-[300px]" style="min-width:700px">
+                      <div class="flex gap-5 justify-around px-10 py-[35px]">
+                        {group.mega.map((col) => (
+                          <div class="min-w-[190px] xl:min-w-[210px]">
+                            {col.sections.map((section, si) => (
+                              <>
+                                <div class:list={['text-secondary font-medium text-2xl leading-[1.2] mb-4', si > 0 && 'mt-4']}>
+                                  {section.heading}
+                                </div>
+                                {section.links.map((link) => (
+                                  <a
+                                    href={link.href}
+                                    class="nav-dropdown-link flex items-center gap-3 py-1 text-base font-medium text-secondary hover:text-primary transition-colors duration-[400ms] no-underline"
+                                  >
+                                    <span class="dropdown-bar block h-1 rounded-[10px] bg-primary flex-none"></span>
+                                    <span class="link-text">{link.label}</span>
+                                  </a>
+                                ))}
+                              </>
+                            ))}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+            </li>
+          ))}
+        </ul>
+
+        <!-- CTA Button (.nav-menu-button equivalent) -->
+        <a
+          href="/pricing"
+          class="nav-cta-btn flex items-center justify-center gap-2 min-w-[100px] min-h-[48px] xl:min-h-[55px] px-6 py-3 rounded-full border border-primary text-primary font-medium text-[16px] xl:text-[18px] leading-[1.4] no-underline overflow-hidden"
+        >
+          <span class="btn-text">Get started</span>
+          <img src={arrowIcon.src} alt="" class="btn-arrow w-4 h-4 flex-none" aria-hidden="true" />
+        </a>
+      </div>
+
+      <!-- Mobile hamburger (visible below lg) -->
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        class:list={[
+          'inline-flex items-center justify-center p-3 rounded-[5px] lg:hidden',
+          dark ? 'bg-primary text-white' : 'bg-secondary text-white'
+        ]}
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+        aria-label="Open navigation menu"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+
+    </div>
+  </div><!-- /container-main -->
+</header>
+
+<!-- ─────────────────────────────────────────────────────────────
+     Mobile Drawer (outside header so it can cover the full page)
+     ───────────────────────────────────────────────────────────── -->
+<div
+  id="mobile-drawer"
+  class="fixed inset-0 z-[999] pointer-events-none"
+  aria-hidden="true"
+>
+  <!-- Overlay -->
+  <div id="drawer-overlay" class="absolute inset-0 bg-black/50 opacity-0 transition-opacity duration-300"></div>
+
+  <!-- Slide-in panel -->
+  <nav
+    id="drawer-panel"
+    class="absolute top-0 left-0 flex h-full w-[300px] flex-col overflow-auto bg-white px-5 pb-10 pt-[30px] -translate-x-full transition-transform duration-300"
+    style="max-width:300px"
+    aria-label="Mobile navigation"
+  >
+    <!-- Mobile logo -->
+    <div class="mb-5 flex items-center justify-between">
+      <a href="/" aria-label="SaaSonic home">
+        <Image src={lightLogo} alt="SaaSonic" class="h-auto" loading="lazy" />
+      </a>
+      <button
+        id="drawer-close"
+        type="button"
+        class="inline-flex items-center justify-center p-2 rounded-[5px] bg-secondary text-white"
+        aria-label="Close navigation menu"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile nav list -->
+    <ul class="flex flex-col gap-[10px] flex-1 m-0 p-0 list-none">
+      {nav.map((group) => (
+        <li>
+          {!group.links && !group.mega && group.href ? (
+            <a
+              href={group.href}
+              class="block px-[10px] py-1 text-base font-semibold text-secondary hover:text-primary transition-colors duration-300 no-underline"
+            >
+              {group.label}
+            </a>
+
+          ) : group.links ? (
+            <details class="group/mob">
+              <summary class="flex cursor-pointer list-none items-center justify-between px-[10px] py-1 text-base font-semibold text-secondary hover:text-primary transition-colors duration-300">
+                <span>{group.label}</span>
+                <svg class="w-3 h-3 flex-none transition-transform duration-200 group-open/mob:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                </svg>
+              </summary>
+              <div class="mt-[10px] rounded-lg border border-primary bg-white overflow-auto max-h-[300px] shadow-[0_4px_16px_rgba(255,118,89,0.3)]">
+                <div class="p-5">
+                  {group.links.map((link) => (
+                    <a href={link.href} class="block py-1 text-base font-medium text-secondary hover:text-primary transition-colors duration-300 no-underline">
+                      {link.label}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </details>
+
+          ) : group.mega ? (
+            <details class="group/mob">
+              <summary class="flex cursor-pointer list-none items-center justify-between px-[10px] py-1 text-base font-semibold text-secondary hover:text-primary transition-colors duration-300">
+                <span>{group.label}</span>
+                <svg class="w-3 h-3 flex-none transition-transform duration-200 group-open/mob:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                </svg>
+              </summary>
+              <div class="mt-[10px] rounded-lg border border-primary bg-white overflow-auto max-h-[300px] shadow-[0_4px_16px_rgba(255,118,89,0.3)]">
+                <div class="flex flex-col gap-4 p-5">
+                  {group.mega.map((col) =>
+                    col.sections.map((section, si) => (
+                      <div class:list={[si > 0 && 'mt-2']}>
+                        <div class="mb-2 text-[22px] font-medium leading-[1.2] text-secondary">{section.heading}</div>
+                        {section.links.map((link) => (
+                          <a href={link.href} class="block py-1 text-base font-medium text-secondary hover:text-primary transition-colors duration-300 no-underline">
+                            {link.label}
+                          </a>
+                        ))}
+                      </div>
+                    ))
+                  )}
+                </div>
+              </div>
+            </details>
+
+          ) : null}
+        </li>
+      ))}
+    </ul>
+
+    <!-- Mobile CTA -->
+    <a
+      href="/pricing"
+      class="mt-[30px] flex min-h-[48px] items-center justify-center rounded-full border border-primary px-5 py-4 text-base font-medium text-primary no-underline"
+    >
+      Get started
+    </a>
+  </nav>
+</div>
+
+<style>
+  /* ── Smart sticky: GPU-accelerated slide + background transitions ─
+     will-change promotes the element to its own compositor layer so
+     the transform animates entirely on the GPU with no layout work.
+  ─────────────────────────────────────────────────────────────── */
+  [data-sticky-header] {
+    will-change: transform;
+    transition:
+      transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+      background-color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+  /* JS toggles this class — defined here so it's always in the bundle */
+  [data-sticky-header].header-hidden {
+    transform: translateY(-100%);
+  }
+
+  /* Scrolled state applied by JS (.is-scrolled) — transparent headers only */
+  [data-sticky-header][data-transparent="true"][data-theme="dark"].is-scrolled {
+    background-color: #020315; /* --color-secondary */
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+  }
+  [data-sticky-header][data-transparent="true"][data-theme="light"].is-scrolled,
+  [data-sticky-header][data-transparent="false"][data-theme="light"].is-scrolled {
+    background-color: #ffffff;
+    box-shadow: 0 13px 48px rgba(2, 3, 21, 0.06);
+  }
+
+  /* ── Nav Hover Indicator (11 × 4 px orange pill) ────────────────
+     Hidden by default; fades in when the trigger is hovered.
+     Positioned absolute so it never causes layout shift.
+  ─────────────────────────────────────────────────────────────── */
+  .nav-indicator {
+    opacity: 0;
+    transition: opacity 200ms ease;
+  }
+  .nav-link-wrap:hover .nav-indicator {
+    opacity: 1;
+  }
+
+  /* ── Desktop Dropdown Show / Hide ──────────────────────────────
+     The wrapper div (.nav-dropdown-panel) starts at top-full and
+     has pt-5 (20 px), forming an invisible "bridge" so the mouse
+     can travel from the trigger button into the dropdown box
+     without losing hover. Visibility is delayed on close so the
+     mouse has ~150 ms to reach the panel.
+  ─────────────────────────────────────────────────────────────── */
+  .nav-dropdown-panel {
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 200ms ease 0ms, visibility 0ms linear 200ms;
+  }
+  .nav-item:hover .nav-dropdown-panel {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 200ms ease 0ms, visibility 0ms linear 0ms;
+  }
+
+  /* ── Dropdown Link Slide-in Animation ───────────────────────── */
+  .dropdown-bar {
+    width: 0;
+    opacity: 0;
+    transform: translateX(-12px);
+    transition: width 400ms ease, opacity 400ms ease, transform 400ms ease;
+  }
+  .nav-dropdown-link:hover .dropdown-bar {
+    width: 26px;
+    opacity: 1;
+    transform: translateX(0);
+  }
+  .link-text {
+    transform: translateX(-12px);
+    transition: transform 400ms ease;
+  }
+  .nav-dropdown-link:hover .link-text {
+    transform: translateX(0);
+  }
+
+  /* ── CTA Button Arrow Animation ─────────────────────────────── */
+  .btn-text {
+    transform: translateX(12px);
+    transition: transform 300ms ease;
+  }
+  .nav-cta-btn:hover .btn-text {
+    transform: translateX(0);
+  }
+  .btn-arrow {
+    transform: translateX(-24px);
+    opacity: 0;
+    transition: transform 300ms ease, opacity 300ms ease;
+  }
+  .nav-cta-btn:hover .btn-arrow {
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  /* ── Navbar brand (logo link) ───────────────────────────────── */
+  .navbar-brand {
+    flex: none;
+  }
+  @media screen and (max-width: 767px) {
+    .navbar-brand {
+      padding-left: 0;
+    }
+  }
+  @media screen and (max-width: 479px) {
+    .navbar-brand {
+      max-width: 160px;
+    }
+  }
+
+  /* ── Mobile drawer: narrow screens ─────────────────────────── */
+  @media (max-width: 479px) {
+    #drawer-panel {
+      width: 280px;
+      max-width: 280px;
+    }
+  }
+</style>
+
+<script>
+  const toggle   = document.getElementById('mobile-menu-toggle') as HTMLButtonElement | null;
+  const drawer   = document.getElementById('mobile-drawer')      as HTMLElement | null;
+  const panel    = document.getElementById('drawer-panel')       as HTMLElement | null;
+  const overlay  = document.getElementById('drawer-overlay')     as HTMLElement | null;
+  const closeBtn = document.getElementById('drawer-close')       as HTMLButtonElement | null;
+
+  function openDrawer(): void {
+    if (!drawer || !panel || !overlay) return;
+    drawer.classList.remove('pointer-events-none');
+    drawer.setAttribute('aria-hidden', 'false');
+    overlay.classList.remove('opacity-0');
+    panel.classList.remove('-translate-x-full');
+    toggle?.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeDrawer(): void {
+    if (!drawer || !panel || !overlay) return;
+    overlay.classList.add('opacity-0');
+    panel.classList.add('-translate-x-full');
+    toggle?.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+    window.setTimeout(() => {
+      drawer.classList.add('pointer-events-none');
+      drawer.setAttribute('aria-hidden', 'true');
+    }, 300);
+  }
+
+  toggle?.addEventListener('click', openDrawer);
+  overlay?.addEventListener('click', closeDrawer);
+  closeBtn?.addEventListener('click', closeDrawer);
+
+  document.addEventListener('keydown', (e: KeyboardEvent) => {
+    if (e.key === 'Escape') closeDrawer();
+  });
+</script>

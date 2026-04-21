@@ -1,0 +1,155 @@
+---
+import { image } from '../../lib/images';
+
+interface Props {
+  title: string;
+  description?: string;
+  primaryCta: { label: string; href: string };
+  secondaryCta?: { label: string; href: string };
+}
+
+const { title, primaryCta, secondaryCta } = Astro.props;
+
+const dottedShapeTwo  = image('dotted-shape-two.svg');
+const rectangleShape  = image('rectangle-shape.svg');
+const arrowOutline    = image('primary-arrow-right.svg');
+const arrowWhite      = image('arrow-right.svg');
+---
+
+<!--
+  cta-section
+  Outer section: bg-surface, section vertical padding
+  @1280px+ (DEFAULT): py-[100px]
+  ≤1023px (max-lg ≈ Webflow ≤991px): py-[60px]
+  ≤767px  (max-md): py-[40px]
+-->
+<section class="cta-section bg-surface max-lg:py-[60px] max-md:py-[40px]">
+  <div class="container-main">
+
+    <!--
+      cta-wrapper
+      Dark card: bg-secondary, border-radius 16px, position relative, overflow hidden
+      @1280px+ (DEFAULT): padding 80px
+      ≤1023px (max-lg): padding 30px
+      ≤767px  (max-md): padding-x 20px (py stays from max-lg)
+    -->
+    <div class="relative overflow-hidden rounded-2xl bg-secondary p-[80px] max-lg:p-[30px] max-md:px-5">
+
+      <!--
+        cta-content-wrapper
+        z-index: 1, position: relative — sits above the shape decorations
+      -->
+      <div class="relative z-[1]">
+
+        <!--
+          cta-heading
+          @1280px+ (DEFAULT): 56px, tracking -0.56px, bold, white
+          ≤1279px (max-xl):   44px, tracking -0.42px
+          ≤1023px (max-lg):   36px, tracking -0.36px
+          ≤767px  (max-md):   30px, tracking -0.3px, text-center
+        -->
+        <h2 class="text-white font-bold leading-[1.3] text-[56px] tracking-[-0.56px]
+                   max-xl:text-[44px] max-xl:tracking-[-0.42px]
+                   max-lg:text-[36px] max-lg:tracking-[-0.36px]
+                   max-md:text-[30px] max-md:tracking-[-0.3px] max-md:text-center">
+          {title}
+        </h2>
+
+        <!--
+          cta-button-wrapper
+          @1280px+ (DEFAULT): flex, gap-4, mt-[40px]
+          ≤1023px (max-lg): mt-[30px]
+          ≤767px  (max-md): flex-wrap, justify-center
+        -->
+        <div class="flex gap-4 mt-[40px] max-lg:mt-[30px] max-md:flex-wrap max-md:justify-center">
+
+          <!--
+            outline-button (primaryCta: "Book a demo")
+            @1280px+ (DEFAULT): h-[55px], text-[18px], min-w-[180px]
+            ≤1023px (max-lg): min-w-[160px], text-[16px]
+            Hover: arrow slides in from left
+          -->
+          <a
+            href={primaryCta.href}
+            class="group inline-flex h-[55px] min-w-[180px] items-center justify-center gap-2 overflow-hidden rounded-full border border-primary px-6 py-3 text-[18px] font-medium leading-[1.4] text-primary no-underline
+                   max-lg:min-w-[160px] max-lg:text-[16px]"
+          >
+            <span class="translate-x-3 transition-transform duration-300 ease-in-out group-hover:translate-x-0">
+              {primaryCta.label}
+            </span>
+            <img
+              src={arrowOutline.src}
+              alt=""
+              aria-hidden="true"
+              class="-translate-x-6 h-4 w-4 opacity-0 transition-[transform,opacity] duration-300 ease-in-out group-hover:translate-x-0 group-hover:opacity-100"
+            />
+          </a>
+
+          <!--
+            primary-button (secondaryCta: "Get started")
+            @1280px+ (DEFAULT): h-[55px], text-[18px], min-w-[180px], bg-primary
+            ≤1023px (max-lg): min-w-[140px]
+            Hover: box-shadow glow
+          -->
+          {secondaryCta && (
+            <a
+              href={secondaryCta.href}
+              class="group inline-flex h-[55px] min-w-[180px] items-center justify-center gap-2 overflow-hidden rounded-full bg-primary px-6 py-3 text-[18px] font-medium leading-[1.4] tracking-[-0.16px] text-white no-underline transition-shadow duration-[400ms] ease-in-out hover:shadow-[0_4px_16px_rgba(255,118,89,0.6)]
+                     max-lg:min-w-[140px]"
+            >
+              <span class="translate-x-3 transition-transform duration-300 ease-in-out group-hover:translate-x-0">
+                {secondaryCta.label}
+              </span>
+              <img
+                src={arrowWhite.src}
+                alt=""
+                aria-hidden="true"
+                class="-translate-x-6 h-4 w-4 opacity-0 transition-[transform,opacity] duration-300 ease-in-out group-hover:translate-x-0 group-hover:opacity-100"
+              />
+            </a>
+          )}
+        </div>
+      </div>
+
+      <!--
+        cta-shape-container
+        Wrapper for the two absolutely-positioned decorative images.
+        No layout styles — children are positioned relative to .cta-wrapper.
+      -->
+      <div>
+        <!--
+          cta-shape-one (dotted-shape-two.svg)
+          @1280px+ (DEFAULT): absolute bottom-0, right-[120px], w-[100px]
+          ≤1023px (max-lg): right-[60px], w-[60px]
+          ≤767px  (max-md): right-[20px]
+        -->
+        <img
+          src={dottedShapeTwo.src}
+          loading="lazy"
+          alt=""
+          aria-hidden="true"
+          class="absolute bottom-0 right-[120px] w-[100px]
+                 max-lg:right-[60px] max-lg:w-[60px]
+                 max-md:right-[20px]"
+        />
+
+        <!--
+          cta-shape-two (rectangle-shape.svg — 4-pointed sparkle)
+          @1280px+ (DEFAULT): absolute bottom-[94px], right-[80px]
+          ≤1023px (max-lg): right-[40px], w-[40px]
+          ≤767px  (max-md): left-[10px], right-auto
+        -->
+        <img
+          src={rectangleShape.src}
+          loading="lazy"
+          alt=""
+          aria-hidden="true"
+          class="absolute bottom-[94px] right-[80px]
+                 max-lg:right-[40px] max-lg:w-[40px]
+                 max-md:left-[10px] max-md:right-auto"
+        />
+      </div>
+    </div>
+
+  </div>
+</section>

@@ -1,0 +1,93 @@
+---
+import { Image } from 'astro:assets';
+import { image } from '../../lib/images';
+
+interface Props {
+  heading: string;
+  paragraph: string;
+  primaryCta?: { label: string; href: string };
+  secondaryCta?: { label: string; href: string };
+}
+
+const { heading, paragraph, primaryCta, secondaryCta } = Astro.props;
+
+const visionImage = image('our-vision.jpg');
+const arrowPrimary = image('primary-arrow-right.svg');
+const arrowWhite   = image('arrow-right.svg');
+---
+
+<section class="py-[100px]">
+  <div class="container-main">
+
+    <!-- Bordered wrapper -->
+    <div class="rounded-2xl border-2 border-border-soft p-[45px]">
+
+      <!-- Full-width heading -->
+      <div class="max-w-[970px]">
+        <h2
+          data-reveal
+          class="text-[36px] font-semibold leading-[1.2] text-secondary transition duration-700 translate-y-[60px] opacity-0 scale-[0.98]"
+        >
+          {heading}
+        </h2>
+      </div>
+
+      <!-- 2-column grid: content + image -->
+      <div class="mt-10 grid items-start gap-8 md:grid-cols-2">
+
+        <!-- Left: paragraph + buttons -->
+        <div class="flex flex-col gap-0">
+          <p
+            data-reveal
+            class="text-base leading-7 text-paragraph transition duration-700 translate-y-[60px] opacity-0 scale-[0.98]"
+          >
+            <Fragment set:html={paragraph} />
+          </p>
+
+          {(primaryCta || secondaryCta) && (
+            <div
+              data-reveal
+              class="mt-10 flex flex-wrap gap-4 transition delay-100 duration-700 translate-y-[60px] opacity-0 scale-[0.98]"
+            >
+              {primaryCta && (
+                <a
+                  href={primaryCta.href}
+                  class="inline-flex h-12 min-w-[180px] items-center justify-center gap-2 rounded-full border border-primary px-6 text-base font-medium text-primary transition-shadow duration-300 hover:shadow-[0_8px_24px_rgba(255,118,89,0.3)]"
+                >
+                  {primaryCta.label}
+                  <Image src={arrowPrimary} alt="" class="h-4 w-4" loading="lazy" />
+                </a>
+              )}
+              {secondaryCta && (
+                <a
+                  href={secondaryCta.href}
+                  class="inline-flex h-12 min-w-[180px] items-center justify-center gap-2 rounded-full bg-primary px-6 text-base font-medium text-white transition-shadow duration-300 hover:shadow-[0_8px_24px_rgba(255,118,89,0.4)]"
+                >
+                  {secondaryCta.label}
+                  <Image src={arrowWhite} alt="" class="h-4 w-4" loading="lazy" />
+                </a>
+              )}
+            </div>
+          )}
+        </div>
+
+        <!-- Right: image with decorative shape -->
+        <div
+          data-reveal
+          class="relative -mt-5 flex justify-end transition delay-150 duration-700 translate-y-[-60px] opacity-0 scale-[0.98]"
+        >
+          <!-- Yellow shape behind image -->
+          <div class="absolute right-0 top-0 -z-[1] h-[200px] w-[250px] rounded-2xl bg-surface-soft" />
+          <Image
+            src={visionImage}
+            alt="Our vision"
+            class="relative mt-5 mr-5 rounded-2xl"
+            loading="lazy"
+          />
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>

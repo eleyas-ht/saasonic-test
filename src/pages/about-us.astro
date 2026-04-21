@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageSections from '../components/page/PageSections.astro';
+import { footerAbout, footerServices, footerUtilities, nav, socials } from '../data/site';
+import { pages } from '../data/pages';
+
+const page = pages.find((p) => p.slug === 'about-us')!;
+---
+
+<BaseLayout
+  title={page.title}
+  description={page.description}
+  headerTheme={page.headerTheme}
+  headerTransparent={page.headerTransparent}
+  footerVariant={page.footerVariant}
+  nav={nav}
+  footerServices={footerServices}
+  footerAbout={footerAbout}
+  footerUtilities={footerUtilities}
+  socials={socials}
+>
+  <PageSections sections={page.sections} />
+</BaseLayout>

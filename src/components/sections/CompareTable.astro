@@ -1,0 +1,44 @@
+---
+import SectionIntro from '../common/SectionIntro.astro';
+import type { SectionIntro as IntroData } from '../../lib/types';
+
+interface Props {
+  intro: IntroData;
+  rows: { feature: string; plans: ('check' | 'x' | string)[] }[];
+  planLabels: string[];
+}
+
+const { intro, rows, planLabels } = Astro.props;
+---
+
+<section class="py-20 md:py-28">
+  <div class="container-main">
+    <SectionIntro {...intro} />
+    <div class="mt-12 overflow-hidden rounded-[36px] border border-black/5 bg-white shadow-[0_24px_60px_rgba(2,3,21,0.04)]">
+      <div class="overflow-x-auto">
+        <table class="min-w-full border-collapse text-left">
+          <thead class="bg-surface-muted">
+            <tr>
+              <th class="px-6 py-5 text-sm font-semibold uppercase tracking-[0.18em] text-paragraph">Feature</th>
+              {planLabels.map((label) => (
+                <th class="px-6 py-5 text-sm font-semibold uppercase tracking-[0.18em] text-secondary">{label}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr class="border-t border-black/5">
+                <td class="px-6 py-5 text-base font-medium text-secondary">{row.feature}</td>
+                {row.plans.map((plan) => (
+                  <td class="px-6 py-5 text-sm text-paragraph">
+                    {plan === 'check' ? '✓' : plan === 'x' ? '—' : plan}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>

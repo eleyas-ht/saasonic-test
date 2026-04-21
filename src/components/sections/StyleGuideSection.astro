@@ -1,0 +1,285 @@
+---
+import { image } from '../../lib/images';
+
+const arrowWhite   = image('arrow-right.svg');
+const arrowOutline = image('primary-arrow-right.svg');
+
+const colors = [
+  { name: 'Primary',          hex: '#ff7659', bg: '#ff7659' },
+  { name: 'Secondary',        hex: '#020315', bg: '#020315' },
+  { name: 'Paragraph',        hex: '#384250', bg: '#384250' },
+  { name: 'Neutral One',      hex: '#029c78', bg: '#029c78' },
+  { name: 'Neutral Two',      hex: '#fa6422', bg: '#fa6422' },
+  { name: 'Neutral Three',    hex: '#4d5761', bg: '#4d5761' },
+  { name: 'Neutral Four',     hex: '#e5e7eb', bg: '#e5e7eb' },
+  { name: 'Neutral Five',     hex: '#fbc43c', bg: '#fbc43c' },
+  { name: 'Background One',   hex: '#fffdf6', bg: '#fffdf6' },
+  { name: 'Background Two',   hex: '#ffe9dc', bg: '#ffe9dc' },
+  { name: 'Background Three', hex: '#fff6d9', bg: '#fff6d9' },
+  { name: 'Background Four',  hex: '#d9ede2', bg: '#d9ede2' },
+  { name: 'Background Five',  hex: '#f9fafb', bg: '#f9fafb' },
+  { name: 'Background Six',   hex: '#201F31', bg: '#201F31' },
+];
+---
+
+<!--
+  Style Guide Section
+  section-gap-top = pt-[100px]; at max-767px = pt-[60px]
+-->
+<section class="pt-[100px] pb-[100px] max-md:pt-[60px] max-md:pb-[60px]">
+  <div class="container-main">
+
+    <!--
+      style-guide-grid
+      @1280px (DEFAULT): grid-cols-[.25fr_.75fr], gap-x-[50px], gap-y-[50px]
+      ≤991px (max-lg): gap-x-[30px], gap-y-[50px]
+      ≤767px (max-md): grid-cols-1, gap-y-[30px]
+    -->
+    <div class="grid grid-cols-[0.25fr_0.75fr] gap-x-[50px] gap-y-[50px] max-lg:gap-x-[30px] max-lg:gap-y-[50px] max-md:grid-cols-1 max-md:gap-y-[30px]">
+
+      <!-- ─── Sidebar ─────────────────────────────────────────────────── -->
+      <div>
+        <!--
+          style-gulde-link-wrapper (note: original Webflow typo retained)
+          sticky top-[220px], border 1px #d0d0d0, border-radius 11px, overflow hidden
+        -->
+        <div class="sticky top-[220px] overflow-hidden rounded-[11px] border border-[#d0d0d0]">
+          <a
+            href="#colors"
+            class="block px-5 py-[10px] text-secondary no-underline transition-[background-color,color] duration-300 hover:bg-primary hover:text-white"
+          >Colors</a>
+          <a
+            href="#typography"
+            class="block px-5 py-[10px] text-secondary no-underline transition-[background-color,color] duration-300 hover:bg-primary hover:text-white"
+          >Typography</a>
+          <a
+            href="#buttons"
+            class="block px-5 py-[10px] text-secondary no-underline transition-[background-color,color] duration-300 hover:bg-primary hover:text-white"
+          >Buttons</a>
+        </div>
+      </div>
+
+      <!-- ─── Content ──────────────────────────────────────────────────── -->
+      <div class="flex flex-col">
+
+        <!-- ── Colors ──────────────────────────────────────────────────── -->
+        <!--
+          color-wrapper: flex-col, gap-y-[70px]
+          ≤991px (max-lg): gap-y-[50px]
+          ≤767px (max-md): gap-y-[30px]
+          scroll-mt to clear sticky header
+        -->
+        <div
+          id="colors"
+          class="flex flex-col gap-y-[70px] scroll-mt-[100px] max-lg:gap-y-[50px] max-md:gap-y-[30px]"
+        >
+          <!-- style-guide-heading-wrapper: bg-secondary, py-[20px] -->
+          <div class="bg-secondary py-5">
+            <h2 class="m-0 text-center text-[56px] font-bold leading-[1.3] tracking-[-0.56px] text-white max-lg:text-[36px] max-lg:tracking-[-0.36px] max-md:text-[30px] max-md:tracking-[-0.3px]">
+              Colors
+            </h2>
+          </div>
+
+          <!-- style-guide-details-wrapper: flex-col, gap-y-[60px] -->
+          <div class="flex flex-col gap-y-[60px] max-md:gap-y-[40px]">
+            <!--
+              style-guide-color-grid
+              @1280px (DEFAULT): grid-cols-4, gap-[20px]
+              @1440px (2xl): gap-[30px]
+              ≤479px: grid-cols-2
+            -->
+            <div class="grid grid-cols-4 gap-[20px] 2xl:gap-[30px] max-[479px]:grid-cols-2">
+              {colors.map(({ name, hex, bg }) => (
+                <div class="overflow-hidden rounded-[8px] border border-[#e5e7eb]">
+                  <!-- color-block: border-bottom, min-h-[150px] -->
+                  <div
+                    class="min-h-[150px] border-b border-[#e5e7eb]"
+                    style={`background-color: ${bg};`}
+                  />
+                  <!-- color-details-block: px-[10px] py-[5px] -->
+                  <div class="px-[10px] py-[5px]">
+                    <div class="font-normal">{name}</div>
+                    <p class="m-0 uppercase">{hex}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Typography ───────────────────────────────────────────────── -->
+        <!--
+          typography-wrapper: flex-col, pt-[70px], gap-y-[70px]
+          ≤991px (max-lg): pt-[50px], gap-y-[50px]
+          ≤767px (max-md): pt-[30px], gap-y-[30px]
+        -->
+        <div
+          id="typography"
+          class="flex flex-col gap-y-[70px] pt-[70px] scroll-mt-[100px] max-lg:gap-y-[50px] max-lg:pt-[50px] max-md:gap-y-[30px] max-md:pt-[30px]"
+        >
+          <div class="bg-secondary py-5">
+            <h2 class="m-0 text-center text-[56px] font-bold leading-[1.3] tracking-[-0.56px] text-white max-lg:text-[36px] max-lg:tracking-[-0.36px] max-md:text-[30px] max-md:tracking-[-0.3px]">
+              Typography
+            </h2>
+          </div>
+
+          <!-- style-guide-details-wrapper -->
+          <div class="flex flex-col gap-y-[60px] max-md:gap-y-[40px]">
+
+            <!-- H1 -->
+            <div>
+              <h1 class="m-0 text-[70px] font-bold leading-[1.2] text-secondary max-lg:text-[44px] max-md:text-[36px] max-[479px]:text-[32px]">
+                Heading 1
+              </h1>
+              <p class="m-0 mt-[30px] font-medium text-primary">
+                H1 — 70px /120% — 700 — DM Sans
+              </p>
+            </div>
+
+            <!-- H1 Text Span -->
+            <div>
+              <h1 class="m-0 text-[70px] font-bold leading-[1.2] max-lg:text-[44px] max-md:text-[36px] max-[479px]:text-[32px]">
+                <span class="inline-block rounded-[16px] bg-[#029c78] px-3 text-white max-md:rounded-[10px] max-md:px-[5px]">Span</span>
+              </h1>
+              <p class="m-0 mt-[30px] font-medium text-primary">
+                H1 Text Span — 70px /120% — 700 — DM Sans
+              </p>
+            </div>
+
+            <!-- H2 -->
+            <div>
+              <h2 class="m-0 text-[56px] font-bold leading-[1.3] tracking-[-0.56px] text-secondary max-lg:text-[36px] max-lg:tracking-[-0.36px] max-md:text-[30px] max-md:tracking-[-0.3px]">
+                Heading 2
+              </h2>
+              <p class="m-0 mt-[30px] font-medium text-primary">
+                H2 — 56px /130% — 700 — DM Sans
+              </p>
+            </div>
+
+            <!-- H3 -->
+            <div>
+              <h3 class="m-0 text-[32px] font-medium leading-[1.3] tracking-[-0.32px] text-secondary max-md:text-[24px] max-md:tracking-[-0.24px]">
+                Heading 3
+              </h3>
+              <p class="m-0 mt-[30px] font-medium text-primary">
+                H3 — 32px /130% — 500 — DM Sans
+              </p>
+            </div>
+
+            <!-- Subtitle -->
+            <div>
+              <div class="text-[20px] font-medium uppercase leading-[1.2] tracking-[1.6px] text-[#fa6422]">
+                Sub Title Text
+              </div>
+              <p class="m-0 mt-[30px] font-medium text-primary">
+                Sub Title — 20px /120% — 700 — DM Sans
+              </p>
+            </div>
+
+            <!-- Paragraph — intentional Lorem ipsum for typography demonstration only -->
+            <div>
+              <p class="m-0 text-[18px] leading-[1.5] text-paragraph">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique. Duis cursus, mi quis viverra ornare, eros dolor interdum nulla, ut commodo diam libero vitae erat. Aenean faucibus nibh et justo cursus id rutrum lorem imperdiet. Nunc ut sem vitae risus tristique posuere.
+              </p>
+              <p class="m-0 mt-[30px] font-medium text-primary">
+                Paragraph — 18px /150% — 400 — DM Sans
+              </p>
+            </div>
+
+            <!-- Link -->
+            <div>
+              <a
+                href="#"
+                class="text-[18px] font-medium leading-[1.4] text-primary no-underline transition-colors duration-300 hover:text-secondary"
+              >
+                Text Link
+              </a>
+              <p class="m-0 mt-[30px] font-medium text-primary">
+                Link — 18px /140% — 500 — DM Sans
+              </p>
+            </div>
+
+            <!-- Blockquote — intentional Lorem ipsum for typography demonstration only -->
+            <div>
+              <blockquote class="m-0 rounded-[16px] bg-secondary p-[40px] text-[20px] font-semibold leading-[1.5] text-white max-lg:p-[30px] max-md:rounded-[10px] max-md:p-5 max-[479px]:text-[18px]">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique. Duis cursus, mi quis viverra ornare, eros dolor interdum nulla,
+              </blockquote>
+              <p class="m-0 mt-[30px] font-medium text-primary">
+                Block Quote — 20px /150% — 600 — DM Sans
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ── Buttons ───────────────────────────────────────────────────── -->
+        <!--
+          style-guide-button-wrapper: flex-col, pt-[70px], gap-y-[70px]
+          ≤991px (max-lg): pt-[50px], gap-y-[50px]
+          ≤767px (max-md): pt-[30px], gap-y-[30px]
+        -->
+        <div
+          id="buttons"
+          class="flex flex-col gap-y-[70px] pt-[70px] scroll-mt-[100px] max-lg:gap-y-[50px] max-lg:pt-[50px] max-md:gap-y-[30px] max-md:pt-[30px]"
+        >
+          <div class="bg-secondary py-5">
+            <h2 class="m-0 text-center text-[56px] font-bold leading-[1.3] tracking-[-0.56px] text-white max-lg:text-[36px] max-lg:tracking-[-0.36px] max-md:text-[30px] max-md:tracking-[-0.3px]">
+              Buttons
+            </h2>
+          </div>
+
+          <!-- style-guide-details-wrapper -->
+          <div class="flex flex-col gap-y-[60px] max-md:gap-y-[40px]">
+
+            <!--
+              style-guide-button-block display-flex
+              flex-col flex-wrap, items-start, gap-[30px]
+            -->
+            <div class="flex flex-col flex-wrap items-start gap-[30px]">
+
+              <!-- Primary button -->
+              <a
+                href="#"
+                class="group inline-flex h-[55px] min-w-[180px] items-center justify-center gap-2 overflow-hidden rounded-full bg-primary px-6 text-[18px] font-medium leading-[1.4] tracking-[-0.16px] text-white no-underline transition-shadow duration-[400ms] hover:shadow-[0_4px_16px_rgba(255,118,89,0.6)] max-lg:min-w-[140px]"
+              >
+                <span class="translate-x-3 transition-transform duration-300 group-hover:translate-x-0">
+                  Button text
+                </span>
+                <img
+                  src={arrowWhite.src}
+                  alt=""
+                  aria-hidden="true"
+                  class="-translate-x-6 h-4 w-4 opacity-0 transition-[transform,opacity] duration-300 group-hover:translate-x-0 group-hover:opacity-100"
+                />
+              </a>
+
+              <!-- Outline button -->
+              <a
+                href="https://webflow.com/templates/designers/brandbes"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group inline-flex h-[55px] min-w-[180px] items-center justify-center gap-2 overflow-hidden rounded-full border border-primary px-6 text-[18px] font-medium leading-[1.4] text-primary no-underline transition-[background-color,border-color,color] duration-300 hover:bg-primary hover:text-white max-lg:min-w-[160px] max-lg:text-[16px]"
+              >
+                <span class="translate-x-3 transition-transform duration-300 group-hover:translate-x-0">
+                  Buy text
+                </span>
+                <img
+                  src={arrowOutline.src}
+                  alt=""
+                  aria-hidden="true"
+                  class="-translate-x-6 h-4 w-4 opacity-0 transition-[transform,opacity] duration-300 group-hover:translate-x-0 group-hover:opacity-100"
+                />
+              </a>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.documentElement.style.scrollBehavior = 'smooth';
+</script>

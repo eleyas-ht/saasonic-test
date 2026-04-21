@@ -1,0 +1,355 @@
+---
+import { Image } from 'astro:assets';
+import type { CardItem, SectionIntro } from '../../lib/types';
+import { image as getImage } from '../../lib/images';
+
+interface Props {
+  intro: SectionIntro;
+  featured?: CardItem;
+  items: CardItem[];
+}
+
+const { intro, featured, items } = Astro.props;
+const arrowOutline = getImage('primary-arrow-right.svg');
+
+const sliderPosts: CardItem[] = featured ? [featured, ...items] : items;
+const categories = [...new Set(sliderPosts.map(p => p.eyebrow).filter(Boolean))] as string[];
+---
+
+{/* ═══════════════════════════════════════════════════════
+    DESKTOP FEATURED SLIDER  (≥ 992px)
+    Sticky-scroll: the wrapper takes (n-1)*cardStep + 100vh height.
+    JS translates the flex track as the user scrolls through it.
+    ═══════════════════════════════════════════════════════ */}
+<div data-blog-scroll-wrapper class="relative max-[991px]:hidden">
+  <div data-blog-scroll-sticky class="sticky top-0 overflow-hidden">
+    <div class="container-main pt-[130px] max-[1279px]:pt-[100px] pb-[80px]">
+
+      {/* Section heading */}
+      <div class="mx-auto mb-[60px] max-[1279px]:mb-[40px] max-w-[700px] text-center">
+        <h2 class="m-0 text-[44px] font-bold leading-[1.3] tracking-[-0.42px] text-secondary max-[1279px]:text-[36px]">
+          {intro.title}
+        </h2>
+      </div>
+
+      {/* Horizontal slider track — extends beyond container to the right */}
+      <div
+        data-blog-slider
+        class="flex gap-[40px] will-change-transform"
+        style="touch-action: none;"
+      >
+        {sliderPosts.map((post, i) => (
+          <div
+            class="flex-none w-[1250px] flex flex-row items-center gap-[40px] max-[1279px]:gap-[28px] rounded-[16px] p-[40px] max-[1279px]:p-[28px] shadow-[0_8px_64px_rgba(31,57,125,0.08)] bg-white"
+          >
+            {/* Image — left side */}
+            {post.image && (
+              <a
+                href={post.href ?? '#'}
+                class="block flex-none w-[42%] rounded-[8px] overflow-hidden"
+              >
+                <Image
+                  src={post.image}
+                  alt={post.alt ?? post.title}
+                  class="w-full aspect-[4/3] object-cover transition duration-500 hover:scale-[1.03]"
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                />
+              </a>
+            )}
+
+            {/* Content — right side */}
+            <div class="flex flex-col gap-5 flex-1 min-w-0">
+              {/* Meta: category badge + date */}
+              <div class="flex items-center justify-between gap-4 flex-wrap">
+                {post.eyebrow && (
+                  <span class="inline-flex bg-[#029c78] text-white uppercase tracking-[1.4px] font-bold text-[13px] leading-[1.2] rounded-[4px] px-4 py-2">
+                    {post.eyebrow}
+                  </span>
+                )}
+                {post.date && (
+                  <span class="text-paragraph text-[15px] tracking-[-0.16px] shrink-0">{post.date}</span>
+                )}
+              </div>
+
+              {/* Title — primary color like a link */}
+              <a href={post.href ?? '#'} class="no-underline group/t">
+                <h3 class="m-0 text-[30px] max-[1279px]:text-[24px] font-bold leading-[1.3] tracking-[-0.3px] text-primary transition-opacity duration-300 group-hover/t:opacity-75">
+                  {post.title}
+                </h3>
+              </a>
+
+              {/* Description */}
+              <p class="m-0 text-paragraph leading-relaxed line-clamp-3">{post.description}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+    </div>
+  </div>
+</div>
+
+{/* ═══════════════════════════════════════════════════════
+    MOBILE FEATURED CARD  (< 992px)
+    Shows first post as a single static card.
+    ═══════════════════════════════════════════════════════ */}
+{featured && (
+  <div class="hidden max-[991px]:block pt-[80px] max-[767px]:pt-[60px] max-[479px]:pt-[40px]">
+    <div class="container-main">
+      {/* Heading */}
+      <div class="mx-auto mb-[40px] max-[767px]:mb-[30px] max-w-[700px] text-center">
+        <h2 class="m-0 text-[36px] font-bold leading-[1.3] tracking-[-0.36px] text-secondary max-[767px]:text-[28px]">
+          {intro.title}
+        </h2>
+      </div>
+
+      {/* Featured card */}
+      <div
+        data-reveal
+        class="flex flex-col max-[479px]:gap-4 gap-5 rounded-[16px] bg-white p-6 shadow-[0_8px_64px_rgba(31,57,125,0.08)] opacity-0 translate-y-[60px] transition duration-700 max-[767px]:mx-auto max-[767px]:max-w-[570px]"
+      >
+        {featured.image && (
+          <a href={featured.href ?? '#'} class="block overflow-hidden rounded-[8px]">
+            <Image
+              src={featured.image}
+              alt={featured.alt ?? featured.title}
+              class="w-full aspect-[16/9] object-cover"
+              loading="eager"
+            />
+          </a>
+        )}
+        <div class="flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-4 flex-wrap">
+            {featured.eyebrow && (
+              <span class="inline-flex bg-[#029c78] text-white uppercase tracking-[1.4px] font-bold text-[13px] leading-[1.2] rounded-[4px] px-3 py-1.5">
+                {featured.eyebrow}
+              </span>
+            )}
+            {featured.date && (
+              <span class="text-paragraph text-[14px]">{featured.date}</span>
+            )}
+          </div>
+          <a href={featured.href ?? '#'} class="no-underline">
+            <h3 class="m-0 text-[24px] font-bold leading-[1.3] text-primary">{featured.title}</h3>
+          </a>
+          <p class="m-0 text-paragraph leading-relaxed">{featured.description}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+)}
+
+{/* ═══════════════════════════════════════════════════════
+    BLOG ARCHIVE SECTION
+    Filter bar + 2-column card grid with category filtering.
+    ═══════════════════════════════════════════════════════ */}
+<section
+  class="pb-[130px] max-[1279px]:pb-[100px] max-[991px]:pb-[80px] max-[767px]:pb-[60px] max-[479px]:pb-[40px]
+         pt-[80px] max-[991px]:pt-[60px] max-[767px]:pt-[40px]"
+>
+  <div class="container-main">
+
+    {/* ── Filter menu bar ── */}
+    <div
+      class="mb-[60px] max-[991px]:mb-[40px] max-[767px]:mb-[30px]
+             flex items-center justify-between gap-6 flex-wrap
+             rounded-full max-[991px]:rounded-[30px] max-[767px]:rounded-[20px]
+             px-6 max-[479px]:px-4 py-5
+             shadow-[0_8px_64px_rgba(31,57,125,0.08)]
+             max-[991px]:justify-center"
+    >
+      {/* Category buttons */}
+      <div class="flex items-center gap-1 flex-wrap max-[767px]:justify-center">
+        <a
+          href="#"
+          data-filter-btn
+          data-category="all"
+          class="bg-surface text-primary rounded-full px-[18px] py-[6px] font-medium text-[15px] leading-[1.4] tracking-[-0.16px] no-underline transition-colors duration-300"
+        >
+          View All
+        </a>
+        {categories.map(cat => (
+          <a
+            href="#"
+            data-filter-btn
+            data-category={cat.toLowerCase()}
+            class="text-paragraph rounded-full px-[18px] py-[6px] font-medium text-[15px] leading-[1.4] tracking-[-0.16px] no-underline transition-colors duration-300 hover:bg-surface hover:text-primary"
+          >
+            {cat}
+          </a>
+        ))}
+      </div>
+
+      {/* Authors dropdown — decorative */}
+      <div
+        class="flex items-center gap-2 bg-[#f3f4f6] text-secondary rounded-full px-5 py-[10px]
+               min-w-[200px] max-[991px]:min-w-0 max-[479px]:hidden
+               cursor-pointer select-none tracking-[-0.16px] text-[15px]"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 shrink-0" viewBox="0 0 20 20" fill="currentColor">
+          <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+        </svg>
+        <span>Authors</span>
+      </div>
+    </div>
+
+    {/* ── Archive card grid ── */}
+    <div
+      data-archive-grid
+      class="grid grid-cols-2 gap-[30px] max-[991px]:gap-[20px] max-[767px]:grid-cols-1 max-[767px]:justify-items-center"
+    >
+      {items.map((item, index) => (
+        <article
+          data-reveal
+          data-archive-card
+          data-category={item.eyebrow?.toLowerCase() ?? ''}
+          class="group flex flex-col gap-6 max-[767px]:gap-4 max-[479px]:gap-4
+                 rounded-[16px] border border-[#e5e7eb] bg-white
+                 p-6 max-[1279px]:p-5 max-[479px]:p-4
+                 transition-shadow duration-300 hover:shadow-[0_16px_40px_rgba(24,34,58,0.1)]
+                 opacity-0 translate-y-[60px]
+                 max-[767px]:max-w-[570px] max-[767px]:w-full"
+          style={`transition-delay: ${(index % 2) * 100}ms`}
+        >
+          {/* Image */}
+          {item.image && (
+            <a href={item.href ?? '#'} class="block overflow-hidden rounded-[8px]">
+              <Image
+                src={item.image}
+                alt={item.alt ?? item.title}
+                class="w-full aspect-[16/9] object-cover transition duration-500 group-hover:scale-[1.03]"
+                loading={index < 2 ? 'eager' : 'lazy'}
+              />
+            </a>
+          )}
+
+          {/* Content */}
+          <div class="flex flex-col gap-6 max-[767px]:gap-4 flex-1">
+            {/* Meta */}
+            <div class="flex items-center justify-between gap-4 flex-wrap">
+              {item.eyebrow && (
+                <span class="inline-flex bg-[#029c78] text-white uppercase tracking-[1.4px] font-bold text-[13px] leading-[1.2] rounded-[4px] px-4 py-2 max-[479px]:px-3">
+                  {item.eyebrow}
+                </span>
+              )}
+              {item.date && (
+                <span class="text-paragraph text-[15px] tracking-[-0.16px]">{item.date}</span>
+              )}
+            </div>
+
+            {/* Title */}
+            <a href={item.href ?? '#'} class="no-underline group/n">
+              <h3 class="m-0 text-[22px] font-semibold leading-[1.3] text-secondary transition-colors duration-300 group-hover/n:text-primary">
+                {item.title}
+              </h3>
+            </a>
+
+            {/* Description */}
+            <p class="m-0 text-paragraph leading-relaxed flex-1">{item.description}</p>
+          </div>
+
+          {/* View details link */}
+          <a
+            href={item.href ?? '#'}
+            class="group/l inline-flex items-center gap-2 text-primary font-medium text-[18px] leading-[1.4] no-underline transition-colors duration-300 hover:text-secondary"
+          >
+            <span class="translate-x-3 transition-transform duration-300 group-hover/l:translate-x-0">
+              View details
+            </span>
+            <img
+              src={arrowOutline.src}
+              alt=""
+              aria-hidden="true"
+              class="-translate-x-6 h-4 w-4 opacity-0 transition-[transform,opacity] duration-300 group-hover/l:translate-x-0 group-hover/l:opacity-100"
+            />
+          </a>
+        </article>
+      ))}
+    </div>
+
+  </div>
+</section>
+
+<script>
+  (() => {
+    /* ── Scroll-linked featured slider ──────────────────────────── */
+    const wrapper = document.querySelector('[data-blog-scroll-wrapper]') as HTMLElement | null;
+    const slider  = document.querySelector('[data-blog-slider]')        as HTMLElement | null;
+
+    if (wrapper && slider) {
+      const GAP = 40;
+      let raf = 0;
+      let targetX = 0;
+      let currentX = 0;
+
+      function cardWidth(): number {
+        const c = slider.children[0] as HTMLElement | null;
+        return c ? c.getBoundingClientRect().width : 900;
+      }
+
+      function initHeight() {
+        const w     = cardWidth();
+        const count = slider.children.length;
+        const total = (count - 1) * (w + GAP);
+        wrapper.style.height = `${total + window.innerHeight}px`;
+      }
+
+      function onScroll() {
+        const wTop    = wrapper.getBoundingClientRect().top + window.scrollY;
+        const wHeight = wrapper.offsetHeight;
+        const vh      = window.innerHeight;
+        const sy      = window.scrollY;
+        const progress = Math.max(0, Math.min(1, (sy - wTop) / (wHeight - vh)));
+
+        const w     = cardWidth();
+        const count = slider.children.length;
+        const max   = (count - 1) * (w + GAP);
+        targetX = progress * max;
+      }
+
+      function tick() {
+        /* Lerp for smooth deceleration on scroll stop */
+        currentX += (targetX - currentX) * 0.12;
+        if (Math.abs(targetX - currentX) < 0.1) currentX = targetX;
+        slider.style.transform = `translateX(${-currentX}px)`;
+        raf = requestAnimationFrame(tick);
+      }
+
+      initHeight();
+      onScroll();
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', () => { initHeight(); onScroll(); }, { passive: true });
+      raf = requestAnimationFrame(tick);
+    }
+
+    /* ── Category filter ────────────────────────────────────────── */
+    const filterBtns   = document.querySelectorAll<HTMLElement>('[data-filter-btn]');
+    const archiveCards = document.querySelectorAll<HTMLElement>('[data-archive-card]');
+
+    const ACTIVE   = ['bg-surface', 'text-primary'];
+    const INACTIVE = ['text-paragraph'];
+
+    function setActive(btn: HTMLElement) {
+      filterBtns.forEach(b => {
+        ACTIVE.forEach(c => b.classList.remove(c));
+        INACTIVE.forEach(c => b.classList.add(c));
+      });
+      INACTIVE.forEach(c => btn.classList.remove(c));
+      ACTIVE.forEach(c => btn.classList.add(c));
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.preventDefault();
+        const cat = btn.dataset.category ?? 'all';
+        setActive(btn);
+        archiveCards.forEach(card => {
+          const match = cat === 'all' || card.dataset.category === cat;
+          card.style.display = match ? '' : 'none';
+        });
+      });
+    });
+  })();
+</script>
+

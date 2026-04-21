@@ -1,0 +1,245 @@
+---
+import { Font } from 'astro:assets';
+import Header from '../components/common/Header.astro';
+import Footer from '../components/common/Footer.astro';
+import '../styles/global.css';
+import type { NavGroup, LinkItem, SocialLink } from '../lib/types';
+import { siteMeta } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  headerTheme?: 'light' | 'dark';
+  headerTransparent?: boolean;
+  footerVariant?: 'marketing' | 'preview' | 'simple' | 'with-cta';
+  nav: NavGroup[];
+  footerServices: LinkItem[];
+  footerAbout: LinkItem[];
+  footerUtilities: LinkItem[];
+  socials: SocialLink[];
+}
+
+const {
+  title,
+  description,
+  image,
+  headerTheme = 'light',
+  headerTransparent = false,
+  footerVariant = 'with-cta',
+  nav,
+  footerServices,
+  footerAbout,
+  footerUtilities,
+  socials
+} = Astro.props;
+
+const canonicalURL = Astro.site
+  ? new URL(Astro.url.pathname, Astro.site).href
+  : Astro.url.href;
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth bg-white">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content={headerTransparent ? '#020315' : '#ffffff'} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:site_name" content={siteMeta.name} />
+    {image && <meta property="og:image" content={image} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {image && <meta name="twitter:image" content={image} />}
+    <link rel="canonical" href={canonicalURL} />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <Font cssVariable="--font-dm-sans" preload />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: siteMeta.name,
+      url: siteMeta.siteUrl,
+      logo: siteMeta.siteUrl + siteMeta.logoUrl,
+      sameAs: [
+        'https://www.facebook.com/',
+        'https://www.instagram.com/',
+        'https://twitter.com/',
+        'https://www.youtube.com/'
+      ]
+    })} />
+  </head>
+  <body class="bg-white font-sans text-paragraph antialiased">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-white focus:outline-none"
+    >
+      Skip to main content
+    </a>
+    <Header nav={nav} theme={headerTheme} transparent={headerTransparent} />
+    <!-- Spacer fills the header height on non-transparent pages so content doesn't sit under the fixed header -->
+    <div id="header-spacer" aria-hidden="true"></div>
+    <main id="main-content">
+      <slot />
+    </main>
+    <Footer
+      variant={footerVariant}
+      services={footerServices}
+      about={footerAbout}
+      utilities={footerUtilities}
+      socials={socials}
+    />
+
+    <script>
+      // ── Smart sticky header ──────────────────────────────────────
+      {
+        const hdr    = document.querySelector('[data-sticky-header]') as HTMLElement | null;
+        const spacer = document.getElementById('header-spacer')       as HTMLElement | null;
+
+        if (hdr && spacer) {
+          const isTransparent = hdr.dataset.transparent === 'true';
+
+          if (!isTransparent) {
+            const syncSpacer = () => { spacer.style.height = hdr.offsetHeight + 'px'; };
+            syncSpacer();
+            window.addEventListener('resize', syncSpacer, { passive: true });
+          }
+
+          let lastY   = window.scrollY;
+          let rafId   = 0;
+          let pending = false;
+
+          window.addEventListener('scroll', () => {
+            if (pending) return;
+            pending = true;
+
+            cancelAnimationFrame(rafId);
+            rafId = requestAnimationFrame(() => {
+              const sy    = window.scrollY;
+              const delta = sy - lastY;
+              const hdrH  = hdr.offsetHeight;
+
+              if (sy <= 0) {
+                // At the very top: always visible, reset transparent bg
+                hdr.classList.remove('header-hidden', 'is-scrolled');
+              } else if (sy > hdrH && delta > 5) {
+                // Scrolling down past the header height → slide up and hide
+                hdr.classList.add('header-hidden');
+              } else if (delta < -5) {
+                // Scrolling up → slide back down into view
+                hdr.classList.remove('header-hidden');
+                hdr.classList.add('is-scrolled');
+              }
+
+              lastY   = sy;
+              pending = false;
+            });
+          }, { passive: true });
+        }
+      }
+
+      const revealItems = [...document.querySelectorAll('[data-reveal]')];
+      if (revealItems.length) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.remove('translate-y-6', 'translate-y-[60px]', 'translate-y-[-10px]', 'opacity-0', 'scale-[0.98]', 'scale-[0.8]');
+                entry.target.classList.add('translate-y-0', 'opacity-100', 'scale-100');
+                observer.unobserve(entry.target);
+              }
+            }
+          },
+          { threshold: 0.18 }
+        );
+
+        for (const item of revealItems) {
+          observer.observe(item);
+        }
+      }
+
+      for (const button of document.querySelectorAll('[data-accordion-toggle]')) {
+        button.addEventListener('click', () => {
+          const panel = button.nextElementSibling;
+          const open = button.getAttribute('aria-expanded') === 'true';
+          button.setAttribute('aria-expanded', String(!open));
+          panel?.classList.toggle('hidden');
+          const icon = button.querySelector('[data-accordion-icon]');
+          icon?.classList.toggle('rotate-45');
+        });
+      }
+
+      for (const slider of document.querySelectorAll('[data-slider]')) {
+        const slides = [...slider.querySelectorAll('[data-slide]')];
+        const prev = slider.querySelector('[data-prev]');
+        const next = slider.querySelector('[data-next]');
+        let index = 0;
+
+        const render = () => {
+          slides.forEach((slide, currentIndex) => {
+            slide.classList.toggle('hidden', currentIndex !== index);
+          });
+        };
+
+        prev?.addEventListener('click', () => {
+          index = (index - 1 + slides.length) % slides.length;
+          render();
+        });
+
+        next?.addEventListener('click', () => {
+          index = (index + 1) % slides.length;
+          render();
+        });
+
+        render();
+      }
+
+      // Pricing toggle switch (iOS-style)
+      for (const section of document.querySelectorAll('[data-pricing-section]')) {
+        const switchBtn = section.querySelector('[data-pricing-switch]') as HTMLButtonElement | null;
+        const panes = [...section.querySelectorAll('[data-pricing-pane]')] as HTMLElement[];
+
+        if (!switchBtn) continue;
+
+        // knob travel = track width - 2×padding - knob size = 52 - 8 - 20 = 24px
+        const KNOB_TRAVEL = 24;
+
+        switchBtn.addEventListener('click', () => {
+          const isYearly = switchBtn.getAttribute('aria-checked') !== 'true';
+          switchBtn.setAttribute('aria-checked', String(isYearly));
+
+          const knob = switchBtn.querySelector('.pricing-knob') as HTMLElement | null;
+          if (knob) knob.style.transform = isYearly ? `translateX(${KNOB_TRAVEL}px)` : 'translateX(0)';
+
+          panes.forEach((pane) => {
+            const show = pane.getAttribute('data-pricing-pane') === (isYearly ? 'yearly' : 'monthly');
+            pane.style.display = show ? 'grid' : 'none';
+          });
+        });
+      }
+
+      for (const element of document.querySelectorAll('[data-float]')) {
+        const distance = Number(element.getAttribute('data-distance') ?? '18');
+        const duration = Number(element.getAttribute('data-duration') ?? '2800');
+        element.animate(
+          [
+            { transform: 'translate3d(0,0,0)' },
+            { transform: `translate3d(${distance}px, ${-distance}px, 0)` },
+            { transform: 'translate3d(0,0,0)' }
+          ],
+          {
+            duration,
+            iterations: Infinity,
+            direction: 'alternate',
+            easing: 'ease-in-out'
+          }
+        );
+      }
+    </script>
+  </body>
+</html>

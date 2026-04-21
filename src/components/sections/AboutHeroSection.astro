@@ -1,0 +1,73 @@
+---
+import { Image } from 'astro:assets';
+import { image } from '../../lib/images';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+
+const imgOne    = image('about-image-one.jpg');
+const imgTwo    = image('about-image-two.jpg');
+const imgThree  = image('about-image-three.jpg');
+const imgFour   = image('about-image-four.jpg');
+const shapeOne  = image('breadcrumb-shape-one.svg');
+const dottedShape = image('dotted-shape.svg');
+---
+
+<section class="relative overflow-hidden pt-[96px]">
+
+  <!-- 10 vertical line shapes -->
+  <div class="pointer-events-none absolute inset-0 flex max-w-[1610px] w-full justify-between mx-auto">
+    {Array.from({ length: 10 }).map(() => (
+      <div class="h-full w-px bg-[#4d5761]/8" />
+    ))}
+  </div>
+
+  <div class="container-main relative z-[2] pb-0">
+    <div>
+      <!-- Text content -->
+      <div class="flex max-w-[800px] flex-col gap-6">
+        <h1
+          data-reveal
+          class="text-balance text-[70px] font-bold leading-[1.1] text-secondary transition duration-700 translate-y-[60px] opacity-0 scale-[0.98]"
+        >
+          <Fragment set:html={title} />
+        </h1>
+        <p
+          data-reveal
+          class="text-lg leading-8 text-paragraph transition delay-100 duration-700 translate-y-[60px] opacity-0 scale-[0.98]"
+        >
+          {description}
+        </p>
+      </div>
+
+      <!-- 4-column image grid — columns: .7fr 1fr .75fr .85fr -->
+      <div
+        data-reveal
+        class="mt-[60px] grid items-start gap-4 transition delay-150 duration-700 translate-y-[60px] opacity-0 scale-[0.98]"
+        style="grid-template-columns: 0.7fr 1fr 0.75fr 0.85fr;"
+      >
+        <Image src={imgOne}   alt="About image 1" class="w-full rounded-2xl mb-[30px]" loading="lazy" />
+        <Image src={imgTwo}   alt="About image 2" class="w-full rounded-2xl" loading="lazy" />
+        <Image src={imgThree} alt="About image 3" class="w-full rounded-2xl mb-[30px]" loading="lazy" />
+        <Image src={imgFour}  alt="About image 4" class="w-full rounded-2xl" loading="lazy" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Decorative shape container -->
+  <div class="pointer-events-none absolute inset-0 overflow-hidden">
+    <div class="relative h-full max-w-[960px] mx-auto">
+      <Image src={shapeOne} alt="" class="absolute bottom-[62px] left-0" loading="lazy" />
+      <Image src={dottedShape} alt="" class="absolute top-[145px] left-[168px]" loading="lazy" />
+      <!-- Red blurry circle (top-right) -->
+      <div class="absolute top-[72px] -right-[127px] h-[357px] w-[357px] rounded-full bg-[#ff76591a] blur-[86px]" />
+      <!-- Green blurry circle -->
+      <div class="absolute bottom-[193px] right-7 h-[345px] w-[345px] rounded-full bg-[#01735866] opacity-[0.13] blur-[85px]" />
+    </div>
+  </div>
+
+</section>

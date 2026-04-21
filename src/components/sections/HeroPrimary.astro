@@ -1,0 +1,262 @@
+---
+import { Image } from 'astro:assets';
+import type { HeroData } from '../../lib/types';
+import { image } from '../../lib/images';
+
+interface Props {
+  hero: HeroData;
+  variant?: 'home-one' | 'home-two';
+}
+
+const { hero, variant = 'home-one' } = Astro.props;
+const isHomeOne = variant === 'home-one';
+
+// Decorative assets for home-one
+const shapeDots    = image('dotted-shape-white.svg');
+const shapeRect    = image('rectangle-shape.svg');
+const shapeArrow   = image('hero-section-arrow-shape.svg');
+const arrowWhite   = image('arrow-right.svg');
+const arrowOutline = image('primary-arrow-right.svg');
+const heroElemOne  = image('hero-image-element-one.png');
+const heroElemTwo  = image('hero-image-element-two.png');
+---
+
+{isHomeOne ? (
+  <!-- ═══════════════════════════════════════
+       HOME-ONE VARIANT — centred, dark hero
+  ════════════════════════════════════════ -->
+  <section class="hero-section-with-dark-bg relative overflow-hidden">
+    <!-- Centred text block -->
+    <div class="relative mx-auto max-w-[1170px] px-[15px]">
+
+
+      <!-- Heading + subtitle -->
+      <div class="mx-auto flex max-w-[700px] flex-col items-center gap-6 xl:max-w-[762px]">
+        <h1
+          data-reveal
+          class="translate-y-[60px] scale-[0.98] text-center text-[56px] font-bold leading-[1.2] text-white opacity-0 transition duration-700 xl:text-[70px]"
+        >
+          Make life easy with our{' '}
+          <span class="inline-block rounded-[16px] bg-[#029c78] px-[12px] text-white">
+            SaaS
+          </span>
+          {' '}product
+        </h1>
+
+        <p
+          data-reveal
+          class="translate-y-[60px] scale-[0.98] text-center text-[16px] leading-[1.5] tracking-[-0.16px] text-white/80 opacity-0 transition delay-100 duration-700 xl:text-[18px] xl:tracking-[-0.18px]"
+        >
+          {hero.description}
+        </p>
+      </div>
+
+      <!-- CTA buttons -->
+      <div
+        data-reveal
+        class="hero-button-wrapper-centered mt-[50px] flex flex-wrap justify-center gap-4 transition delay-150 duration-700 sm:gap-6 translate-y-0 opacity-100 scale-100"
+      >
+        {hero.primaryCta && (
+          <a
+            href={hero.primaryCta.href}
+            class="group inline-flex h-[48px] min-w-[180px] items-center justify-center gap-[8px] overflow-hidden rounded-full border border-primary px-[24px] py-[12px] text-[16px] font-medium leading-[1.4] text-primary no-underline xl:h-[55px] xl:text-[18px]"
+          >
+            <span class="translate-x-3 transition-transform duration-300 ease-in-out group-hover:translate-x-0">
+              {hero.primaryCta.label}
+            </span>
+            <img
+              src={arrowOutline.src}
+              alt=""
+              class="-translate-x-6 h-4 w-4 opacity-0 transition-[transform,opacity] duration-300 ease-in-out group-hover:translate-x-0 group-hover:opacity-100"
+            />
+          </a>
+        )}
+        {hero.secondaryCta && (
+          <a
+            href={hero.secondaryCta.href}
+            class="group inline-flex h-[48px] min-w-[180px] items-center justify-center gap-[8px] overflow-hidden rounded-full bg-primary px-[24px] py-[12px] text-[16px] font-medium leading-[1.4] tracking-[-0.16px] text-white no-underline transition-shadow duration-[400ms] ease-in-out hover:shadow-[0_4px_16px_rgba(255,118,89,0.6)] xl:h-[55px] xl:text-[18px]"
+          >
+            <span class="translate-x-3 transition-transform duration-300 ease-in-out group-hover:translate-x-0">
+              {hero.secondaryCta.label}
+            </span>
+            <img
+              src={arrowWhite.src}
+              alt=""
+              class="-translate-x-6 h-4 w-4 opacity-0 transition-[transform,opacity] duration-300 ease-in-out group-hover:translate-x-0 group-hover:opacity-100"
+            />
+          </a>
+        )}
+      </div>
+    </div>
+
+    <!-- Hero image area — .dark-hero-section-image-block -->
+    <div class="relative mx-auto mt-[75px] mb-[-2px] flex max-w-[960px] flex-col items-center justify-end px-[15px] xl:max-w-[926px] xl:px-0 max-lg:mt-10">
+
+        <!-- Shape 1 — dotted grid, top-right -->
+        <img
+          src={shapeDots.src}
+          alt=""
+          aria-hidden="true"
+          class="shape-float-a absolute -top-10 right-0 xl:-right-20 max-lg:w-[100px] max-lg:-top-5 max-md:w-[70px]"
+        />
+
+        <!-- Shape 2 — dotted grid, bottom-left -->
+        <img
+          src={shapeDots.src}
+          alt=""
+          aria-hidden="true"
+          class="shape-float-b absolute bottom-5 -left-5 xl:bottom-[55px] xl:-left-[129px] max-lg:w-[100px] max-lg:-left-[10px] max-md:w-[70px]"
+        />
+
+        <!-- Shape 3 — rectangle, top-right -->
+        <img
+          src={shapeRect.src}
+          alt=""
+          aria-hidden="true"
+          class="shape-float-a absolute -top-[220px] right-0 xl:-right-[115px] max-lg:w-10 max-lg:-top-[100px] max-lg:-right-[10px] max-md:-top-[130px]"
+        />
+
+        <!-- Shape 4 — arrow doodle, top-left -->
+        <img
+          src={shapeArrow.src}
+          alt=""
+          aria-hidden="true"
+          class="shape-float-x absolute top-[-260px] left-0 xl:left-[-120px] max-[991px]:top-[-120px] max-[767px]:w-[60px] max-[767px]:top-[-80px] max-[767px]:left-[-13px] max-[479px]:top-[-25px]"
+        />
+
+        <!-- Main dashboard image -->
+        {hero.image && (
+          <Image
+            src={hero.image}
+            alt={hero.imageAlt ?? 'Hero dashboard'}
+            data-reveal
+            class="relative z-10 w-full translate-y-[-10px] scale-[0.98] rounded-t-[24px] opacity-0 transition duration-700"
+            loading="eager"
+          />
+        )}
+
+        <!-- Floating card one — top-left (natural: 260×377px) -->
+        <Image
+          src={heroElemOne}
+          alt="Hero stat card"
+          width={260}
+          height={377}
+          class="shape-float-b absolute left-0 top-[50px] z-20 w-[220px] xl:w-[260px] xl:-left-[65px] rounded-[16px] shadow-[0_16px_100px_rgba(24,34,58,0.35)] max-lg:w-[21%] max-lg:top-5 max-lg:rounded-[8px] max-md:top-[10px]"
+          loading="eager"
+        />
+
+        <!-- Floating card two — bottom-right (natural: 328×275px) -->
+        <Image
+          src={heroElemTwo}
+          alt="Hero checklist card"
+          width={328}
+          height={275}
+          class="shape-float-a absolute bottom-[55px] right-0 z-20 w-[280px] xl:w-[328px] xl:-right-[85px] rounded-[16px] shadow-[0_16px_166px_rgba(24,34,58,0.35)] max-lg:w-[34%] max-lg:rounded-[8px] max-md:bottom-[10px]"
+          loading="eager"
+        />
+    </div>
+  </section>
+
+) : (
+  <!-- ═══════════════════════════════════════
+       HOME-TWO VARIANT — light, two-column
+  ════════════════════════════════════════ -->
+  <section class="relative overflow-hidden bg-surface pt-36 md:pt-40">
+    <div class="container-main grid gap-12 pb-20 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:pb-24">
+      <div class="max-w-2xl">
+        {hero.eyebrow && (
+          <span class="inline-flex rounded-full border border-black/5 bg-white px-4 py-2 text-xs font-semibold uppercase tracking-[0.24em] text-primary">
+            {hero.eyebrow}
+          </span>
+        )}
+        <h1
+          data-reveal
+          class="mt-6 scale-[0.98] text-balance text-5xl font-semibold leading-[1.02] text-secondary opacity-0 transition duration-700 translate-y-6 md:text-7xl"
+        >
+          <Fragment set:html={hero.title} />
+        </h1>
+        <p
+          data-reveal
+          class="mt-6 max-w-xl scale-[0.98] text-lg leading-8 text-paragraph opacity-0 transition delay-100 duration-700 translate-y-6"
+        >
+          {hero.description}
+        </p>
+
+        <div
+          data-reveal
+          class="mt-10 flex scale-[0.98] flex-wrap gap-4 opacity-0 transition delay-150 duration-700 translate-y-6"
+        >
+          {hero.primaryCta && (
+            <a href={hero.primaryCta.href} class="inline-flex rounded-full bg-primary px-6 py-3.5 text-sm font-semibold text-white">
+              {hero.primaryCta.label}
+            </a>
+          )}
+          {hero.secondaryCta && (
+            <a
+              href={hero.secondaryCta.href}
+              class="inline-flex rounded-full border border-black/5 bg-white px-6 py-3.5 text-sm font-semibold text-secondary"
+            >
+              {hero.secondaryCta.label}
+            </a>
+          )}
+        </div>
+
+        {hero.stats && (
+          <dl class="mt-12 grid max-w-xl gap-6 sm:grid-cols-3">
+            {hero.stats.map((stat) => (
+              <div class="space-y-1">
+                <dt class="text-sm uppercase tracking-[0.22em] text-paragraph/70">{stat.label}</dt>
+                <dd class="text-3xl font-semibold text-secondary">{stat.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+      </div>
+
+      <div class="relative">
+        {hero.image && (
+          <div data-reveal class="relative scale-[0.98] opacity-0 transition duration-700 translate-y-6">
+            <div class="overflow-hidden rounded-[36px] border border-black/5 bg-white shadow-[0_24px_60px_rgba(2,3,21,0.12)]">
+              <Image src={hero.image} alt={hero.imageAlt ?? hero.title} class="h-auto w-full" loading="eager" />
+            </div>
+            {hero.floatingImages?.map((floating) => (
+              <div class:list={['absolute', floating.className]} data-float>
+                <Image
+                  src={floating.image}
+                  alt={floating.alt}
+                  class="h-auto w-full rounded-[24px] border border-white/10 bg-white shadow-[0_24px_60px_rgba(2,3,21,0.12)]"
+                  loading="lazy"
+                />
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  @keyframes hero-float-y-up {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+  @keyframes hero-float-y-down {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(12px); }
+  }
+  @keyframes hero-float-side {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(10px); }
+  }
+
+  .shape-float-a {
+    animation: hero-float-y-up 3.8s ease-in-out infinite;
+  }
+  .shape-float-b {
+    animation: hero-float-y-down 4.5s ease-in-out infinite;
+  }
+  .shape-float-x {
+    animation: hero-float-side 5s ease-in-out infinite;
+  }
+</style>

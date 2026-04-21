@@ -1,0 +1,72 @@
+---
+import { Image } from 'astro:assets';
+import { image } from '../../lib/images';
+
+interface StatItem {
+  value: string;
+  suffix?: string;
+  label: string;
+}
+
+interface Props {
+  heading: string;
+  description: string;
+  stats: StatItem[];
+}
+
+const { heading, description, stats } = Astro.props;
+
+const dottedShapeWhite = image('dotted-shape-white.svg');
+const shapeOne         = image('breadcrumb-shape-one.svg');
+---
+
+<section class="bg-[#201f31] py-[100px]">
+  <div class="container-main">
+    <div class="relative">
+
+      <!-- Section heading (centered, light) -->
+      <div class="mx-auto mb-[60px] flex max-w-[830px] flex-col items-center gap-6 text-center">
+        <h2
+          data-reveal
+          class="text-4xl font-bold leading-tight text-white transition duration-700 translate-y-[60px] opacity-0 scale-[0.98] md:text-5xl"
+        >
+          {heading}
+        </h2>
+        <p
+          data-reveal
+          class="text-lg leading-8 text-white/80 transition delay-100 duration-700 translate-y-[60px] opacity-0 scale-[0.98]"
+        >
+          {description}
+        </p>
+      </div>
+
+      <!-- Stats row -->
+      <div class="flex flex-wrap items-center justify-between gap-8">
+        {stats.map((stat, i) => (
+          <>
+            {i > 0 && (
+              <div class="hidden h-[90px] w-0.5 bg-paragraph md:block" />
+            )}
+            <div
+              data-reveal
+              class="flex min-w-[200px] flex-1 flex-col items-center gap-4 transition duration-700 translate-y-[60px] opacity-0 scale-[0.98]"
+              style={`transition-delay:${i * 80}ms`}
+            >
+              <div class="text-[42px] font-bold leading-[1.2] text-white">
+                {stat.value}{stat.suffix && <span>{stat.suffix}</span>}
+              </div>
+              <p class="text-center text-base text-white">{stat.label}</p>
+            </div>
+          </>
+        ))}
+      </div>
+
+      <!-- Decorative shapes -->
+      <div class="pointer-events-none absolute inset-0">
+        <Image src={dottedShapeWhite} alt="" class="absolute -right-5 -top-[46px]" loading="lazy" />
+        <Image src={shapeOne} alt="" class="absolute -left-[26px] top-[30px]" loading="lazy" />
+      </div>
+
+    </div>
+  </div>
+</section>

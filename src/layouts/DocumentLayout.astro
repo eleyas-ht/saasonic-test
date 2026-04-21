@@ -1,0 +1,51 @@
+---
+import { Font } from 'astro:assets';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth bg-surface">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <Font cssVariable="--font-dm-sans" preload />
+  </head>
+  <body class="bg-surface font-sans text-paragraph antialiased">
+    <slot />
+
+    <script>
+      const revealItems = [...document.querySelectorAll('[data-reveal]')];
+      if (revealItems.length) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.remove('translate-y-[60px]', 'opacity-0', 'scale-[0.98]');
+                entry.target.classList.add('translate-y-0', 'opacity-100', 'scale-100');
+                observer.unobserve(entry.target);
+              }
+            }
+          },
+          { threshold: 0.14 }
+        );
+
+        for (const item of revealItems) {
+          observer.observe(item);
+        }
+      }
+    </script>
+  </body>
+</html>

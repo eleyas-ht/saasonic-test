@@ -1,0 +1,724 @@
+---
+import { Image } from 'astro:assets';
+import { image } from '../../lib/images';
+import type { LinkItem, SocialLink } from '../../lib/types';
+
+interface Props {
+  variant?: 'marketing' | 'simple' | 'with-cta';
+  services: LinkItem[];
+  about: LinkItem[];
+  utilities: LinkItem[];
+  socials: SocialLink[];
+}
+
+const { variant = 'marketing', services, about, utilities, socials } = Astro.props;
+
+const logo = image('brand-logo.png');
+
+// Dark (default) icon per social platform
+const darkIconMap: Record<string, string> = {
+  facebook:  'facebook-dark.svg',
+  instagram: 'instagram-dark.svg',
+  twitter:   'twitter-dark.svg',
+  linkedin:  'linkdin-dark.svg',
+  youtube:   'youtube-dark.svg',
+};
+
+// Primary (hover) icon — not all platforms have one
+const primaryIconMap: Record<string, string | null> = {
+  facebook:  'facebook-primary.svg',
+  instagram: 'instagram-primary.svg',
+  twitter:   'twitter-primary.svg',
+  linkedin:  null,
+  youtube:   'youtube-primary.svg',
+};
+
+// White (hover) icon for footer-with-cta social links
+const whiteIconMap: Record<string, string | null> = {
+  facebook:  'facebook-white.svg',
+  instagram: 'instagram-white.svg',
+  twitter:   'twitter-white.svg',
+  linkedin:  'linkdin-white.svg',
+  youtube:   null,
+};
+
+const arrowOutline = image('primary-arrow-right.svg');
+const arrowWhite   = image('arrow-right.svg');
+---
+
+{variant === 'with-cta' ? (
+
+  <!--
+    footer-with-cta  (home-two variant)
+    Structure:
+      1. footer-cta-wrapper    — CTA bar:  heading (left) + two buttons (right)
+      2. footer-with-cta-main  — 5-column grid: logo/socials | Services | About | Utilities | Newsletter
+      3. footer-copyright-block — dark bar at bottom
+    Background: white throughout; copyright bar is bg-secondary
+  -->
+  <footer class="bg-white">
+
+    <!-- ── 1. CTA bar ────────────────────────────────── -->
+    <!--
+      footer-cta-wrapper
+      Default (1280px+): py-[60px], border-bottom 1px solid #e5e7eb
+      ≤991px: py-[40px]
+      ≤767px: py-[30px]
+    -->
+    <div class="border-b border-[#e5e7eb] py-[60px]
+                max-[991px]:py-[40px]
+                max-[767px]:py-[30px]">
+      <div class="container-main">
+        <!--
+          footer-cta-flex
+          Default: flex, items-center, justify-between, gap-[60px]
+          ≤767px: flex-col, items-start, gap-[30px]
+        -->
+        <div class="flex items-center justify-between gap-[60px]
+                    max-[767px]:flex-col max-[767px]:items-start max-[767px]:gap-[30px]">
+
+          <!--
+            footer-cta-heading-wrapper
+            Default: max-w-[550px]
+            ≤1279px: max-w-[460px]
+            ≤991px: max-w-[380px]
+          -->
+          <div class="max-w-[732px]">
+            <!--
+              footer-cta-heading
+              Default (1280px+): 40px, bold, tracking-[-0.4px], secondary
+              ≤1279px: 36px
+              ≤991px: 32px
+              ≤767px: 26px
+            -->
+            <h2 class="text-[42px] font-bold leading-[1.3] tracking-[-0.42px] text-secondary
+                       max-[1279px]:text-[36px]
+                       max-[991px]:text-[32px]
+                       max-[767px]:text-[26px]">
+              Ready to experience the future of business technology?
+            </h2>
+          </div>
+
+          <!--
+            footer-cta-button-wrapper
+            Default: flex, shrink-0, gap-4
+            ≤479px: flex-col, items-start
+          -->
+          <div class="flex shrink-0 gap-4 max-[479px]:flex-col max-[479px]:items-start">
+
+            <!-- outline-button: Book a demo -->
+            <a
+              href="/request-a-demo"
+              class="group inline-flex h-[55px] min-w-[180px] items-center justify-center
+                     gap-2 overflow-hidden rounded-full border border-primary px-6
+                     text-[18px] font-medium text-primary no-underline
+                     transition-colors duration-300 hover:bg-primary/5
+                     max-[767px]:h-12 max-[767px]:min-w-[160px] max-[767px]:text-base"
+            >
+              <span class="translate-x-3 transition-transform duration-300 group-hover:translate-x-0">
+                Book a demo
+              </span>
+              <img
+                src={arrowOutline.src}
+                alt=""
+                aria-hidden="true"
+                class="-translate-x-6 h-4 w-4 opacity-0 transition-[transform,opacity] duration-300
+                       group-hover:translate-x-0 group-hover:opacity-100"
+              />
+            </a>
+
+            <!-- primary-button: Get started -->
+            <a
+              href="/pricing"
+              class="group inline-flex h-[55px] min-w-[180px] items-center justify-center
+                     gap-2 overflow-hidden rounded-full bg-primary px-6
+                     text-[18px] font-medium text-white no-underline
+                     transition-shadow duration-300 hover:shadow-[0_4px_16px_rgba(255,118,89,0.6)]
+                     max-[767px]:h-12 max-[767px]:min-w-[160px] max-[767px]:text-base"
+            >
+              <span class="translate-x-3 transition-transform duration-300 group-hover:translate-x-0">
+                Get started
+              </span>
+              <img
+                src={arrowWhite.src}
+                alt=""
+                aria-hidden="true"
+                class="-translate-x-6 h-4 w-4 opacity-0 transition-[transform,opacity] duration-300
+                       group-hover:translate-x-0 group-hover:opacity-100"
+              />
+            </a>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 2. Footer main content ─────────────────────── -->
+    <!--
+      footer-with-cta-main-wrapper
+      Default (1280px+): py-[60px]
+      ≤991px: py-[40px]
+      ≤767px: py-[30px]
+    -->
+    <div class="py-[60px] max-[991px]:py-[40px] max-[767px]:py-[30px]">
+      <div class="container-main">
+
+        <!--
+          footer-with-cta-inner-wrapper
+          Default (1280px+): 5-col grid  [1fr 0.8fr 0.8fr 0.8fr 1.6fr], gap-[60px]
+          1024–1279px:       same grid,  gap-[40px]
+          768–991px:         2-col grid, gap-[40px], newsletter spans full width
+          ≤767px:            1-col
+        -->
+        <div class="grid grid-cols-[1fr_0.8fr_0.8fr_0.8fr_1.6fr] items-start gap-[60px]
+                    max-[1279px]:gap-[40px]
+                    max-[991px]:grid-cols-[repeat(2,1fr)] max-[991px]:gap-10
+                    max-[767px]:grid-cols-1 max-[767px]:gap-8">
+
+          <!-- ① Brand wrapper: logo + social icons -->
+          <!--
+            footer-with-cta-brand-wrapper
+            Default: flex-col, gap-[24px]
+          -->
+          <div class="flex flex-col gap-6">
+            <a href="/" aria-label="SaaSonic">
+              <Image src={logo} alt="Brand Logo" loading="lazy" class="h-auto w-auto" />
+            </a>
+
+            <!--
+              footer-social-link-wrapper
+              Default: flex, gap-3
+            -->
+            <div class="flex gap-3">
+              {socials.map((social) => {
+                const darkIcon  = image(darkIconMap[social.icon]);
+                const whiteFile = whiteIconMap[social.icon];
+                const whiteIcon = whiteFile ? image(whiteFile) : null;
+                return (
+                  <!--
+                    footer-with-cta-social-link
+                    36×36 circle, border 1px solid #9da4ae
+                    Hover: bg-secondary, border-secondary
+                    Dark icon fades out; white icon fades in
+                  -->
+                  <a
+                    href={social.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={social.label}
+                    class="group relative flex size-[36px] items-center justify-center
+                           rounded-full border border-[#9da4ae]
+                           transition duration-300 hover:border-secondary hover:bg-secondary"
+                  >
+                    <img
+                      src={darkIcon.src}
+                      alt={social.label}
+                      loading="lazy"
+                      class="transition-opacity duration-300 group-hover:opacity-0"
+                    />
+                    {whiteIcon && (
+                      <img
+                        src={whiteIcon.src}
+                        alt=""
+                        aria-hidden="true"
+                        loading="lazy"
+                        class="absolute opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                      />
+                    )}
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+
+          <!-- ② Services column -->
+          <!--
+            footer-inner-flex-column
+            Default: flex-col, gap-[24px] (heading + links)
+          -->
+          <div class="flex flex-col gap-6">
+            <!--
+              footer-heading
+              20px, font-medium, secondary, tracking-[-0.2px]
+            -->
+            <p class="text-[20px] font-medium leading-[1.4] tracking-[-0.2px] text-secondary">
+              Services
+            </p>
+            <!--
+              footer-link-wrapper: flex-col, gap-2
+              footer-link: text-paragraph, tracking-[-0.16px], hover:text-primary
+            -->
+            <div class="flex flex-col gap-2">
+              {services.map((link) => (
+                <a
+                  href={link.href}
+                  class="inline-block text-paragraph tracking-[-0.16px] no-underline
+                         transition-colors duration-300 hover:text-primary"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <!-- ③ About column -->
+          <div class="flex flex-col gap-6">
+            <p class="text-[20px] font-medium leading-[1.4] tracking-[-0.2px] text-secondary">
+              About
+            </p>
+            <div class="flex flex-col gap-2">
+              {about.map((link) => (
+                <a
+                  href={link.href}
+                  class="inline-block text-paragraph tracking-[-0.16px] no-underline
+                         transition-colors duration-300 hover:text-primary"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <!-- ④ Utility pages column -->
+          <div class="flex flex-col gap-6">
+            <p class="text-[20px] font-medium leading-[1.4] tracking-[-0.2px] text-secondary">
+              Utility pages
+            </p>
+            <div class="flex flex-col gap-2">
+              {utilities.map((link) => (
+                <a
+                  href={link.href}
+                  class="inline-block text-paragraph tracking-[-0.16px] no-underline
+                         transition-colors duration-300 hover:text-primary"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <!-- ⑤ Newsletter column -->
+          <!--
+            footer-with-cta-newsletter
+            At tablet (991px) spans 2 cols so it gets full width
+          -->
+          <div class="flex flex-col gap-6 max-[991px]:col-span-2 max-[767px]:col-span-1">
+            <!--
+              footer-heading (newsletter)
+              Same style: 20px, medium, secondary
+            -->
+            <p class="text-[20px] font-medium leading-[1.4] tracking-[-0.2px] text-secondary">
+              Subscribe to our newsletter to stay updated
+            </p>
+
+            <!--
+              newsletter-form
+              flex-col, gap-[24px]
+            -->
+            <form class="flex flex-col gap-6" novalidate>
+
+              <!--
+                newsletter-input-field
+                Transparent bg, bottom-border only: 1px solid #d2d6db
+                h-[32px], pb-[8px], text-[16px]
+                Placeholder: #9da4ae
+                Focus: border-primary
+              -->
+              <div>
+                <label class="sr-only" for="cta-footer-email">Email address</label>
+                <input
+                  id="cta-footer-email"
+                  type="email"
+                  name="email"
+                  placeholder="Enter your email address"
+                  class="w-full h-[32px] bg-transparent
+                         border-0 border-b border-[#d2d6db]
+                         p-0 pb-2
+                         text-[16px] text-secondary placeholder:text-[#9da4ae]
+                         outline-none focus:border-primary
+                         transition-colors duration-300"
+                />
+              </div>
+
+              <!--
+                newsletter-submit-button-block
+                Flex row with "Subscribe" text + arrow SVG, in primary color
+              -->
+              <button
+                type="submit"
+                class="group inline-flex w-fit items-center gap-2
+                       text-[18px] font-medium text-primary
+                       transition-opacity duration-300 hover:opacity-75"
+              >
+                Subscribe
+                <!-- newsletter-arrow (inline SVG from Webflow) -->
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="17"
+                  viewBox="0 0 16 17"
+                  fill="none"
+                  aria-hidden="true"
+                  class="shrink-0 transition-transform duration-300 group-hover:translate-x-1"
+                >
+                  <path
+                    d="M9.62012 3.96875L13.6668 8.01542L9.62012 12.0621"
+                    stroke="#FF7659"
+                    stroke-width="1.5"
+                    stroke-miterlimit="10"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M2.33325 8.01562H13.5533"
+                    stroke="#FF7659"
+                    stroke-width="1.5"
+                    stroke-miterlimit="10"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 3. Copyright bar ───────────────────────────── -->
+    <!--
+      footer-copyright-block
+      bg-secondary (#020315), py-[16px]
+      footer-copyright-flex: flex, flex-wrap, justify-between, gap-[10px]
+      ≤1023px: justify-center
+      ≤767px: text-center
+    -->
+    <div class="bg-secondary py-[16px]">
+      <div class="container-main">
+        <div class="flex flex-wrap justify-between gap-[10px] text-white
+                    max-lg:justify-center max-md:text-center">
+
+          <div class="text-white">
+            <a
+              href="/terms-conditions"
+              class="text-white no-underline transition-colors duration-300 hover:text-primary"
+            >Terms &amp; conditions</a>
+            {' | '}
+            <a
+              href="/privacy-policy"
+              class="text-white no-underline transition-colors duration-300 hover:text-primary"
+            >Privacy policy</a>
+          </div>
+
+          <div class="text-white">
+            Copyright © <strong class="font-bold">SaaSonic </strong>| Designed by{' '}
+            <a
+              href="https://hasthemes.com/"
+              target="_blank"
+              rel="noreferrer"
+              class="font-bold text-white no-underline transition-colors duration-300 hover:text-primary"
+            >Hasthemes</a>
+            {' '}- Powered by -{' '}
+            <a
+              href="https://astro.build/"
+              target="_blank"
+              rel="noreferrer"
+              class="font-bold text-white no-underline transition-colors duration-300 hover:text-primary"
+            >Astro</a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </footer>
+
+) : variant === 'simple' ? (
+  <footer class="border-t border-black/5 bg-white">
+    <div class="container-main flex items-center justify-between gap-4 py-8 text-sm text-paragraph">
+      <p>Copyright © SaaSonic. Built with Astro and Tailwind.</p>
+      <a href="/" class="font-semibold text-secondary">Back to home</a>
+    </div>
+  </footer>
+) : (
+  <footer class="bg-surface">
+
+    <!--
+      Padded wrapper: brand row + main content
+      py-[100px] top and bottom (equal spacing)
+      ≤1023px (max-lg): py-[60px]
+      ≤767px  (max-md): py-[40px]
+    -->
+    <div class="py-[100px] max-lg:py-[60px] max-md:py-[40px]">
+
+    <!--
+      .footer-brand-wrapper > .main-container > .footer-brand-flex
+      .footer-brand-flex: flex, justify-between, items-center
+        pb-[40px], border-bottom 1px solid #e5e7eb
+      ≤479px (max-sm): flex-wrap, gap-5
+    -->
+    <div class="container-main">
+      <div class="flex items-center justify-between pb-[40px] border-b border-[#e5e7eb]
+                  max-sm:flex-wrap max-sm:gap-5">
+
+        <!-- Logo -->
+        <a href="/" aria-label="SaaSonic">
+          <Image src={logo} alt="Brand Logo" loading="lazy" class="h-auto w-auto" />
+        </a>
+
+        <!--
+          .footer-social-link-wrapper: flex, items-center, gap-4
+        -->
+        <div class="flex items-center gap-4">
+          {socials.map((social) => {
+            const darkIcon  = image(darkIconMap[social.icon]);
+            const primaryFile = primaryIconMap[social.icon];
+            const primaryIcon = primaryFile ? image(primaryFile) : null;
+            return (
+              <!--
+                .footer-social-link
+                40×40 circle, border 1px solid #020315
+                Hover: border + bg → #ffe9dc (--color--background-02)
+                Dual-image swap on hover
+              -->
+              <a
+                href={social.href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={social.label}
+                class="group relative flex size-[40px] items-center justify-center
+                       rounded-full border border-secondary
+                       transition duration-300 hover:border-[#ffe9dc] hover:bg-[#ffe9dc]"
+              >
+                <!-- .social-icon: visible by default, fades out on hover -->
+                <img
+                  src={darkIcon.src}
+                  alt={social.label}
+                  loading="lazy"
+                  class="transition-opacity duration-300 group-hover:opacity-0"
+                />
+                <!-- .social-icon-hover: hidden by default, fades in on hover -->
+                {primaryIcon && (
+                  <img
+                    src={primaryIcon.src}
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                    class="absolute opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                  />
+                )}
+              </a>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+
+    <!--
+      .footer-main-wrapper
+      pt: 40px (--section-gap--extra-small) — space between brand row and nav columns
+      ≤479px (max-sm): pt-[30px]
+    -->
+    <div class="container-main pt-[40px] max-sm:pt-[30px]">
+
+      <!--
+        .footer-main-flexbox
+        @1280px+ (DEFAULT): flex, justify-between, items-start, gap-[80px]
+        ≤1023px (max-lg): gap-[30px], flex-wrap
+        ≤479px  (max-sm): flex-col, justify-start
+      -->
+      <div class="flex items-start justify-between gap-[80px]
+                  max-lg:gap-[30px] max-lg:flex-wrap
+                  max-sm:flex-col max-sm:justify-start">
+
+        <!--
+          .footer-newsletter-block
+          @1280px+ (DEFAULT): max-w-[260px], mr-[220px]
+          ≤1023px (max-lg): mr-0
+          ≤767px  (max-md): w-full max-w-none
+          ≤479px  (max-sm): max-w-[260px]
+        -->
+        <div class="max-w-[260px] mr-[220px]
+                    max-lg:mr-0
+                    max-md:w-full max-md:max-w-none
+                    max-sm:max-w-[260px]">
+
+          <!--
+            .footer-heading
+            color: secondary, 20px, font-medium, tracking-[-0.2px], mb-[24px]
+            ≤479px: mb-[16px]
+          -->
+          <p class="text-secondary text-[20px] font-medium leading-[1.4] tracking-[-0.2px]
+                    mb-[24px] max-sm:mb-[16px]">
+            Subscribe to our newsletter to stay updated
+          </p>
+
+          <!--
+            .newsletter-form: flex-col, gap-[24px]
+            ≤767px: max-w-[340px]
+          -->
+          <form class="flex flex-col gap-[24px] max-md:max-w-[340px]" novalidate>
+            <div>
+              <label class="sr-only" for="footer-email">Email address</label>
+              <!--
+                .newsletter-input-field
+                transparent bg, bottom-border only: 1px solid #d2d6db
+                h-[32px], padding: 0 14px 8px 0
+                font-size: 16px, color: #9da4ae (placeholder)
+                focus: border-bottom → primary color
+              -->
+              <input
+                id="footer-email"
+                type="email"
+                name="email"
+                placeholder="Enter your email address"
+                class="w-full h-[32px] bg-transparent
+                       border-0 border-b border-[#d2d6db]
+                       p-0 pb-2 pr-[14px]
+                       text-[16px] text-secondary placeholder:text-[#9da4ae]
+                       outline-none focus:border-primary
+                       transition-colors duration-300"
+              />
+            </div>
+
+            <!--
+              .newsletter-primary-button
+              bg-primary, white text, rounded-full
+              padding: 12px 24px, font-size: 18px, font-medium
+              hover: box-shadow glow
+            -->
+            <button
+              type="submit"
+              class="inline-flex self-start items-center justify-center
+                     rounded-full bg-primary px-6 py-3
+                     text-[18px] font-medium leading-[1.4] tracking-[-0.16px] text-white
+                     transition-shadow duration-300
+                     hover:shadow-[0_4px_16px_rgba(255,118,89,0.6)]"
+            >
+              Subscribe
+            </button>
+          </form>
+        </div>
+
+        <!--
+          .footer-main-flex-column (Services)
+          @1280px+ (DEFAULT): min-w-[150px]
+          ≤767px (max-md): min-w-auto
+        -->
+        <div class="min-w-[150px] max-md:min-w-0">
+          <p class="text-secondary text-[20px] font-medium leading-[1.4] tracking-[-0.2px]
+                    mb-[24px] max-sm:mb-[16px]">
+            Services
+          </p>
+          <!--
+            .footer-link-wrapper: flex-col, gap-2
+            .footer-link: text-paragraph, tracking-[-0.16px], hover:text-primary
+          -->
+          <div class="flex flex-col gap-2">
+            {services.map((link) => (
+              <a
+                href={link.href}
+                class="inline-block text-paragraph tracking-[-0.16px] no-underline
+                       transition-colors duration-300 hover:text-primary"
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <!-- .footer-main-flex-column (About) -->
+        <div class="min-w-[150px] max-md:min-w-0">
+          <p class="text-secondary text-[20px] font-medium leading-[1.4] tracking-[-0.2px]
+                    mb-[24px] max-sm:mb-[16px]">
+            About
+          </p>
+          <div class="flex flex-col gap-2">
+            {about.map((link) => (
+              <a
+                href={link.href}
+                class="inline-block text-paragraph tracking-[-0.16px] no-underline
+                       transition-colors duration-300 hover:text-primary"
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <!-- .footer-main-flex-column (Utility pages) -->
+        <div class="min-w-[150px] max-md:min-w-0">
+          <p class="text-secondary text-[20px] font-medium leading-[1.4] tracking-[-0.2px]
+                    mb-[24px] max-sm:mb-[16px]">
+            Utility pages
+          </p>
+          <div class="flex flex-col gap-2">
+            {utilities.map((link) => (
+              <a
+                href={link.href}
+                class="inline-block text-paragraph tracking-[-0.16px] no-underline
+                       transition-colors duration-300 hover:text-primary"
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    </div>{/* end py-[100px] wrapper */}
+
+    <!--
+      .footer-copyright-block
+      bg-secondary (#020315), py-[16px]
+      .footer-copyright-flex: flex, flex-wrap, justify-between, gap-[10px]
+      ≤1023px (max-lg): justify-center
+      .footer-copyright-text: text-white
+      ≤767px (max-md): text-center
+    -->
+    <div class="bg-secondary py-[16px]">
+      <div class="container-main">
+        <div class="flex flex-wrap justify-between gap-[10px] text-white
+                    max-lg:justify-center max-md:text-center">
+
+          <!-- Terms & Privacy links -->
+          <div class="text-white">
+            <a
+              href="/terms-conditions"
+              class="text-white no-underline transition-colors duration-300 hover:text-primary"
+            >Terms &amp; conditions</a>
+            {' | '}
+            <a
+              href="/privacy-policy"
+              class="text-white no-underline transition-colors duration-300 hover:text-primary"
+            >Privacy policy</a>
+          </div>
+
+          <!-- Copyright notice -->
+          <div class="text-white">
+            Copyright © <strong class="font-bold">SaaSonic </strong>| Designed by{' '}
+            <a
+              href="https://hasthemes.com/"
+              target="_blank"
+              rel="noreferrer"
+              class="font-bold text-white no-underline transition-colors duration-300 hover:text-primary"
+            >Hasthemes</a>
+            {' '}- Powered by -{' '}
+            <a
+              href="https://astro.build/"
+              target="_blank"
+              rel="noreferrer"
+              class="font-bold text-white no-underline transition-colors duration-300 hover:text-primary"
+            >Astro</a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </footer>
+)}

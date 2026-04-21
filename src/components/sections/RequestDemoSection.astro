@@ -1,0 +1,161 @@
+---
+import { Image } from 'astro:assets';
+import { image } from '../../lib/images';
+
+interface Props {
+  subtitle?: string;
+  heading: string;
+  paragraph: string;
+  benefits?: string[];
+  fields: { label: string; name: string; type?: string; placeholder: string }[];
+  submitLabel: string;
+}
+
+const {
+  subtitle = 'Product demo',
+  heading,
+  paragraph,
+  benefits = [],
+  fields,
+  submitLabel
+} = Astro.props;
+
+const dottedShape = image('dotted-shape.svg');
+const arrowShape  = image('arrow-shape.svg');
+const shapeOne    = image('breadcrumb-shape-one.svg');
+const rectShape   = image('rectangle-shape.svg');
+---
+
+<section class="relative flex flex-col justify-center overflow-hidden bg-surface min-h-[536px] pt-[196px] pb-[80px]">
+
+  <!-- Vertical line shapes -->
+  <div class="pointer-events-none absolute inset-0 flex max-w-[1610px] w-full justify-between mx-auto">
+    {Array.from({ length: 10 }).map(() => (
+      <div class="h-full w-px bg-[#4d5761]/8" />
+    ))}
+  </div>
+
+  <!-- Diamond star — top-right decoration -->
+  <div class="pointer-events-none absolute top-[80px] right-[60px] z-[2]">
+    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 0 C24 0 26 18 28 20 C30 22 48 24 48 24 C48 24 30 26 28 28 C26 30 24 48 24 48 C24 48 22 30 20 28 C18 26 0 24 0 24 C0 24 18 22 20 20 C22 18 24 0 24 0Z" fill="#029c78"/>
+    </svg>
+  </div>
+
+  <div class="container-main relative z-[1]">
+    <div class="grid items-center gap-[30px] md:grid-cols-[0.85fr_1fr]">
+
+      <!-- Left: heading + benefits + arrow decoration -->
+      <div class="flex flex-col gap-6">
+        <div class="flex flex-col gap-4">
+          {subtitle && (
+            <p
+              data-reveal
+              class="text-sm font-semibold uppercase tracking-[0.2em] text-primary opacity-0 translate-y-[60px] transition duration-700"
+            >
+              {subtitle}
+            </p>
+          )}
+          <h1
+            data-reveal
+            class="text-balance text-[56px] font-bold leading-[1.1] text-secondary opacity-0 translate-y-[60px] transition delay-75 duration-700"
+          >
+            {heading}
+          </h1>
+          <p
+            data-reveal
+            class="max-w-[430px] text-lg leading-8 text-paragraph opacity-0 translate-y-[60px] transition delay-100 duration-700"
+          >
+            {paragraph}
+          </p>
+        </div>
+
+        {benefits.length > 0 && (
+          <ul
+            data-reveal
+            class="flex flex-col gap-[18px] opacity-0 translate-y-[60px] transition delay-150 duration-700"
+          >
+            {benefits.map((benefit) => (
+              <li class="flex items-center gap-4 text-base text-paragraph">
+                <span class="inline-flex size-[26px] shrink-0 items-center justify-center rounded-full border-2 border-primary">
+                  <span class="size-[10px] rounded-full bg-primary" />
+                </span>
+                {benefit}
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <!-- Arrow shape decoration -->
+        <div
+          data-reveal
+          class="mt-2 opacity-0 translate-y-[60px] transition delay-200 duration-700"
+        >
+          <Image src={arrowShape} alt="" loading="lazy" class="w-[90px] opacity-80" />
+        </div>
+      </div>
+
+      <!-- Right: dark form card -->
+      <div
+        data-reveal
+        class="relative rounded-[20px] bg-secondary p-8 opacity-0 translate-y-[-60px] transition delay-100 duration-700"
+      >
+        <form class="grid grid-cols-2 gap-5">
+          {fields.map((field) => (
+            <div class:list={['flex flex-col gap-2', field.type === 'textarea' ? 'col-span-2' : '']}>
+              <label for={field.name} class="text-sm font-medium text-white">
+                {field.label}
+              </label>
+              {field.type === 'textarea' ? (
+                <textarea
+                  id={field.name}
+                  name={field.name}
+                  placeholder={field.placeholder}
+                  rows={7}
+                  class="w-full resize-none rounded-xl border border-white/10 bg-[#0d1128] px-4 py-3 text-base text-white placeholder:text-white/30 focus:outline-none focus:ring-1 focus:ring-primary/40"
+                />
+              ) : (
+                <input
+                  id={field.name}
+                  name={field.name}
+                  type={field.type ?? 'text'}
+                  placeholder={field.placeholder}
+                  class="w-full rounded-xl border border-white/10 bg-[#0d1128] px-4 py-3 text-base text-white placeholder:text-white/30 focus:outline-none focus:ring-1 focus:ring-primary/40"
+                />
+              )}
+            </div>
+          ))}
+          <!-- Submit row -->
+          <div class="col-span-2 flex justify-end pt-2">
+            <button
+              type="submit"
+              class="h-[52px] rounded-full bg-primary px-10 text-base font-medium text-white transition-shadow duration-300 hover:shadow-[0_8px_28px_rgba(255,118,89,0.45)]"
+            >
+              {submitLabel}
+            </button>
+          </div>
+        </form>
+
+        <!-- Dotted shape corner decoration -->
+        <Image
+          src={dottedShape}
+          alt=""
+          class="pointer-events-none absolute -bottom-6 -right-6 opacity-20"
+          loading="lazy"
+        />
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Decorative background shapes -->
+  <div class="pointer-events-none absolute inset-0 overflow-hidden">
+    <div class="relative h-full max-w-[960px] mx-auto">
+      <Image src={shapeOne} alt="" class="absolute bottom-[62px] left-0" loading="lazy" />
+      <Image src={rectShape} alt="" class="absolute -bottom-7 right-[50px]" loading="lazy" />
+      <div class="absolute -bottom-[140px] left-0 h-[357px] w-[357px] rounded-full bg-[#ff76591a] blur-[86px]" />
+      <div class="absolute -bottom-[135px] right-7 h-[345px] w-[345px] rounded-full bg-[#01735866] opacity-[0.13] blur-[85px]" />
+    </div>
+  </div>
+
+</section>

@@ -1,0 +1,653 @@
+---
+import { Image } from 'astro:assets';
+import SectionIntro from '../common/SectionIntro.astro';
+import type { CardItem, SectionIntro as IntroData } from '../../lib/types';
+import { image as getImage } from '../../lib/images';
+
+interface Props {
+  intro: IntroData;
+  items: CardItem[];
+  variant?: 'feature' | 'service' | 'integration' | 'team' | 'blog';
+  columns?: 2 | 3;
+  layout?: 'default' | 'home-one' | 'home-two';
+  viewAllHref?: string;
+}
+
+const { intro, items, variant = 'feature', columns = 3, layout = 'default', viewAllHref } = Astro.props;
+const gridClass =
+  columns === 2 ? 'lg:grid-cols-2' : 'md:grid-cols-2 xl:grid-cols-3';
+
+const headingTextShape = getImage('heading-text-shape.svg');
+const arrowOutline = getImage('primary-arrow-right.svg');
+const arrowWhite = getImage('arrow-right.svg');
+const featureShapeOne = getImage('arrow-shape.svg');   // calligraphic arrow — green card
+const featureShapeTwo = getImage('dotted-shape-ligt.svg');  // dot grid — peach card
+const fbPrimary   = getImage('facebook-primary.svg');
+const fbWhite     = getImage('facebook-white.svg');
+const igPrimary   = getImage('instagram-primary.svg');
+const igWhite     = getImage('instagram-white.svg');
+const twPrimary   = getImage('twitter-primary.svg');
+const twWhite     = getImage('twitter-white.svg');
+---
+
+{/* ─── HOME-TWO FEATURE LAYOUT ─── */}
+{/* Webflow: feature-section.section-gap
+    Container: border+rounded card (feature-container)
+    List: flex-col rows, alternate row-reverse on even items
+    Content side: flex-none max-w-[480px], gap-36px between text-block & button
+    Text block: gap-16px (name / h3 / p)
+    Image side: flex-1, fills remaining width
+*/}
+{variant === 'feature' && layout === 'home-two' ? (
+  <section class="overflow-hidden py-[130px] max-[1279px]:py-[100px] max-[991px]:py-[80px] max-[767px]:py-[60px]">
+    <div class="container-main">
+
+      {/* ── section-heading-wrapper.max-width-version-three ── */}
+      <div class="mx-auto mb-[60px] flex flex-col items-center gap-6 text-center
+                  max-w-[695px]
+                  max-[1279px]:max-w-[630px]
+                  max-[991px]:max-w-[550px] max-[991px]:mb-[40px]
+                  max-[767px]:mb-[30px] max-[767px]:gap-4">
+        <h2
+          data-reveal
+          class="text-[44px] font-bold leading-[1.3] tracking-[-0.42px] text-secondary opacity-0 translate-y-[60px] transition duration-700"
+        >
+          {intro.title}
+        </h2>
+        {intro.description && (
+          <p
+            data-reveal
+            class="leading-relaxed text-paragraph opacity-0 translate-y-[60px] transition delay-75 duration-700"
+          >
+            {intro.description}
+          </p>
+        )}
+      </div>
+
+      {/* ── feature-container: bordered rounded card ── */}
+      <div class="rounded-[16px] border border-[#d2d6db] p-[85px]
+                  max-[1279px]:p-[55px]
+                  max-[991px]:p-[40px]
+                  max-[767px]:p-6">
+
+        {/* ── feature-list: vertical stack of rows ── */}
+        <div class="flex flex-col gap-[40px]">
+          {items.map((item, i) => (
+            <div
+              data-reveal
+              class:list={[
+                /* base row */
+                'flex items-center justify-between opacity-0 translate-y-[60px] transition duration-700',
+                /* stagger */
+                i === 0 ? '' : i === 1 ? 'delay-100' : 'delay-200',
+                /* horizontal gap: 80px default (1280px+), 40px below */
+                'gap-[80px] max-[1279px]:gap-[40px]',
+                /* even rows reverse (nth-child 2n = index 1, 3, …) */
+                i % 2 === 1 ? 'flex-row-reverse' : '',
+                /* mobile: always stack text-first */
+                'max-[767px]:flex-col max-[767px]:items-start max-[767px]:gap-[30px]',
+              ]}
+            >
+              {/* ── feature-list-content-wrapper ── */}
+              <div class="flex flex-none flex-col gap-[36px]
+                          max-w-[480px]
+                          max-[1279px]:max-w-[400px]
+                          max-[767px]:max-w-none max-[767px]:w-full">
+
+                {/* ── feature-list-content-block (name / h3 / p) ── */}
+                <div class="flex flex-col items-start gap-4">
+                  {item.eyebrow && (
+                    <div class="font-bold uppercase leading-[1.2] tracking-[1.6px] text-primary">
+                      {item.eyebrow}
+                    </div>
+                  )}
+                  <h3 class="m-0 text-[42px] font-medium leading-[1.2] tracking-[-0.42px] text-secondary
+                             max-[1279px]:text-[36px] max-[1279px]:tracking-[-0.36px]
+                             max-[767px]:text-[28px] max-[767px]:tracking-[-0.28px]">
+                    {item.title}
+                  </h3>
+                  <p class="leading-relaxed text-paragraph">
+                    {item.description}
+                  </p>
+                </div>
+
+                {/* ── outline-button: Learn more ── */}
+                {item.href && (
+                  <a
+                    href={item.href}
+                    class="group inline-flex self-start w-fit h-[55px] min-w-[180px] items-center justify-center gap-2
+                           rounded-full border border-primary px-6
+                           text-[18px] font-medium text-primary no-underline
+                           transition-[border-color,box-shadow] duration-300 hover:border-primary/70 hover:shadow-[0_2px_12px_rgba(255,118,89,0.18)]
+                           max-[1279px]:h-[48px] max-[1279px]:text-base
+                           max-[767px]:min-w-[160px]"
+                  >
+                    <span class="translate-x-3 transition-transform duration-300 group-hover:translate-x-0">
+                      Learn more
+                    </span>
+                    <img
+                      src={arrowOutline.src}
+                      alt=""
+                      aria-hidden="true"
+                      class="-translate-x-6 h-4 w-4 opacity-0 transition-[transform,opacity] duration-300
+                             group-hover:translate-x-0 group-hover:opacity-100"
+                    />
+                  </a>
+                )}
+              </div>
+
+              {/* ── feature-list-image-wrapper ── */}
+              {item.image && (
+                <div class="flex min-w-0 flex-1 items-center justify-center">
+                  <Image
+                    src={item.image}
+                    alt={item.alt ?? item.title}
+                    class="h-auto w-full max-w-full rounded-[8px] object-contain"
+                    loading={i === 0 ? 'eager' : 'lazy'}
+                  />
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+) : variant === 'feature' && layout === 'home-one' ? (
+  <section class="overflow-hidden py-20 md:py-[112px] xl:py-[130px]">
+    <div class="container-main">
+
+      {/* ── .section-heading-flexbox: row, items-center, space-between, gap 40→124px, mb-60px ── */}
+      <div class="mb-[60px] flex flex-col gap-[40px] md:flex-row md:items-center md:justify-between xl:gap-[124px]">
+
+        {/* ── .section-heading-block.feature-heading-block: max-w-[600px]→xl:620px ── */}
+        <div
+          data-reveal
+          class="flex max-w-[600px] flex-col items-start gap-6 xl:max-w-[620px] opacity-0 translate-y-6 scale-[0.98] transition duration-700"
+        >
+          {/* h2 size/weight/tracking/leading now from @layer base in global.css */}
+          <h2 class="text-balance text-secondary text-[44px] xl:text-[56px] font-bold leading-[1.3] tracking-[-0.42px] xl:tracking-[-0.56px] m-0">
+            {intro.title}
+          </h2>
+        </div>
+
+        {/* ── .section-heading-paragraph-block: flex-col, gap-24px ── */}
+        <div
+          data-reveal
+          class="flex flex-col items-start gap-6 opacity-0 translate-y-6 scale-[0.98] transition delay-75 duration-700"
+        >
+          {intro.description && (
+            <p class="leading-7 text-paragraph">{intro.description}</p>
+          )}
+          {/* .outline-button: h-48→55px, border+text primary, min-w-180, font-medium 16→18px */}
+          {viewAllHref && (
+            <a href={viewAllHref} class="inline-flex h-12 xl:h-[55px] min-w-[180px] items-center justify-center rounded-full border border-primary px-6 text-base xl:text-lg font-medium text-primary no-underline transition hover:bg-primary/5">
+              See all
+            </a>
+          )}
+        </div>
+      </div>
+
+      {/* ── Large feature card (first item) ── */}
+      {items[0] && (
+        <div
+          data-reveal
+          class:list={[
+            'overflow-hidden rounded-[20px] opacity-0 translate-y-6 scale-[0.98] transition delay-100 duration-700',
+            items[0].background ?? 'bg-[#fff6d9]'
+          ]}
+        >
+          <div class="grid grid-cols-2 items-center gap-[40px] rounded-[8px] p-[40px] xl:gap-[60px] xl:p-[60px]">
+            {/* Left: text */}
+            <div class="flex flex-none flex-col gap-[36px] max-w-[400px] xl:max-w-[480px]">
+              <div class="flex flex-col items-start gap-[16px]">
+                {items[0].eyebrow && (
+                  <span class="font-bold uppercase tracking-[1.6px] leading-[1.2] text-primary">
+                    {items[0].eyebrow}
+                  </span>
+                )}
+                <h3 class="text-[36px] xl:text-[42px] font-medium leading-[1.2] tracking-[-0.36px] xl:tracking-[-0.42px] text-secondary m-0">
+                  {items[0].title}
+                </h3>
+                <p class="leading-7 text-paragraph">{items[0].description}</p>
+              </div>
+              {/* .primary-button / .outline-button: h-48→55px, font 16→18px */}
+              {items[0].href && (
+                <div>
+                  {items[0].buttonStyle === 'primary' ? (
+                    <a
+                      href={items[0].href}
+                      class="group inline-flex h-12 xl:h-[55px] min-w-[180px] items-center justify-center gap-1 rounded-full bg-primary px-7 text-base xl:text-lg font-semibold text-white no-underline shadow-[0_4px_20px_rgba(255,118,89,0.35)] transition hover:bg-primary/90"
+                    >
+                      Learn more<span class="inline-block translate-x-[-4px] opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100">→</span>
+                    </a>
+                  ) : (
+                    <a href={items[0].href} class="group inline-flex h-12 xl:h-[55px] min-w-[180px] items-center justify-center gap-1 rounded-full border border-primary px-6 text-base xl:text-lg font-medium text-primary no-underline transition hover:bg-primary/5">
+                      Learn more<span class="inline-block translate-x-[-4px] opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100">→</span>
+                    </a>
+                  )}
+                </div>
+              )}
+            </div>
+            {/* Right: product screenshot centered */}
+            {items[0].image && (
+              <div class="flex items-center justify-center overflow-hidden">
+                <Image
+                  src={items[0].image}
+                  alt={items[0].alt ?? items[0].title}
+                  class="w-full max-w-[460px] object-contain lg:max-w-full -mb-5 scale-125"
+                  loading="eager"
+                />
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* ── Two smaller feature cards ── */}
+      {items.length > 1 && (
+        <div class="mt-6 grid gap-6 md:grid-cols-2">
+
+          {/* ── Card 2: mint green — image left, arrow shape right ── */}
+          {items[1] && (
+            <article
+              data-reveal
+              class:list={[
+                'flex flex-col overflow-hidden rounded-[8px] p-[25px] xl:p-[50px] gap-[36px] opacity-0 translate-y-6 scale-[0.98] transition delay-150 duration-700',
+                items[1].background ?? 'bg-[#d9ede2]'
+              ]}
+            >
+              {/* Text block */}
+              <div class="flex flex-col gap-4">
+                {items[1].eyebrow && (
+                  <span class="font-bold uppercase tracking-[1.6px] leading-[1.2] text-primary">
+                    {items[1].eyebrow}
+                  </span>
+                )}
+                <h3 class="text-[26px] xl:text-[42px] font-medium leading-[1.3] tracking-[-0.26px] xl:tracking-[-0.42px] text-secondary m-0">
+                  {items[1].title}
+                </h3>
+                <p class="leading-7 text-paragraph">{items[1].description}</p>
+              </div>
+
+              {/* Image + feature-shape-one (calligraphic arrow, animates float) */}
+              <div class="relative flex items-end gap-3 overflow-hidden">
+                {items[1].image && (
+                  <Image
+                    src={items[1].image}
+                    alt={items[1].alt ?? items[1].title}
+                    class="relative z-10 flex-shrink-0 object-contain rounded-[5px]"
+                    loading="lazy"
+                  />
+                )}
+                <div class="mb-10 flex flex-1 items-center justify-center">
+                  <img
+                    src={featureShapeOne.src}
+                    alt=""
+                    aria-hidden="true"
+                    class="w-[121px] h-[121px] animate-float"
+                  />
+                </div>
+              </div>
+
+              {/* Button — .outline-button */}
+              <div>
+                {items[1].href && (
+                  items[1].buttonStyle === 'primary' ? (
+                    <a href={items[1].href} class="group inline-flex h-12 xl:h-[55px] min-w-[180px] items-center justify-center gap-1 rounded-full bg-primary px-7 text-base xl:text-lg font-semibold text-white no-underline shadow-[0_4px_20px_rgba(255,118,89,0.35)] transition hover:bg-primary/90">
+                      Learn more<span class="inline-block translate-x-[-4px] opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100">→</span>
+                    </a>
+                  ) : (
+                    <a href={items[1].href} class="group inline-flex h-12 xl:h-[55px] min-w-[180px] items-center justify-center gap-1 rounded-full border border-primary px-6 text-base xl:text-lg font-medium text-primary no-underline transition hover:bg-primary/5">
+                      Learn more<span class="inline-block translate-x-[-4px] opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100">→</span>
+                    </a>
+                  )
+                )}
+              </div>
+            </article>
+          )}
+
+          {/* ── Card 3: peach — dots top-right (feature-shape-two, animates float-delayed) + chart ── */}
+          {items[2] && (
+            <article
+              data-reveal
+              class:list={[
+                'flex flex-col overflow-hidden rounded-[8px] p-[25px] xl:p-[50px] gap-[36px] opacity-0 translate-y-6 scale-[0.98] transition delay-200 duration-700',
+                items[2].background ?? 'bg-[#ffe9dc]'
+              ]}
+            >
+              {/* Text block */}
+              <div class="flex flex-col gap-4">
+                {items[2].eyebrow && (
+                  <span class="font-bold uppercase tracking-[1.6px] leading-[1.2] text-primary">
+                    {items[2].eyebrow}
+                  </span>
+                )}
+                <h3 class="text-[26px] xl:text-[42px] font-medium leading-[1.3] tracking-[-0.26px] xl:tracking-[-0.42px] text-secondary m-0">
+                  {items[2].title}
+                </h3>
+                <p class="leading-7 text-paragraph">{items[2].description}</p>
+              </div>
+
+              {/* feature-shape-two (dot grid, top-right behind chart) */}
+              <div class="relative flex-1 overflow-hidden">
+                <img
+                  src={featureShapeTwo.src}
+                  alt=""
+                  aria-hidden="true"
+                  class="absolute right-0 top-5 z-0 w-[130px] animate-float-delayed"
+                />
+                {items[2].image && (
+                  <Image
+                    src={items[2].image}
+                    alt={items[2].alt ?? items[2].title}
+                    class="relative z-10 w-full max-w-[320px] object-contain rounded-[5px]"
+                    loading="lazy"
+                  />
+                )}
+              </div>
+
+              {/* Button — .outline-button */}
+              <div>
+                {items[2].href && (
+                  items[2].buttonStyle === 'primary' ? (
+                    <a href={items[2].href} class="group inline-flex h-12 xl:h-[55px] min-w-[180px] items-center justify-center gap-1 rounded-full bg-primary px-7 text-base xl:text-lg font-semibold text-white no-underline shadow-[0_4px_20px_rgba(255,118,89,0.35)] transition hover:bg-primary/90">
+                      Learn more<span class="inline-block translate-x-[-4px] opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100">→</span>
+                    </a>
+                  ) : (
+                    <a href={items[2].href} class="group inline-flex h-12 xl:h-[55px] min-w-[180px] items-center justify-center gap-1 rounded-full border border-primary px-6 text-base xl:text-lg font-medium text-primary no-underline transition hover:bg-primary/5">
+                      Learn more<span class="inline-block translate-x-[-4px] opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100">→</span>
+                    </a>
+                  )
+                )}
+              </div>
+            </article>
+          )}
+
+        </div>
+      )}
+    </div>
+  </section>
+
+) : variant === 'service' ? (
+  /* ─── SERVICE LAYOUT ─── */
+  <section class="bg-[#f9fafb] py-[130px]">
+    <div class="container-main">
+
+      {/* ── Heading area ── */}
+      <div
+        data-reveal
+        class="mb-16 text-center opacity-0 translate-y-6 scale-[0.98] transition duration-700"
+      >
+
+        {/*
+          Heading wrapper uses inline-block so the absolutely-positioned spark
+          sits relative to the heading text width, not the full container width.
+          This matches the Webflow design where the spark floats at the upper-right
+          edge of the heading text block.
+        */}
+        <div class="relative inline-block max-w-[700px]">
+          <h2 class="text-[36px] font-bold leading-[1.15] tracking-[-0.03em] text-secondary md:text-[50px] xl:text-[60px]">
+            {intro.title}
+          </h2>
+          {/* Decorative spark mark — upper-right of heading */}
+          <img
+            src={headingTextShape.src}
+            alt=""
+            aria-hidden="true"
+            class="pointer-events-none absolute -right-[50px] -top-[12%] select-none animate-float w-[43px] h-[47px] max-[768px]:w-[30px] max-[768px]:-right-[10px]"
+          />
+        </div>
+
+        {intro.description && (
+          <p class="mx-auto mt-5 max-w-[520px] text-base leading-7 text-paragraph md:text-lg md:leading-relaxed">
+            {intro.description}
+          </p>
+        )}
+      </div>
+
+      {/* ── Cards grid ── */}
+      {(() => {
+        /*
+          Icon background colours matched to the Webflow screenshot:
+            0 → coral   (#ff7659  — same as --color-primary)
+            1 → teal    (#167c75)
+            2 → amber   (#fbc43c  — matches yellow accent used in template shapes)
+          Cycles for grids with > 3 items.
+          The SVG icons are coral-coloured paths; brightness(0) invert(1) renders
+          them white so they read clearly on each coloured background.
+        */
+        const iconBgs = ['bg-[#ff7659]', 'bg-[#167c75]', 'bg-[#fbc43c]'];
+        return (
+          <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+            {items.map((item, index) => (
+              <article
+                data-reveal
+                class="group flex flex-col items-center justify-center rounded-[8px] border border-[#e5e7eb] bg-white px-[30px] py-[40px] text-center no-underline opacity-0 translate-y-6 scale-[0.98] transition-[box-shadow,background-color,border-radius] duration-300 hover:border-primary hover:bg-primary hover:shadow-[0_8px_32px_rgba(255,118,89,0.30)]"
+              >
+                {item.image && (
+                  <div class:list={[
+                    'relative flex flex-col items-center justify-center w-[60px] h-[60px] rounded-[15px] overflow-hidden transition duration-300 group-hover:bg-white/20',
+                    iconBgs[index % iconBgs.length]
+                  ]}>
+                    <Image
+                      src={item.image}
+                      alt={item.alt ?? item.title}
+                      class="size-8 object-contain brightness-0 invert"
+                      loading={index < 3 ? 'eager' : 'lazy'}
+                    />
+                  </div>
+                )}
+                <div class="mt-[40px] flex flex-col items-center gap-4">
+                  <h3 class="m-0 text-[26px] xl:text-[32px] font-medium leading-[1.3] tracking-[-0.26px] xl:tracking-[-0.32px] text-secondary transition duration-300 group-hover:text-white">
+                    {item.title}
+                  </h3>
+                  <p class="m-0 text-[15px] xl:text-[18px] leading-[1.75] tracking-[0px] xl:tracking-[-0.18px] text-paragraph transition duration-300 group-hover:text-white/80">
+                    {item.description}
+                  </p>
+                  <a
+                    href={item.href ?? '#'}
+                    class="group/btn mt-[30px] inline-flex h-12 min-w-[180px] items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-[18px] font-medium leading-[1.4] text-primary no-underline"
+                  >
+                    View details
+                    <img
+                      src={arrowOutline.src}
+                      alt=""
+                      aria-hidden="true"
+                      class="h-4 w-4 opacity-0 transition-opacity duration-300 group-hover/btn:opacity-100"
+                    />
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        );
+      })()}
+
+      {/* ── View all button ── */}
+      {viewAllHref && (
+        <div class="mt-[50px] flex justify-center gap-6">
+          <a
+            href={viewAllHref}
+            class="group inline-flex h-12 xl:h-[55px] min-w-[180px] items-center justify-center rounded-full border border-primary px-6 py-3 text-base xl:text-[18px] font-medium leading-[1.4] text-primary no-underline"
+          >
+            {/*
+              The text span is `relative` so the arrow can be absolutely placed
+              exactly 10px to its right (right: -(10px gap + 16px icon) = -26px).
+              On hover both shift left as one unit by half the arrow+gap width
+              (13px) so the combined [text · arrow] stays visually centred.
+            */}
+            <span class="relative transition-transform duration-300 group-hover:-translate-x-[13px]">
+              View all
+              <img
+                src={arrowOutline.src}
+                alt=""
+                aria-hidden="true"
+                class="absolute -right-[26px] top-1/2 size-4 -translate-y-1/2 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+              />
+            </span>
+          </a>
+        </div>
+      )}
+    </div>
+  </section>
+
+) : variant === 'team' ? (
+  /* ─── TEAM CARD LAYOUT ─── */
+  /* Webflow: our-team-card pt-100px, card inner = our-team-info-wrapper (relative, border, rounded-8, flex-col center)
+     Image: -mt-100px (floats above card border)
+     Social links: absolute top-100px (at 1280px+), overlaid on image
+     Info: name + designation, centered, pt-30 pb-30 */
+  <section class="pt-[80px] pb-[100px] max-[991px]:pt-[60px] max-[767px]:pt-[40px]">
+    <div class="container-main">
+      <SectionIntro {...intro} />
+      <div class="mt-[60px] grid grid-cols-3 gap-x-5 gap-y-[30px] max-[991px]:grid-cols-2 max-[767px]:grid-cols-1 max-[767px]:justify-items-center">
+        {items.map((item, index) => (
+          <div class="pt-[100px] max-[767px]:w-full max-[767px]:max-w-[370px]">
+            <div
+              data-reveal
+              class="relative flex flex-col items-center rounded-[8px] border border-[#e5e7eb] px-5 opacity-0 translate-y-[60px] transition duration-700"
+              style={`transition-delay: ${(index % 3) * 100}ms`}
+            >
+              {/* Social link wrapper — sits absolute over the image */}
+              <div class="absolute top-[100px] max-[479px]:top-[60px] z-[2] flex items-center gap-6">
+                {[
+                  { href: 'https://www.facebook.com/', icon: fbPrimary, iconHover: fbWhite, label: 'Facebook' },
+                  { href: 'https://www.instagram.com/', icon: igPrimary, iconHover: igWhite, label: 'Instagram' },
+                  { href: 'https://twitter.com/', icon: twPrimary, iconHover: twWhite, label: 'Twitter' },
+                ].map(({ href, icon, iconHover, label }) => (
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="group relative flex h-10 w-10 items-center justify-center rounded-[5px] bg-white transition-colors duration-300 hover:bg-primary"
+                    aria-label={label}
+                  >
+                    <img src={icon.src} alt={label} class="h-4 w-4 transition-opacity duration-300 group-hover:opacity-0" loading="lazy" />
+                    <img src={iconHover.src} alt="" aria-hidden="true" class="absolute h-4 w-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100" loading="lazy" />
+                  </a>
+                ))}
+              </div>
+
+              {/* Team member photo — negative top margin floats it above the card border */}
+              {item.image && (
+                <Image
+                  src={item.image}
+                  alt={item.alt ?? item.title}
+                  class="-mt-[100px] rounded-[8px]"
+                  loading={index < 3 ? 'eager' : 'lazy'}
+                />
+              )}
+
+              {/* Name + designation */}
+              <div class="relative flex w-full flex-col items-center pb-[30px] pt-[30px] max-[479px]:pb-5 max-[479px]:pt-5">
+                <h3 class="mb-2 text-center text-[24px] font-semibold leading-[1.3] text-secondary">{item.title}</h3>
+                <div class="tracking-[-0.16px] text-paragraph">{item.description}</div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+) : variant === 'integration' ? (
+  /* ─── INTEGRATION GRID LAYOUT ─── */
+  <section class="py-20 md:py-28">
+    <div class="container-main">
+      <SectionIntro {...intro} />
+      <div class="mt-14 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        {items.map((item, index) => (
+          <article
+            data-reveal
+            class="flex flex-col rounded-2xl border border-[#e5e7eb] bg-white p-6 opacity-0 translate-y-6 scale-[0.98] transition duration-500 hover:-translate-y-1 hover:shadow-[0_8px_30px_rgba(2,3,21,0.08)]"
+          >
+            {/* Logo + company name */}
+            <div class="flex items-center gap-3">
+              {item.image && (
+                <div class="h-12 w-12 flex-shrink-0 overflow-hidden rounded-xl">
+                  <Image
+                    src={item.image}
+                    alt={item.alt ?? item.title}
+                    class="h-full w-full object-contain"
+                    loading={index < 3 ? 'eager' : 'lazy'}
+                  />
+                </div>
+              )}
+              <h3 class="text-xl font-bold leading-tight text-secondary">{item.title}</h3>
+            </div>
+
+            {/* Category label */}
+            {item.eyebrow && (
+              <div class="mt-4 text-xs font-semibold uppercase tracking-[1.4px] text-paragraph/60">
+                {item.eyebrow}
+              </div>
+            )}
+
+            {/* Description */}
+            <p class="mt-3 flex-1 text-sm leading-[1.75] text-paragraph">{item.description}</p>
+
+            {/* CTA link */}
+            {item.href && (
+              <a
+                href={item.href}
+                class="mt-6 inline-flex text-sm font-medium text-primary no-underline hover:underline"
+              >
+                View integration
+              </a>
+            )}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+) : (
+  /* ─── DEFAULT GRID LAYOUT ─── */
+  <section class="py-20 md:py-28">
+    <div class="container-main">
+      <SectionIntro {...intro} />
+      <div class:list={['mt-14 grid gap-6', gridClass]}>
+        {items.map((item, index) => (
+          <article
+            data-reveal
+            class:list={[
+              'group rounded-[32px] border border-black/5 bg-white p-6 shadow-[0_24px_60px_rgba(2,3,21,0.05)] transition duration-500 translate-y-6 opacity-0 scale-[0.98] hover:-translate-y-1 hover:shadow-[0_28px_70px_rgba(2,3,21,0.1)]',
+              variant === 'blog' && 'overflow-hidden'
+            ]}
+          >
+            {item.image && variant !== 'service' && variant !== 'feature' && (
+              <div class="mb-6 overflow-hidden rounded-[24px]">
+                <Image
+                  src={item.image}
+                  alt={item.alt ?? item.title}
+                  class:list={[
+                    'h-auto w-full transition duration-500 group-hover:scale-[1.03]',
+                    variant === 'blog' ? 'aspect-[1.15/0.9] object-cover' : 'aspect-[1.18/1] object-cover'
+                  ]}
+                  loading={index < 3 ? 'eager' : 'lazy'}
+                />
+              </div>
+            )}
+
+            <div>
+              {item.eyebrow && <div class="text-sm font-semibold uppercase tracking-[1.6px] leading-[1.2] text-primary">{item.eyebrow}</div>}
+              <div class="mt-2 flex items-start justify-between gap-4">
+                <h3 class="text-2xl font-semibold text-secondary">{item.title}</h3>
+                {item.badge && <span class="rounded-full bg-[#fff6d9] px-3 py-1 text-xs font-semibold text-secondary">{item.badge}</span>}
+              </div>
+              <p class="mt-4 text-base leading-7 text-paragraph">{item.description}</p>
+              {item.href && (
+                <a href={item.href} class="mt-6 inline-flex text-sm font-semibold text-primary">
+                  {variant === 'blog' ? 'Read article' : 'Learn more'}
+                </a>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

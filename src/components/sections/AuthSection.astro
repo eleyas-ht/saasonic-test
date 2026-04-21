@@ -1,0 +1,169 @@
+---
+import { Image } from 'astro:assets';
+import SectionIntro from '../common/SectionIntro.astro';
+import type { LinkItem, SectionIntro as IntroData } from '../../lib/types';
+
+interface Props {
+  variant?: 'card';
+  intro: IntroData;
+  fields: { label: string; name: string; type?: string; placeholder: string; half?: boolean }[];
+  submitLabel: string;
+  helperLinks?: LinkItem[];
+  helperPrefix?: string;
+  forgotPasswordHref?: string;
+  termsText?: string;
+  sideTitle?: string;
+  sideDescription?: string;
+  sideImage?: import('astro').ImageMetadata;
+}
+
+const { variant, intro, fields, submitLabel, helperLinks, helperPrefix, forgotPasswordHref, termsText, sideTitle, sideDescription, sideImage } = Astro.props;
+---
+
+{variant === 'card' ? (
+  <section class="py-20 md:py-24">
+    <div class="px-4">
+
+      <div
+        data-reveal
+        class="translate-y-6 opacity-0 scale-[0.98]
+               mx-auto w-full max-w-[560px]
+               rounded-2xl bg-[#020315]
+               px-10 py-10
+               max-sm:px-6 max-sm:py-8"
+      >
+
+        {intro.title && (
+          <h2 class="mb-8 text-center text-[44px] font-bold leading-[1.15] text-white">
+            {intro.title}
+          </h2>
+        )}
+
+        <form class="grid grid-cols-2 gap-x-5 gap-y-7 max-[479px]:grid-cols-1">
+
+          {fields.map((field) => (
+            <div class:list={[field.half ? 'col-span-1' : 'col-span-2 max-[479px]:col-span-1']}>
+              <label
+                for={field.name}
+                class="mb-2 block text-[15px] font-medium leading-[1.62] text-white"
+              >
+                {field.label}
+              </label>
+              <input
+                id={field.name}
+                name={field.name}
+                type={field.type ?? 'text'}
+                placeholder={field.placeholder}
+                required
+                class="h-[52px] w-full rounded-[6px] border border-transparent
+                       bg-[#1f2a37] px-4 text-[15px] text-[#9da4ae]
+                       placeholder:text-[#9da4ae] outline-none
+                       transition-[border-color] duration-300
+                       focus:border-primary"
+              />
+            </div>
+          ))}
+
+          {termsText && (
+            <div class="col-span-2 max-[479px]:col-span-1 flex items-center gap-3">
+              <input
+                id="terms"
+                name="terms"
+                type="checkbox"
+                class="h-[14px] w-[14px] shrink-0 cursor-pointer accent-primary"
+              />
+              <label
+                for="terms"
+                class="cursor-pointer text-[15px] leading-[1.62] text-white
+                       [&_a]:font-bold [&_a]:underline [&_a]:underline-offset-2
+                       [&_a]:transition-colors [&_a]:duration-300
+                       hover:[&_a]:text-primary"
+                set:html={termsText}
+              />
+            </div>
+          )}
+
+          {forgotPasswordHref && (
+            <div class="col-span-2 max-[479px]:col-span-1 -mt-2">
+              <a
+                href={forgotPasswordHref}
+                class="text-[15px] font-bold text-white underline underline-offset-2
+                       transition-colors duration-300 hover:text-primary"
+              >
+                Forgot password?
+              </a>
+            </div>
+          )}
+
+          <button
+            type="submit"
+            class="col-span-2 max-[479px]:col-span-1
+                   flex w-full items-center justify-center
+                   rounded-full border border-primary bg-primary
+                   py-[17px] text-[15px] font-semibold text-white
+                   transition-[color,background-color,box-shadow] duration-300
+                   hover:bg-transparent hover:text-primary hover:shadow-[0_4px_16px_#ff765999]"
+          >
+            {submitLabel}
+          </button>
+
+        </form>
+
+        {helperLinks && helperLinks.length > 0 && (
+          <p class="mt-6 flex flex-wrap items-center justify-center gap-1 text-[15px] text-white">
+            {helperPrefix && <span>{helperPrefix}</span>}
+            {helperLinks.map((link) => (
+              <a
+                href={link.href}
+                class="font-semibold text-white underline underline-offset-2
+                       transition-colors duration-300 hover:text-primary"
+              >
+                {link.label}
+              </a>
+            ))}
+          </p>
+        )}
+
+      </div>
+    </div>
+  </section>
+) : (
+  <section class="bg-secondary px-5 py-32 md:px-8">
+    <div class="mx-auto grid max-w-[1180px] overflow-hidden rounded-[40px] border border-white/10 bg-white lg:grid-cols-[0.92fr_1.08fr]">
+      <div class="bg-secondary p-8 text-white md:p-12">
+        {sideImage && <Image src={sideImage} alt={sideTitle ?? 'Account'} class="mb-8 rounded-[28px]" loading="eager" />}
+        {sideTitle && <h2 class="text-balance text-4xl font-semibold leading-tight">{sideTitle}</h2>}
+        {sideDescription && <p class="mt-5 text-base leading-8 text-white/70">{sideDescription}</p>}
+      </div>
+
+      <div class="p-8 md:p-12">
+        <SectionIntro {...intro} />
+        <form class="mt-10 grid gap-5">
+          {fields.map((field) => (
+            <div>
+              <label class="mb-2 block text-sm font-semibold text-secondary" for={field.name}>{field.label}</label>
+              <input
+                id={field.name}
+                name={field.name}
+                type={field.type ?? 'text'}
+                placeholder={field.placeholder}
+                class="w-full rounded-full border border-black/5 bg-surface-muted px-5 py-4 text-sm text-secondary outline-none transition focus:border-primary"
+              />
+            </div>
+          ))}
+          <button class="mt-2 inline-flex justify-center rounded-full bg-primary px-6 py-4 text-sm font-semibold text-white">
+            {submitLabel}
+          </button>
+        </form>
+
+        {helperLinks && (
+          <div class="mt-8 flex flex-wrap gap-4 text-sm font-medium text-paragraph">
+            {helperLinks.map((link) => (
+              <a href={link.href} class="text-primary">{link.label}</a>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+)}

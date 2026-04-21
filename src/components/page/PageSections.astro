@@ -1,0 +1,145 @@
+---
+import AboutHeroSection from '../sections/AboutHeroSection.astro';
+import RequestDemoSection from '../sections/RequestDemoSection.astro';
+import BreadcrumbHero from '../sections/BreadcrumbHero.astro';
+import BlogSection from '../sections/BlogSection.astro';
+import CardGrid from '../sections/CardGrid.astro';
+import CompareTable from '../sections/CompareTable.astro';
+import ContactSection from '../sections/ContactSection.astro';
+import CtaSection from '../sections/CtaSection.astro';
+import FaqSection from '../sections/FaqSection.astro';
+import FunFactsSection from '../sections/FunFactsSection.astro';
+import HeroPrimary from '../sections/HeroPrimary.astro';
+import LogoSection from '../sections/LogoSection.astro';
+import OurMissionSection from '../sections/OurMissionSection.astro';
+import OurVisionSection from '../sections/OurVisionSection.astro';
+import PricingSection from '../sections/PricingSection.astro';
+import SplitSection from '../sections/SplitSection.astro';
+import FeatureSplitSection from '../sections/FeatureSplitSection.astro';
+import StepsSection from '../sections/StepsSection.astro';
+import TestimonialsSection from '../sections/TestimonialsSection.astro';
+import VideoPopupSection from '../sections/VideoPopupSection.astro';
+import LegalSection from '../sections/LegalSection.astro';
+import LicensesCardsSection from '../sections/LicensesCardsSection.astro';
+import AuthSection from '../sections/AuthSection.astro';
+import StyleGuideSection from '../sections/StyleGuideSection.astro';
+import BlogDetailSection from '../sections/BlogDetailSection.astro';
+import ServiceDetailSection from '../sections/ServiceDetailSection.astro';
+import SectionIntro from '../common/SectionIntro.astro';
+import type { PageSection } from '../../lib/types';
+
+interface Props {
+  sections: PageSection[];
+}
+
+const { sections } = Astro.props;
+---
+
+{sections.map((section) => {
+  if (section.type === 'hero') {
+    return <HeroPrimary hero={section.hero} variant={section.variant} />;
+  }
+
+  if (section.type === 'breadcrumb') {
+    return <BreadcrumbHero hero={section.hero} />;
+  }
+
+  if (section.type === 'about-hero') {
+    return <AboutHeroSection title={section.title} description={section.description} />;
+  }
+
+  if (section.type === 'our-vision') {
+    return <OurVisionSection heading={section.heading} paragraph={section.paragraph} primaryCta={section.primaryCta} secondaryCta={section.secondaryCta} />;
+  }
+
+  if (section.type === 'fun-facts') {
+    return <FunFactsSection heading={section.heading} description={section.description} stats={section.stats} />;
+  }
+
+  if (section.type === 'our-mission') {
+    return <OurMissionSection heading={section.heading} paragraph={section.paragraph} cta={section.cta} />;
+  }
+
+  if (section.type === 'request-demo') {
+    return <RequestDemoSection subtitle={section.subtitle} heading={section.heading} paragraph={section.paragraph} benefits={section.benefits} fields={section.fields} submitLabel={section.submitLabel} />;
+  }
+
+  if (section.type === 'logo-strip') {
+    return <LogoSection logos={section.logos} />;
+  }
+
+  if (section.type === 'video-popup') {
+    return <VideoPopupSection title={section.title} image={section.image} imageAlt={section.imageAlt} videoUrl={section.videoUrl} />;
+  }
+
+  if (section.type === 'split') {
+    return (
+      <SplitSection
+        title={section.title}
+        content={section.content}
+        image={section.image}
+        imageAlt={section.imageAlt}
+        reverse={section.reverse}
+        dark={section.dark}
+        bullets={section.bullets}
+        stats={section.stats}
+      />
+    );
+  }
+
+  if (section.type === 'feature-split') {
+    return <FeatureSplitSection eyebrow={section.eyebrow} heading={section.heading} subheading={section.subheading} description={section.description} bullets={section.bullets} image={section.image} imageAlt={section.imageAlt} reverse={section.reverse} cta={section.cta} />;
+  }
+
+  if (section.type === 'feature-grid') return <CardGrid intro={section.intro} items={section.items} variant="feature" columns={section.columns} layout={section.layout} viewAllHref={section.viewAllHref} />;
+  if (section.type === 'service-grid') return <CardGrid intro={section.intro} items={section.items} variant="service" viewAllHref={section.viewAllHref} />;
+  if (section.type === 'integration-grid') return <CardGrid intro={section.intro} items={section.items} variant="integration" />;
+  if (section.type === 'team') return <CardGrid intro={section.intro} items={section.items} variant="team" />;
+  if (section.type === 'blog') return <BlogSection intro={section.intro} featured={section.featured} items={section.items} />;
+
+  if (section.type === 'steps') {
+    return <StepsSection intro={section.intro} image={section.image} imageAlt={section.imageAlt} items={section.items} accents={section.accents} bullets={section.bullets} cta={section.cta} />;
+  }
+
+  if (section.type === 'pricing') return <PricingSection intro={section.intro} monthly={section.monthly} yearly={section.yearly} compact={section.compact} />;
+  if (section.type === 'compare') return <CompareTable intro={section.intro} rows={section.rows} planLabels={section.planLabels} />;
+  if (section.type === 'testimonials') return <TestimonialsSection intro={section.intro} items={section.items} slider={section.slider} />;
+  if (section.type === 'faq') return <FaqSection intro={section.intro} items={section.items} twoColumn={section.twoColumn} />;
+
+  if (section.type === 'service-detail') return <ServiceDetailSection activeTitle={section.activeTitle} heading={section.heading} intro={section.intro} items={section.items} image={section.image} imageAlt={section.imageAlt} caption={section.caption} />;
+
+  if (section.type === 'contact') {
+    return <ContactSection intro={section.intro} items={section.items} formTitle={section.formTitle} formDescription={section.formDescription} fields={section.fields} submitLabel={section.submitLabel} image={section.image} imageAlt={section.imageAlt} />;
+  }
+
+  if (section.type === 'legal') return <LegalSection intro={section.intro} blocks={section.blocks} />;
+  if (section.type === 'auth') return <AuthSection variant={section.variant} intro={section.intro} fields={section.fields} submitLabel={section.submitLabel} helperLinks={section.helperLinks} helperPrefix={section.helperPrefix} forgotPasswordHref={section.forgotPasswordHref} termsText={section.termsText} sideTitle={section.sideTitle} sideDescription={section.sideDescription} sideImage={section.sideImage} />;
+
+  if (section.type === 'utility') {
+    return (
+      <section class="py-20 md:py-28">
+        <div class="container-main">
+          <SectionIntro {...section.intro} />
+        </div>
+      </section>
+    );
+  }
+
+  if (section.type === 'cta') {
+    return <CtaSection title={section.title} description={section.description} primaryCta={section.primaryCta} secondaryCta={section.secondaryCta} />;
+  }
+
+  if (section.type === 'blog-detail') {
+    return <BlogDetailSection {...section} />;
+  }
+
+  if (section.type === 'style-guide') {
+    return <StyleGuideSection />;
+  }
+
+  if (section.type === 'licenses-cards') {
+    return <LicensesCardsSection items={section.items} />;
+  }
+
+  return null;
+})}

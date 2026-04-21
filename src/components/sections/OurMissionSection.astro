@@ -1,0 +1,85 @@
+---
+import { Image } from 'astro:assets';
+import { image } from '../../lib/images';
+
+interface Props {
+  heading: string;
+  paragraph: string;
+  cta?: { label: string; href: string };
+}
+
+const { heading, paragraph, cta } = Astro.props;
+
+const missionImage   = image('our-mission-image.png');
+const missionElement = image('our-mission-image-element.png');
+const arrowPrimary   = image('primary-arrow-right.svg');
+const rectangleShape = image('rectangle-shape.svg');
+---
+
+<section class="py-[100px]">
+  <div class="container-main">
+
+    <div class="grid items-center gap-10 md:grid-cols-2">
+
+      <!-- Left: text content -->
+      <div class="flex flex-col items-start gap-6">
+        <h2
+          data-reveal
+          class="text-4xl font-bold leading-tight text-secondary transition duration-700 translate-y-[60px] opacity-0 scale-[0.98] md:text-5xl"
+        >
+          {heading}
+        </h2>
+        <p
+          data-reveal
+          class="text-base leading-7 text-paragraph transition delay-100 duration-700 translate-y-[60px] opacity-0 scale-[0.98]"
+        >
+          {paragraph}
+        </p>
+        {cta && (
+          <a
+            data-reveal
+            href={cta.href}
+            class="inline-flex h-12 min-w-[180px] items-center justify-center gap-2 rounded-full border border-primary px-6 text-base font-medium text-primary transition delay-150 duration-700 translate-y-[60px] opacity-0 scale-[0.98] hover:shadow-[0_8px_24px_rgba(255,118,89,0.3)]"
+          >
+            {cta.label}
+            <Image src={arrowPrimary} alt="" class="h-4 w-4" loading="lazy" />
+          </a>
+        )}
+      </div>
+
+      <!-- Right: image with decorative bg shape + element -->
+      <div
+        data-reveal
+        class="relative flex items-center justify-center transition delay-150 duration-700 translate-y-[-60px] opacity-0 scale-[0.98]"
+      >
+        <Image
+          src={missionImage}
+          alt="Our mission"
+          class="relative z-[1] rounded-2xl"
+          loading="lazy"
+        />
+
+        <!-- Decorative element (floating pill/card) -->
+        <Image
+          src={missionElement}
+          alt=""
+          class="absolute z-[2] right-0 bottom-[20px]"
+          loading="lazy"
+        />
+
+        <!-- Rectangle SVG decoration -->
+        <Image
+          src={rectangleShape}
+          alt=""
+          class="absolute z-[2] right-[40px] top-0"
+          loading="lazy"
+        />
+
+        <!-- Mint green background shape -->
+        <div class="absolute bottom-0 left-0 -z-[0] h-full max-h-[378px] w-full rounded-2xl bg-surface-mint" />
+      </div>
+
+    </div>
+
+  </div>
+</section>

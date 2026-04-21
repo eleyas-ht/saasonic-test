@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import IntegrationDetailHero from '../../components/sections/IntegrationDetailHero.astro';
+import IntegrationDetailSection from '../../components/sections/IntegrationDetailSection.astro';
+import CardGrid from '../../components/sections/CardGrid.astro';
+import CtaSection from '../../components/sections/CtaSection.astro';
+import {
+  footerAbout,
+  footerServices,
+  footerUtilities,
+  nav,
+  socials,
+  integrationDetails,
+  services
+} from '../../data/site';
+
+export function getStaticPaths() {
+  return integrationDetails.map((integration) => ({
+    params: { slug: integration.slug },
+    props: { integration }
+  }));
+}
+
+const { integration } = Astro.props;
+---
+
+<BaseLayout
+  title={`Integrate SaaSonic with ${integration.name} | SaaSonic`}
+  description={`Learn how to integrate SaaSonic with ${integration.name} (${integration.category}) to streamline your workflows and boost productivity.`}
+  nav={nav}
+  footerServices={footerServices}
+  footerAbout={footerAbout}
+  footerUtilities={footerUtilities}
+  socials={socials}
+>
+  <IntegrationDetailHero integration={integration} />
+  <IntegrationDetailSection integration={integration} />
+  <CardGrid
+    intro={{
+      eyebrow: 'Services',
+      title: 'Our services to help your business succeed',
+      description: 'These pivotal offerings form the backbone of our activities, ensuring seamless functionality and driving the success of our endeavors.',
+      center: true
+    }}
+    items={services.slice(0, 3)}
+    variant="service"
+    viewAllHref="/our-services"
+  />
+  <CtaSection
+    title="Ready to experience the future of business technology?"
+    primaryCta={{ label: 'Book a demo', href: '/request-a-demo' }}
+    secondaryCta={{ label: 'Get started', href: '/user-authentication/sign-up' }}
+  />
+</BaseLayout>

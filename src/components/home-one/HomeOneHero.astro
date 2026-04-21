@@ -1,0 +1,78 @@
+---
+import { Image } from 'astro:assets';
+import { image } from '../../lib/images';
+
+const heroMain = image('hero-image-light.png');
+const heroOne = image('hero-image-element-one.png');
+const heroTwo = image('hero-image-element-two.png');
+const shapeDots = image('dotted-shape-white.svg');
+const shapeRectangle = image('rectangle-shape.svg');
+const shapeArrow = image('hero-section-arrow-shape.svg');
+const primaryArrow = image('arrow-right.svg');
+const outlineArrow = image('primary-arrow-right.svg');
+---
+
+<section class="hero-section-with-dark-bg overflow-hidden">
+  <div class="mx-auto max-w-[990px] px-[15px]">
+    <div class="mx-auto flex max-w-[700px] flex-col items-center gap-6">
+      <h1
+        data-reveal
+        class="translate-y-[60px] scale-[0.98] text-center text-[42px] font-bold leading-[1.12] text-white opacity-0 transition duration-700 md:text-[56px]"
+      >
+        Make life easy with our <span class="rounded-[6px] bg-[#2ed3b7] px-[8px] py-[2px] text-secondary">SaaS</span>
+        product
+      </h1>
+      <p
+        data-reveal
+        class="max-w-[660px] translate-y-[60px] scale-[0.98] text-center text-[16px] leading-[1.5] text-white opacity-0 transition delay-100 duration-700"
+      >
+        Our cutting-edge software as a service (SaaS) solution is designed to empower organizations of all sizes and industries to thrive in today's fast-paced digital landscape.
+      </p>
+    </div>
+
+    <div
+      data-reveal
+      class="hero-button-wrapper-centered mt-[50px] flex translate-y-[60px] scale-[0.98] justify-center gap-6 opacity-0 transition delay-150 duration-700"
+    >
+      <a href="/request-a-demo" class="inline-flex h-12 min-w-[180px] items-center justify-center gap-2 rounded-full border border-primary px-6 text-[16px] font-medium leading-[1.4] text-primary">
+        <span>Book a demo</span>
+        <img src={outlineArrow.src} alt="" class="h-4 w-4" />
+      </a>
+      <a href="/pricing" class="inline-flex h-12 min-w-[180px] items-center justify-center gap-2 rounded-full bg-primary px-6 text-[16px] font-medium leading-[1.4] text-white shadow-[0_4px_16px_rgba(255,118,89,0.25)]">
+        <span>Get started</span>
+        <img src={primaryArrow.src} alt="" class="h-4 w-4" />
+      </a>
+    </div>
+
+    <div class="relative mb-[-2px] mt-[75px] flex flex-col items-center">
+      <div class="relative w-full">
+        <Image
+          src={heroMain}
+          alt="Hero dashboard"
+          data-reveal
+          class="relative z-10 mx-auto w-[90%] translate-y-[-60px] scale-[0.98] rounded-t-[24px] opacity-0 transition duration-700"
+          loading="eager"
+        />
+        <Image
+          src={heroOne}
+          alt="Hero stat card"
+          data-reveal
+          class="absolute left-0 top-[50px] z-20 w-[150px] translate-y-[60px] scale-[0.98] rounded-[16px] opacity-0 shadow-[0_16px_100px_rgba(24,34,58,0.35)] transition delay-100 duration-700 md:w-[220px]"
+          loading="eager"
+        />
+        <Image
+          src={heroTwo}
+          alt="Hero checklist card"
+          data-reveal
+          class="absolute bottom-[55px] right-0 z-20 w-[180px] translate-y-[-60px] scale-[0.98] rounded-[16px] opacity-0 shadow-[0_16px_166px_rgba(24,34,58,0.35)] transition delay-150 duration-700 md:w-[280px]"
+          loading="eager"
+        />
+
+        <img src={shapeDots.src} alt="" class="absolute right-0 top-[-40px] w-[94px]" />
+        <img src={shapeDots.src} alt="" class="absolute bottom-[20px] left-[-20px] w-[94px]" />
+        <img src={shapeRectangle.src} alt="" class="absolute right-0 top-[-220px] w-[154px]" />
+        <img src={shapeArrow.src} alt="" class="absolute left-[88px] top-[-18px] w-[30px]" />
+      </div>
+    </div>
+  </div>
+</section>

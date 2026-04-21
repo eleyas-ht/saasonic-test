@@ -1,0 +1,112 @@
+---
+import { Image } from 'astro:assets';
+import type { IntegrationData } from '../../lib/types';
+import { image } from '../../lib/images';
+
+interface Props {
+  integration: IntegrationData;
+}
+
+const { integration } = Astro.props;
+
+const brandIcon    = image('brand-icon.svg');
+const shapeOne     = image('breadcrumb-shape-one.svg');
+const dottedShape  = image('dotted-shape.svg');
+const rectShape    = image('rectangle-shape.svg');
+---
+
+<section class="relative flex flex-col justify-center overflow-hidden min-h-[440px] xl:min-h-[480px]">
+
+  <!-- Vertical line grid -->
+  <div class="pointer-events-none absolute inset-0 flex max-w-[1610px] w-full justify-between mx-auto">
+    {Array.from({ length: 10 }).map(() => (
+      <div class="h-full w-px bg-[#4d5761]/8" />
+    ))}
+  </div>
+
+  <!-- Main content -->
+  <div class="container-main relative z-[5] py-16">
+    <div class="flex flex-col items-center gap-6">
+
+      <!-- Two logos -->
+      <div
+        data-reveal
+        class="flex items-center gap-3 opacity-0 translate-y-6 scale-[0.98] transition duration-700"
+      >
+        <div class="h-14 w-14 overflow-hidden rounded-2xl border border-black/8 bg-white shadow-sm">
+          <Image
+            src={brandIcon}
+            alt="SaaSonic"
+            class="h-full w-full object-contain p-1"
+            loading="eager"
+          />
+        </div>
+        <div class="h-14 w-14 overflow-hidden rounded-2xl border border-black/8 bg-white shadow-sm">
+          <Image
+            src={integration.logo}
+            alt={integration.name}
+            class="h-full w-full object-contain p-1"
+            loading="eager"
+          />
+        </div>
+      </div>
+
+      <!-- Title -->
+      <div class="max-w-[760px] xl:max-w-[860px] text-center">
+        <h1
+          data-reveal
+          class="text-balance text-[48px] max-xl:text-[40px] max-md:text-[32px] font-bold leading-[1.15] tracking-[-0.48px] text-secondary opacity-0 translate-y-6 scale-[0.98] transition delay-75 duration-700"
+        >
+          Integrate SaaSonic<br class="hidden md:block" /> with {integration.name}
+        </h1>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Decorative shapes -->
+  <div class="pointer-events-none absolute inset-0 overflow-hidden">
+    <div class="relative h-full max-w-[960px] xl:max-w-[1170px] mx-auto">
+
+      <!-- Bottom-left swirl -->
+      <Image
+        src={shapeOne}
+        alt=""
+        aria-hidden="true"
+        class="absolute bottom-[62px] left-0 xl:left-[50px]
+               max-[991px]:w-[80px] max-[991px]:bottom-[20px] max-[991px]:left-[20px]
+               max-[767px]:w-[60px] max-[767px]:bottom-[10px] max-[767px]:left-[10px]
+               animate-float"
+        loading="lazy"
+      />
+
+      <!-- Top-left dots -->
+      <Image
+        src={dottedShape}
+        alt=""
+        aria-hidden="true"
+        class="absolute top-[120px] left-[168px]
+               max-[991px]:top-[100px] max-[991px]:left-[100px]
+               max-[767px]:top-[80px] max-[767px]:left-[20px]
+               animate-float-delayed"
+        loading="lazy"
+      />
+
+      <!-- Bottom-right sparkle -->
+      <Image
+        src={rectShape}
+        alt=""
+        aria-hidden="true"
+        class="absolute -bottom-[27px] right-[50px]
+               max-[767px]:w-[50px] max-[767px]:-bottom-[15px] max-[767px]:right-[20px]
+               animate-infinity"
+        loading="eager"
+      />
+
+      <!-- Blurred circles -->
+      <div class="absolute -bottom-[140px] left-0 h-[357px] w-[357px] rounded-full bg-[#ff76591a] blur-[86px]" />
+      <div class="absolute -bottom-[135px] right-7 h-[345px] w-[345px] rounded-full bg-[#01735866] opacity-[0.13] blur-[85px]" />
+    </div>
+  </div>
+
+</section>

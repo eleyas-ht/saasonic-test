@@ -1,0 +1,17 @@
+---
+import { homeOneData } from '../../data/homeOne';
+---
+
+<section class="py-12">
+  <div class="mx-auto max-w-[990px] px-[15px]">
+    <div class="flex items-center justify-center overflow-hidden">
+      <div class="flex items-center gap-[48px] md:gap-[80px]">
+        {homeOneData.logos.map((logo) => (
+          <div class="flex-none">
+            <img src={logo.src} alt="Company logo" class="block h-auto w-auto" />
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,44 @@
+---
+import SectionIntro from '../common/SectionIntro.astro';
+import type { FaqItem, SectionIntro as IntroData } from '../../lib/types';
+
+interface Props {
+  intro: IntroData;
+  items: FaqItem[];
+  twoColumn?: boolean;
+}
+
+const { intro, items, twoColumn = false } = Astro.props;
+---
+
+<section class="py-20 md:py-28">
+  <div class:list={[twoColumn ? 'container-main' : 'mx-auto max-w-[980px] px-5 md:px-8']}>
+    <SectionIntro {...intro} center />
+    <div class:list={['mt-14 grid gap-4', twoColumn && 'md:grid-cols-2']}>
+      {items.map((item, index) => (
+        <article class="rounded-[28px] border border-black/5 bg-white px-6 py-5 shadow-[0_24px_60px_rgba(2,3,21,0.04)]">
+          <button
+            type="button"
+            class="flex w-full items-center justify-between gap-4 text-left"
+            data-accordion-toggle
+            aria-expanded={index === 0 ? 'true' : 'false'}
+          >
+            <span class="text-lg font-semibold text-secondary">{item.question}</span>
+            <span
+              data-accordion-icon
+              class:list={[
+                'inline-flex size-10 items-center justify-center rounded-full bg-[#fff6d9] text-xl font-semibold text-secondary transition',
+                index === 0 && 'rotate-45'
+              ]}
+            >
+              +
+            </span>
+          </button>
+          <div class:list={['pt-4 text-base leading-7 text-paragraph', index !== 0 && 'hidden']}>
+            {item.answer}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

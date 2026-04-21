@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BreadcrumbHero from '../../components/sections/BreadcrumbHero.astro';
+import ServiceDetailSection from '../../components/sections/ServiceDetailSection.astro';
+import FaqSection from '../../components/sections/FaqSection.astro';
+import TestimonialsSection from '../../components/sections/TestimonialsSection.astro';
+import {
+  serviceDetails,
+  serviceDetailFaqs,
+  testimonials,
+  footerAbout,
+  footerServices,
+  footerUtilities,
+  nav,
+  socials
+} from '../../data/site';
+
+export function getStaticPaths() {
+  return serviceDetails.map((service) => ({
+    params: { slug: service.slug },
+    props: { service }
+  }));
+}
+
+const { service } = Astro.props;
+---
+
+<BaseLayout
+  title={service.title}
+  description={service.description}
+  nav={nav}
+  footerServices={footerServices}
+  footerAbout={footerAbout}
+  footerUtilities={footerUtilities}
+  socials={socials}
+>
+  <BreadcrumbHero
+    hero={{
+      eyebrow: 'Service detail',
+      title: service.title,
+      description: service.description
+    }}
+  />
+  <ServiceDetailSection
+    activeTitle={service.title}
+    heading={service.heading}
+    intro={service.intro}
+    items={service.items}
+    image={service.image}
+    imageAlt={service.imageAlt}
+    caption={service.caption}
+  />
+  <FaqSection
+    intro={{ title: 'Frequently asked questions' }}
+    items={serviceDetailFaqs}
+    twoColumn
+  />
+  <TestimonialsSection
+    intro={{ title: 'What our clients say' }}
+    items={testimonials.slice(0, 3)}
+    slider
+  />
+</BaseLayout>

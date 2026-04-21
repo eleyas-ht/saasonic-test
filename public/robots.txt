@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# Update the domain below with your actual domain after deploying.
+# Astro's sitemap integration generates sitemap-index.xml at the root.
+Sitemap: https://your-domain.com/sitemap-index.xml

@@ -1,0 +1,88 @@
+---
+import { Image } from 'astro:assets';
+import type { LinkItem } from '../../lib/types';
+import { image as getImg } from '../../lib/images';
+
+interface Props {
+  eyebrow: string;
+  heading: string;
+  subheading: string;
+  description: string;
+  bullets: string[];
+  image: import('astro').ImageMetadata;
+  imageAlt: string;
+  reverse?: boolean;
+  cta?: LinkItem;
+}
+
+const { eyebrow, heading, subheading, description, bullets, image, imageAlt, reverse = false, cta } = Astro.props;
+const listIcon = getImg('list-icon.svg');
+---
+
+<section class="py-[100px]">
+  <div class="container-main">
+
+    <!-- Centered header block (matches .feature-archive-header-block) -->
+    <div
+      data-reveal
+      class="mx-auto mb-[60px] flex max-w-[500px] flex-col items-center gap-4 text-center transition duration-700 translate-y-6 opacity-0 scale-[0.98]"
+    >
+      <div class="text-sm font-bold uppercase tracking-[1.6px] text-[#fa6422]">{eyebrow}</div>
+      <h2 class="text-[2.25rem] font-semibold leading-[1.2] tracking-[-0.36px] text-secondary">{heading}</h2>
+    </div>
+
+    <!-- Two-column content + image grid (matches .feature-archive-grid-layout-one / -two) -->
+    <div
+      class:list={[
+        'grid items-center gap-10 lg:gap-x-[60px] lg:gap-y-[40px]',
+        reverse
+          ? 'lg:grid-cols-[1fr_1.1fr] lg:[&>*:first-child]:order-2'
+          : 'lg:grid-cols-[1.1fr_1fr]',
+      ]}
+    >
+
+      <!-- Content block (matches .feature-archive-content-block) -->
+      <div
+        data-reveal
+        class="flex flex-col gap-9 transition duration-700 translate-y-6 opacity-0 scale-[0.98]"
+      >
+        <!-- Rich-text area (matches .feature-short-details) -->
+        <div>
+          <h3 class="mb-4 text-lg font-semibold leading-snug text-secondary">{subheading}</h3>
+          <p class="leading-7 text-paragraph">{description}</p>
+          <ul class="mt-9 flex flex-col gap-6 list-none p-0">
+            {bullets.map((bullet) => (
+              <li
+                class="pl-9 text-xl font-medium leading-[1.4] text-secondary"
+                style={`background-image: url(${listIcon.src}); background-repeat: no-repeat; background-position: left center; background-size: 19px 20px;`}
+              >
+                {bullet}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- Outline button (matches .outline-button) -->
+        {cta && (
+          <div>
+            <a
+              href={cta.href}
+              class="inline-flex min-w-[180px] h-12 items-center justify-center gap-2 rounded-full border border-primary px-6 text-base font-medium text-primary transition hover:bg-primary hover:text-white"
+            >
+              {cta.label}
+            </a>
+          </div>
+        )}
+      </div>
+
+      <!-- Image block (matches .feature-archive-image-block) -->
+      <div
+        data-reveal
+        class="transition delay-100 duration-700 translate-y-6 opacity-0 scale-[0.98]"
+      >
+        <Image src={image} alt={imageAlt} class="h-auto w-full" loading="lazy" />
+      </div>
+
+    </div>
+  </div>
+</section>

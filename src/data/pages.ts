@@ -9,6 +9,7 @@ import {
   integrations,
   monthlyPlans,
   privacyBlocks,
+  serviceDetailFaqs,
   services,
   team,
   termsBlocks,
@@ -281,25 +282,57 @@ export const pages: PageData[] = [
         hero: {
           eyebrow: 'Features',
           title: 'Powerful <span class="bg-[#029c78] text-white rounded-2xl px-3 inline-block">features</span> to boost your business',
-          description: 'Highlight the capabilities of your product with clear card hierarchy and supporting imagery.'
+          description: 'Elevate your business with powerful features designed to propel growth. Stay ahead of the competition with our tailored solutions.'
         }
       },
       {
-        type: 'feature-grid',
-        layout: 'home-two',
-        intro: {
-          eyebrow: 'Feature archive',
-          title: 'Powerful features to boost your business',
-          description: 'Elevate your business with powerful features designed to propel growth and efficiency.'
-        },
-        items: features
+        type: 'feature-split',
+        eyebrow: 'Realtime Analytics',
+        heading: 'Streamline your business process with our intuitive',
+        subheading: 'Key benefits of using our analysis app',
+        description: 'Stop analyzing endless amounts of stats and log data. Save hours of work and get powerful, deep intelligence with only a few clicks.',
+        bullets: ['Improved Efficiency', 'Cost Savings', 'Risk Management'],
+        image: image('feature-one-thunb-two.png'),
+        imageAlt: 'Realtime analytics dashboard',
+        cta: { label: 'Learn more', href: '/detail_features' }
+      },
+      {
+        type: 'feature-split',
+        eyebrow: 'All-Time Contact',
+        heading: 'Enhance your customer experience with us',
+        subheading: 'Full safety & identity verification',
+        description: 'This sophisticated platform enables you to send precisely targeted emails, ensuring that your users receive tailored communications, ultimately converting them into valuable customers.',
+        bullets: [
+          'Round the clock support.',
+          'Simple to use and easily scalable for industry standard.',
+          'Deep integration with other major third-party services.'
+        ],
+        image: image('feature-two-thunb-two.png'),
+        imageAlt: 'All-time contact interface',
+        reverse: true,
+        cta: { label: 'Learn more', href: '/detail_features' }
+      },
+      {
+        type: 'feature-split',
+        eyebrow: 'Automated Reports',
+        heading: 'Manage your financial reports with us',
+        subheading: "It's generates reports automatically without the need for manual intervention.",
+        description: 'The purpose of automated reports is to streamline data analysis, save time, reduce human error, and ensure that stakeholders have access to up-to-date information.',
+        bullets: [
+          'Data Sources and Data Analysis',
+          'Customization and Distribution',
+          'Data Visualization and Schedule'
+        ],
+        image: image('feature-three-thunb-two.png'),
+        imageAlt: 'Automated financial reports',
+        cta: { label: 'Learn more', href: '/detail_features' }
       },
       {
         type: 'service-grid',
         intro: {
           eyebrow: 'Supporting services',
           title: 'Our services to help your business succeed',
-          description: 'Pair the product story with the operational or advisory services that support customer outcomes.'
+          description: 'These pivotal offerings form the backbone of our activities, ensuring seamless functionality and driving the success of our endeavors.'
         },
         items: services.slice(0, 3)
       }
@@ -354,13 +387,11 @@ export const pages: PageData[] = [
       {
         type: 'pricing',
         intro: {
-          eyebrow: 'Our pricing',
-          title: 'Our pricing',
-          description: 'Choose a plan for your current team size, workflow complexity, and support expectations.'
+          title: 'Our Pricing',
+          description: 'Explore our transparent pricing model designed to suit your needs. Discover cost-effective solutions without compromising on quality.'
         },
-        monthly: monthlyPlans,
-        yearly: yearlyPlans,
-        compact: true
+        monthly: homeOneMonthlyPlans,
+        yearly: homeOneYearlyPlans
       },
       {
         type: 'compare',
@@ -464,24 +495,15 @@ export const pages: PageData[] = [
       },
       {
         type: 'contact',
-        intro: {
-          eyebrow: 'Reach out',
-          title: 'Contact our team',
-          description: 'We usually respond within one business day for product questions and implementation requests.'
-        },
         items: contactItems,
-        image: image('contact-us.jpg'),
-        imageAlt: 'Contact page image',
-        formTitle: 'Tell us what you need',
-        formDescription: 'Share a bit about your company, goals, or project requirements and we will point you in the right direction.',
         fields: [
-          { label: 'Full name', name: 'name', placeholder: 'Enter your name' },
+          { label: 'Name of the company', name: 'company', placeholder: 'Enter your company name' },
+          { label: 'Address', name: 'address', placeholder: 'Enter your address' },
           { label: 'Email', name: 'email', type: 'email', placeholder: 'Enter your email' },
-          { label: 'Company', name: 'company', placeholder: 'Company name' },
-          { label: 'Budget', name: 'budget', placeholder: 'Estimated budget' },
-          { label: 'Message', name: 'message', type: 'textarea', placeholder: 'Tell us about your goals' }
+          { label: 'Phone', name: 'phone', type: 'tel', placeholder: 'Enter your phone number' },
+          { label: 'Message', name: 'message', type: 'textarea', placeholder: 'Let us know how we can assist you' }
         ],
-        submitLabel: 'Send message'
+        submitLabel: 'Submit'
       }
     ]
   },
@@ -627,22 +649,10 @@ export const pages: PageData[] = [
         hero: {
           eyebrow: 'Template info',
           title: 'Style guide',
-          description: 'A utility route that showcases the main visual language, reusable modules, and card treatments.'
+          description: 'Extensive design guidelines encompassing color palettes, typography selections, and essential design components.'
         }
       },
-      {
-        type: 'feature-grid',
-        intro: {
-          eyebrow: 'Components',
-          title: 'Core visual primitives used across the theme',
-          description: 'Use the style guide to communicate the theme system to buyers or internal stakeholders.'
-        },
-        items: [
-          { title: 'Hero sections', description: 'Large editorial headings, supporting copy, CTA pairs, and layered images.' },
-          { title: 'Card systems', description: 'Consistent rounded cards for services, blog posts, testimonials, and pricing.' },
-          { title: 'Utility pages', description: 'Legal, auth, and template info routes with matching typography and spacing.' }
-        ]
-      }
+      { type: 'style-guide' }
     ]
   },
   {
@@ -659,26 +669,26 @@ export const pages: PageData[] = [
         }
       },
       {
-        type: 'legal',
-        intro: {
-          eyebrow: 'Included assets',
-          title: 'Licensing notes for bundled resources',
-          description: 'Adjust these blocks to match the marketplace or internal licensing model you distribute under.'
-        },
-        blocks: [
+        type: 'licenses-cards',
+        items: [
           {
-            title: 'Theme license',
-            paragraphs: [
-              'This Astro theme is intended for marketplace or end-client website implementation use.',
-              'Redistribution as a competing theme, starter, or template product is not permitted unless specifically licensed.'
-            ]
+            title: 'Images',
+            description: 'All images are sourced from Freepik. Find the Freepik license information here.',
+            href: 'https://www.freepik.com/standard-license'
           },
           {
-            title: 'Images and demo content',
-            paragraphs: [
-              'Bundled assets are included for demo purposes and may require replacement depending on your final distribution model.',
-              'Review the image and media rights for the marketplace where the product is sold.'
-            ]
+            title: 'Font',
+            description: 'The SaaSonic template uses Google fonts. Find DM Sans font license info here.',
+            href: 'https://fonts.google.com/specimen/DM+Sans/license'
+          },
+          {
+            title: 'Illustrations',
+            description: 'The SaaSonic template uses Blush illustrations. Find Blush Design license information here.',
+            href: 'https://blush.design/license'
+          },
+          {
+            title: 'Icons',
+            description: 'The SaaSonic template uses SVG image format for all Icon font icons. Find license information here.'
           }
         ]
       }
@@ -720,26 +730,32 @@ export const pages: PageData[] = [
     slug: 'user-authentication/sign-up',
     title: 'Sign Up',
     description: 'Create account page using the reusable auth layout.',
-    footerVariant: 'simple',
+    footerVariant: 'with-cta',
     sections: [
       {
-        type: 'auth',
-        intro: {
-          eyebrow: 'Create account',
+        type: 'breadcrumb',
+        hero: {
           title: 'Create new account',
-          description: 'Start your trial and invite your team when you are ready.'
+          description: 'Join our community of innovative leaders transforming enterprise management and growth. Take the first step towards business excellence. Sign up now!'
+        }
+      },
+      {
+        type: 'auth',
+        variant: 'card',
+        intro: {
+          title: 'Get started!'
         },
-        sideTitle: 'Build your workspace with confidence',
-        sideDescription: 'This auth layout mirrors the same visual language as the marketing site so account creation feels cohesive.',
-        sideImage: image('user-account.svg'),
         fields: [
-          { label: 'Full name', name: 'name', placeholder: 'Your full name' },
-          { label: 'Email', name: 'email', type: 'email', placeholder: 'Your email address' },
-          { label: 'Password', name: 'password', type: 'password', placeholder: 'Create a password' }
+          { label: 'Name', name: 'name', placeholder: 'Enter your name', half: true },
+          { label: 'Email', name: 'email', type: 'email', placeholder: 'Enter your e-mail', half: true },
+          { label: 'Password', name: 'password', type: 'password', placeholder: 'Enter your password' },
+          { label: 'Confirm password', name: 'confirm_password', type: 'password', placeholder: 'Confirm your password' }
         ],
-        submitLabel: 'Create account',
+        submitLabel: 'Register',
+        termsText: 'I agree to the <a href="/legal/terms" class="font-bold underline">Terms &amp; Conditions</a> and <a href="/legal/privacy" class="font-bold underline">Privacy Policy</a>',
+        helperPrefix: 'Already have an account?',
         helperLinks: [
-          { label: 'Already have an account? Log in', href: '/user-authentication/log-in' }
+          { label: 'Login here', href: '/user-authentication/log-in' }
         ]
       }
     ]
@@ -752,22 +768,19 @@ export const pages: PageData[] = [
     sections: [
       {
         type: 'auth',
+        variant: 'card',
         intro: {
-          eyebrow: 'Log in',
-          title: 'Log in to your account',
-          description: 'Welcome back. Continue where you left off.'
+          title: 'Get started!'
         },
-        sideTitle: 'Access reporting, workflows, and team updates',
-        sideDescription: 'Use this screen for member sign-in, client dashboards, or a gated product area.',
-        sideImage: image('password.svg'),
         fields: [
-          { label: 'Email', name: 'email', type: 'email', placeholder: 'Your email address' },
-          { label: 'Password', name: 'password', type: 'password', placeholder: 'Your password' }
+          { label: 'Email', name: 'email', type: 'email', placeholder: 'Enter your e-mail' },
+          { label: 'Password', name: 'password', type: 'password', placeholder: 'Enter your password' }
         ],
-        submitLabel: 'Log in',
+        forgotPasswordHref: '/user-authentication/forgot-password',
+        submitLabel: 'Log In',
+        helperPrefix: "Don't have an account?",
         helperLinks: [
-          { label: 'Forgot password?', href: '/user-authentication/forgot-password' },
-          { label: 'Need an account? Sign up', href: '/user-authentication/sign-up' }
+          { label: 'Sign up', href: '/user-authentication/sign-up' }
         ]
       }
     ]
@@ -780,73 +793,74 @@ export const pages: PageData[] = [
     sections: [
       {
         type: 'auth',
+        variant: 'card',
         intro: {
-          eyebrow: 'Forgot password',
-          title: 'Forgot password?',
-          description: 'Enter your email and we will send you a secure password reset link.'
+          title: ''
         },
-        sideTitle: 'Recover access quickly',
-        sideDescription: 'Use the same layout for password recovery, invite confirmation, or magic-link flows.',
-        sideImage: image('email.svg'),
         fields: [
-          { label: 'Email', name: 'email', type: 'email', placeholder: 'Your email address' }
+          { label: 'Email', name: 'email', type: 'email', placeholder: 'Enter your e-mail' },
+          { label: 'New password', name: 'password', type: 'password', placeholder: 'Enter your password' },
+          { label: 'Confirm password', name: 'confirm_password', type: 'password', placeholder: 'Confirm your password' }
         ],
-        submitLabel: 'Send reset link',
-        helperLinks: [
-          { label: 'Back to log in', href: '/user-authentication/log-in' }
-        ]
+        submitLabel: 'Recover Password'
       }
     ]
   },
   {
     slug: 'detail_services',
-    title: 'Service Detail',
-    description: 'Sample service detail page.',
+    title: 'Keyword research',
+    description: 'Discovering the optimal keywords for your business is important for attracting the right audience.',
     sections: [
       {
         type: 'breadcrumb',
         hero: {
           eyebrow: 'Service detail',
           title: 'Keyword research',
-          description: 'A focused detail page you can reuse for services, solutions, or consulting offers.'
+          description: 'Discovering the optimal keywords for your business is important for attracting the right audience'
         }
       },
       {
-        type: 'split',
+        type: 'service-detail',
+        activeTitle: 'Keyword research',
+        heading: 'Keyword research is a critical component of search engine optimization (SEO) & content marketing.',
+        intro: 'It involves identifying and analyzing the words and phrases that people use when searching for information, products, or services online. The goal of keyword research is to understand the language and topics that are relevant to your target audience and to optimize your online content to match those keywords. Here are some key details about keyword research:',
+        items: [
+          {
+            title: 'Keyword types',
+            description: 'As the digital landscape continues to evolve, staying attuned to emerging keyword trends becomes imperative for maintaining relevance and engagement.'
+          },
+          {
+            title: 'Why keyword research matters',
+            description: 'Keyword research is a pivotal aspect of any successful online presence. It serves as the foundation for creating content that resonates with the target audience and attracts organic traffic.'
+          },
+          {
+            title: 'Tools for keyword research',
+            description: 'Several tools can aid in this process. One popular choice is Google Keyword Planner, which provides insights into search volumes, competition, and suggested keywords. SEMrush is another powerful tool that offers a comprehensive analysis of keywords, and even helps identify new opportunities.'
+          },
+          {
+            title: 'Steps in keyword research',
+            description: 'The initial step is to brainstorm and generate a list of potential keywords related to your business or content. Subsequently, you can utilize various tools, such as Google Keyword Planner or other third-party options, to analyze the search volume and competition for each keyword.'
+          },
+          {
+            title: 'Keyword metrics',
+            description: 'Keyword metrics play a pivotal role in assessing the effectiveness of online content. By analyzing these metrics, digital marketers and creators can gain valuable insights into the performance of specific keywords.'
+          }
+        ],
         image: image('service-details.jpg'),
-        imageAlt: 'Service detail image',
-        title: 'Discover the keywords that unlock demand',
-        content: [
-          'Use this page to explain the methodology, deliverables, and outcomes behind a signature service.',
-          'The flexible split layout works equally well for agency services, productized offers, or solution-specific landing pages.'
-        ],
-        bullets: ['Search intent mapping', 'Competitive gap analysis', 'Content opportunity sizing', 'Priority keyword sets']
-      }
-    ]
-  },
-  {
-    slug: 'detail_features',
-    title: 'Feature Detail',
-    description: 'Sample feature detail page.',
-    sections: [
-      {
-        type: 'breadcrumb',
-        hero: {
-          eyebrow: 'Feature detail',
-          title: 'Automated reports',
-          description: 'A feature detail layout for explaining the value and workflow of a single product capability.'
-        }
+        imageAlt: 'Keyword research service detail',
+        caption: 'Effective keyword research is essential for optimizing your online presence and attracting the right audience to your website or content. It can help you stay competitive in the digital landscape and reach your target audience effectively.'
       },
       {
-        type: 'split',
-        image: image('feature-details.jpg'),
-        imageAlt: 'Feature detail image',
-        title: 'Manage your financial reports with confidence',
-        content: [
-          'Explain how one feature solves a real workflow problem, what changes for the user, and how it fits into the product ecosystem.',
-          'The same template can also power use-case pages or advanced product capability pages.'
-        ],
-        reverse: true
+        type: 'faq',
+        twoColumn: true,
+        intro: { title: 'Frequently asked questions' },
+        items: serviceDetailFaqs
+      },
+      {
+        type: 'testimonials',
+        intro: { title: 'What our clients say' },
+        items: testimonials.slice(0, 3),
+        slider: true
       }
     ]
   },
@@ -877,33 +891,56 @@ export const pages: PageData[] = [
   },
   {
     slug: 'detail_post',
-    title: 'Post Detail',
-    description: 'Sample blog article detail page.',
+    title: 'Navigate analytics excellence for smart data moves',
+    description: 'Achieving analytics excellence involves harnessing data effectively to make informed decisions.',
     sections: [
       {
-        type: 'breadcrumb',
-        hero: {
-          eyebrow: 'Article',
-          title: 'How to build a SaaS launch funnel that actually converts',
-          description: 'A sample editorial detail route for long-form content, guides, and thought leadership.'
-        }
-      },
-      {
-        type: 'legal',
-        intro: {
-          eyebrow: 'Article body',
-          title: 'Editorial content block',
-          description: 'Use the legal-style prose layout for blog content when you want tight typography and low visual noise.'
-        },
-        blocks: [
+        type: 'blog-detail',
+        category: 'Analytics',
+        categoryColor: '#ff7659',
+        title: 'Navigate analytics excellence for smart data moves',
+        date: 'February 1, 2024',
+        heroImage: image('webflow-blog-hero.jpg'),
+        heroImageAlt: 'Navigate analytics excellence for smart data moves',
+        body: [
           {
-            title: 'Build around buyer momentum',
             paragraphs: [
-              'Start with a headline that connects to a concrete pain point, then move quickly into proof, workflow clarity, and low-friction next steps.',
-              'The goal of the launch funnel is not just to describe your product, but to help the right buyer picture themselves succeeding with it.'
+              'Achieving analytics excellence involves harnessing data effectively to make informed decisions. By employing smart data moves, organizations can unlock valuable insights that drive growth and innovation.',
+              'The journey toward analytics excellence begins with a clear understanding of your data landscape. Organizations must assess the quality, volume, and variety of data they possess, ensuring that data collection processes are robust and reliable. This foundation enables more accurate analysis and better decision-making across all levels of the business.'
+            ]
+          },
+          {
+            heading: 'Fueling analytics success',
+            paragraphs: [
+              'Advanced analytics tools and technologies play a pivotal role in extracting meaningful patterns from complex datasets. Machine learning algorithms and artificial intelligence can automate the analysis process, identifying trends and anomalies that would be impossible to detect manually. These capabilities allow businesses to respond more quickly to market changes and customer needs.',
+              'A culture of data-driven decision-making is essential for sustaining analytics excellence. This means investing in training and development so that employees at all levels understand how to interpret and use data effectively. When everyone in an organization speaks the language of data, collaboration improves and insights are more readily acted upon.'
+            ]
+          },
+          {
+            heading: 'Adapting to dynamic insights',
+            paragraphs: [
+              'As business environments evolve, so too must your analytics strategies. Agile analytics practices allow organizations to adapt quickly to new data sources, changing market conditions, and emerging technologies. By building flexible data pipelines and modular analytics frameworks, teams can iterate faster and maintain relevance in a constantly shifting landscape.',
+              'Visualization and storytelling are often underestimated components of analytics excellence. Raw numbers and complex models need to be communicated in ways that resonate with decision-makers who may not have a technical background. Effective dashboards, clear narratives, and well-designed reports bridge the gap between data science and strategic action.'
+            ]
+          },
+          {
+            heading: 'Ensuring trust and compliance',
+            paragraphs: [
+              'Data governance and compliance are non-negotiable elements of any analytics strategy. Organizations must establish clear policies for data access, usage, and privacy to build trust with customers and regulators alike. Robust governance frameworks not only mitigate risk but also enhance the credibility of your analytics outputs.',
+              'Ultimately, analytics excellence is a continuous journey rather than a fixed destination. By committing to ongoing learning, investing in the right tools and talent, and fostering a culture that values evidence-based decisions, organizations can consistently turn data into a strategic asset that fuels long-term success.'
             ]
           }
-        ]
+        ],
+        conclusion: {
+          heading: 'Conclusion',
+          paragraph: 'Whether it\'s through internal awards programs, public recognition, or simply fostering a culture where data-driven wins are celebrated and shared, creating positive reinforcement loops can sustain momentum and inspire continued innovation across your analytics teams.'
+        },
+        author: {
+          name: 'Megan Woods',
+          role: 'Data Analyst, Diseco',
+          avatar: image('webflow-author-megan.jpg')
+        },
+        relatedPosts: [blogPosts[3], blogPosts[4], blogPosts[5], blogPosts[6]]
       }
     ]
   },

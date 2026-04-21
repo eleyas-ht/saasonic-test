@@ -9,13 +9,12 @@ interface Props {
 
 const { hero } = Astro.props;
 
-const shapeOne = image('breadcrumb-shape-one.svg');
+const shapeOne    = image('breadcrumb-shape-one.svg');
 const dottedShape = image('dotted-shape.svg');
-const dottedShapeTwo = image('dotted-shape-two.svg');
 const rectangleShape = image('rectangle-shape.svg');
 ---
 
-<section class="relative flex flex-col justify-center overflow-hidden bg-surface min-h-[536px] pt-24">
+<section class="relative flex flex-col justify-center overflow-hidden min-h-[536px]">
 
   <!-- 10 vertical line shapes -->
   <div class="pointer-events-none absolute inset-0 flex max-w-[1610px] w-full justify-between mx-auto">
@@ -28,19 +27,10 @@ const rectangleShape = image('rectangle-shape.svg');
   <div class="container-main relative z-[5] py-16">
     <div class="flex flex-col items-center gap-6">
 
-      {hero.eyebrow && (
-        <span
-          data-reveal
-          class="inline-flex rounded-full border border-black/5 bg-white px-4 py-2 text-xs font-semibold uppercase tracking-[0.24em] text-primary transition duration-700 translate-y-6 opacity-0 scale-[0.98]"
-        >
-          {hero.eyebrow}
-        </span>
-      )}
-
-      <div class="max-w-[790px] text-center">
+      <div class="max-w-[1170px] max-xl:max-w-[960px] text-center">
         <h1
           data-reveal
-          class="text-balance text-5xl font-bold leading-[1.1] text-secondary transition duration-700 translate-y-6 opacity-0 scale-[0.98] md:text-[56px]"
+          class="text-balance text-[72px] max-xl:text-[56px] max-md:text-5xl font-bold leading-[1.1] text-secondary transition duration-700 translate-y-6 opacity-0 scale-[0.98]"
         >
           <Fragment set:html={hero.title} />
         </h1>
@@ -73,11 +63,44 @@ const rectangleShape = image('rectangle-shape.svg');
 
   <!-- Decorative shape container -->
   <div class="pointer-events-none absolute inset-0 overflow-hidden">
-    <div class="relative h-full max-w-[960px] mx-auto">
-      <Image src={shapeOne} alt="" class="absolute bottom-[62px] left-0" loading="lazy" />
-      <Image src={dottedShape} alt="" class="absolute top-[145px] left-[168px]" loading="lazy" />
-      <Image src={dottedShapeTwo} alt="" class="absolute top-[145px] right-[168px]" loading="lazy" />
-      <Image src={rectangleShape} alt="" class="absolute -bottom-7 right-[50px]" loading="lazy" />
+    <div class="relative h-full max-w-[960px] xl:max-w-[1170px] mx-auto">
+
+      <!-- Shape one: bottom-left — yellow swirl -->
+      <Image
+        src={shapeOne}
+        alt=""
+        aria-hidden="true"
+        class="absolute bottom-[62px] left-0 xl:left-[50px]
+               max-[991px]:w-[80px] max-[991px]:bottom-[20px] max-[991px]:left-[20px]
+               max-[767px]:w-[60px] max-[767px]:bottom-[10px] max-[767px]:left-[10px]
+               max-[479px]:w-[50px]
+               animate-float"
+        loading="lazy"
+      />
+
+      <!-- Dotted shape: top-left -->
+      <Image
+        src={dottedShape}
+        alt=""
+        aria-hidden="true"
+        class="absolute top-[145px] left-[168px]
+               max-[991px]:top-[125px] max-[991px]:left-[130px]
+               max-[767px]:top-[100px] max-[767px]:left-[30px]
+               animate-float-delayed"
+        loading="lazy"
+      />
+
+      <!-- Rectangle star: bottom-right -->
+      <Image
+        src={rectangleShape}
+        alt=""
+        aria-hidden="true"
+        class="absolute -bottom-[27px] right-[50px]
+               max-[767px]:w-[50px] max-[767px]:-bottom-[15px] max-[767px]:right-[20px]
+               animate-infinity"
+        loading="eager"
+      />
+
       <!-- Red blurry circle -->
       <div class="absolute -bottom-[140px] left-0 h-[357px] w-[357px] rounded-full bg-[#ff76591a] blur-[86px]" />
       <!-- Green blurry circle -->

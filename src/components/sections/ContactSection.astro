@@ -1,0 +1,107 @@
+---
+import { Image } from 'astro:assets';
+import type { ContactItem, SectionIntro as IntroData } from '../../lib/types';
+
+interface Props {
+  intro?: IntroData;
+  items: ContactItem[];
+  formTitle?: string;
+  formDescription?: string;
+  fields: { label: string; name: string; type?: string; placeholder: string }[];
+  submitLabel: string;
+  image?: import('astro').ImageMetadata;
+  imageAlt?: string;
+}
+
+const { items, fields, submitLabel } = Astro.props;
+---
+
+<section class="py-[100px] md:py-[130px]">
+  <div class="container-main flex flex-col gap-[60px]">
+
+    <!-- Dark form card — centered -->
+    <div
+      data-reveal
+      class="mx-auto w-full max-w-[780px] rounded-[20px] bg-secondary p-8 md:p-10 opacity-0 scale-[0.8] transition duration-700"
+    >
+      <form class="grid grid-cols-2 gap-5">
+        {fields.map((field) => (
+          <div class:list={['flex flex-col gap-2', field.type === 'textarea' ? 'col-span-2' : '']}>
+            <label for={field.name} class="text-sm font-medium text-white">
+              {field.label}
+            </label>
+            {field.type === 'textarea' ? (
+              <textarea
+                id={field.name}
+                name={field.name}
+                placeholder={field.placeholder}
+                rows={7}
+                class="w-full resize-none rounded-xl border border-white/10 bg-[#0d1128] px-4 py-3 text-base text-white placeholder:text-white/30 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/30"
+              />
+            ) : (
+              <input
+                id={field.name}
+                name={field.name}
+                type={field.type ?? 'text'}
+                placeholder={field.placeholder}
+                class="w-full rounded-xl border border-white/10 bg-[#0d1128] px-4 py-3 text-base text-white placeholder:text-white/30 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/30"
+              />
+            )}
+          </div>
+        ))}
+
+        <!-- Submit — right-aligned -->
+        <div class="col-span-2 flex justify-end pt-2">
+          <button
+            type="submit"
+            class="h-[48px] rounded-full bg-primary px-10 text-base font-medium text-white transition-shadow duration-300 hover:shadow-[0_8px_28px_rgba(255,118,89,0.45)]"
+          >
+            {submitLabel}
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Contact info cards — 3-column horizontal grid -->
+    <div class="grid gap-5 sm:grid-cols-3">
+      {items.map((item, index) => (
+        <div
+          data-reveal
+          class:list={[
+            'flex flex-col items-center gap-3 rounded-2xl bg-[#f3f4f6] px-6 py-10 text-center opacity-0 translate-y-[60px] transition duration-700',
+            index === 1 ? 'delay-100' : index === 2 ? 'delay-200' : ''
+          ]}
+        >
+          <!-- Icon -->
+          <Image
+            src={item.icon}
+            alt=""
+            aria-hidden="true"
+            class="h-[44px] w-[44px]"
+            loading="lazy"
+          />
+
+          <!-- Label -->
+          <span class="text-sm text-paragraph/70">{item.label}</span>
+
+          <!-- Values -->
+          <div class="flex flex-col items-center gap-1">
+            {item.values.map((v) =>
+              v.href ? (
+                <a
+                  href={v.href}
+                  class="text-lg font-semibold text-secondary transition-colors duration-200 hover:text-primary"
+                >
+                  {v.text}
+                </a>
+              ) : (
+                <p class="text-lg font-semibold text-secondary">{v.text}</p>
+              )
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>

@@ -1,0 +1,96 @@
+---
+import { Image } from 'astro:assets';
+import { features } from '../../data/site';
+import { image as getImage } from '../../lib/images';
+
+interface Props {
+  activeTitle: string;
+  heading: string;
+  intro: string;
+  items: { title: string; description: string }[];
+  image: import('astro').ImageMetadata;
+  imageAlt: string;
+  caption: string;
+}
+
+const { activeTitle, heading, intro, items, image, imageAlt, caption } = Astro.props;
+const listIcon = getImage('list-icon.svg');
+---
+
+<section class="py-[100px] lg:py-[80px] max-md:py-[60px]">
+  <div class="container-main">
+    <div class="flex items-start gap-10 max-md:flex-col-reverse max-md:items-stretch lg:gap-8">
+
+      <!-- Sticky sidebar -->
+      <aside class="w-[310px] shrink-0 sticky top-[140px] self-start rounded-2xl border border-[#d2d6db] p-10 lg:w-[270px] lg:p-8 max-md:w-full max-md:static max-md:p-6">
+        <p class="mb-10 text-[32px] font-bold leading-[1.2] tracking-[6.4px] text-secondary lg:mb-8 lg:text-[28px] lg:tracking-[5.4px] max-md:mb-5 max-md:text-2xl max-md:tracking-[4.8px]">
+          Features
+        </p>
+        <nav class="flex flex-col gap-3">
+          {features.map((feature) => {
+            const isActive = feature.title === activeTitle;
+            return (
+              <a
+                href={feature.href}
+                class:list={[
+                  'group flex items-center gap-3 text-[15px] leading-relaxed transition-colors duration-200 lg:text-lg',
+                  isActive ? 'text-primary' : 'text-secondary hover:text-primary'
+                ]}
+              >
+                <span
+                  class:list={[
+                    'block h-[4px] shrink-0 rounded-full bg-primary transition-all duration-200',
+                    isActive ? 'w-[20px]' : 'w-0 group-hover:w-[20px]'
+                  ]}
+                />
+                <span
+                  class:list={[
+                    'transition-transform duration-200',
+                    isActive ? 'translate-x-0' : '-translate-x-3 group-hover:translate-x-0'
+                  ]}
+                >
+                  {feature.title}
+                </span>
+              </a>
+            );
+          })}
+        </nav>
+      </aside>
+
+      <!-- Main content -->
+      <div data-reveal class="translate-y-6 opacity-0 scale-[0.98] transition duration-700 min-w-0 flex-1">
+        <h2 class="mb-10 text-[36px] font-semibold leading-[1.2] tracking-[-0.36px] text-secondary lg:mb-6 lg:text-[32px] lg:tracking-[-0.32px] max-md:text-[28px]">
+          {heading}
+        </h2>
+        <p class="mb-6 text-base leading-[1.8] text-paragraph">
+          {intro}
+        </p>
+        <ul class="space-y-6">
+          {items.map((item) => (
+            <li>
+              <h4 class="mb-2 flex items-start gap-[17px]">
+                <Image
+                  src={listIcon}
+                  alt=""
+                  width={19}
+                  height={20}
+                  class="mt-[6px] shrink-0"
+                  loading="lazy"
+                />
+                <span class="text-base font-semibold leading-[1.4] text-secondary">{item.title}</span>
+              </h4>
+              <p class="text-base leading-[1.8] text-paragraph">{item.description}</p>
+            </li>
+          ))}
+        </ul>
+        <figure class="mt-10 mb-10 overflow-hidden rounded-lg lg:mt-8 lg:mb-8 max-md:mt-5 max-md:mb-5">
+          <Image src={image} alt={imageAlt} class="h-auto w-full" loading="lazy" />
+        </figure>
+        <p class="text-base leading-[1.8] text-paragraph">
+          {caption}
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>

@@ -1,0 +1,34 @@
+---
+import type { SectionIntro as IntroData } from '../../lib/types';
+
+interface Props extends IntroData {
+  className?: string;
+}
+
+const {
+  eyebrow,
+  title,
+  description,
+  center = false,
+  light = false,
+  className = ''
+} = Astro.props;
+
+const alignment = center ? 'items-center text-center mx-auto' : 'items-start text-left';
+const maxWidth = center ? 'max-w-3xl' : 'max-w-2xl';
+const titleColor = light ? 'text-white' : 'text-secondary';
+const bodyColor = light ? 'text-white/75' : 'text-paragraph';
+const eyebrowColor = light ? 'text-white/80' : 'text-primary';
+---
+
+<div class:list={['flex flex-col gap-4', alignment, maxWidth, className]}>
+  {eyebrow && (
+    <span class:list={['text-sm font-semibold uppercase tracking-[0.24em]', eyebrowColor]}>
+      {eyebrow}
+    </span>
+  )}
+  <h2 class:list={['text-balance text-4xl font-semibold leading-tight md:text-5xl', titleColor]}>
+    {title}
+  </h2>
+  {description && <p class:list={['text-lg leading-8', bodyColor]}>{description}</p>}
+</div>

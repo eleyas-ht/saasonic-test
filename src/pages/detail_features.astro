@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BreadcrumbHero from '../components/sections/BreadcrumbHero.astro';
+import FeatureDetailSection from '../components/sections/FeatureDetailSection.astro';
+import FaqSection from '../components/sections/FaqSection.astro';
+import TestimonialsSection from '../components/sections/TestimonialsSection.astro';
+import {
+  featureDetails,
+  serviceDetailFaqs,
+  testimonials,
+  footerAbout,
+  footerServices,
+  footerUtilities,
+  nav,
+  socials
+} from '../data/site';
+
+const feature = featureDetails.find((f) => f.slug === 'automated-reports')!;
+---
+
+<BaseLayout
+  title={feature.title}
+  description={feature.description}
+  nav={nav}
+  footerServices={footerServices}
+  footerAbout={footerAbout}
+  footerUtilities={footerUtilities}
+  socials={socials}
+>
+  <BreadcrumbHero
+    hero={{
+      eyebrow: 'Feature detail',
+      title: feature.title,
+      description: feature.description
+    }}
+  />
+  <FeatureDetailSection
+    activeTitle={feature.title}
+    heading={feature.heading}
+    intro={feature.intro}
+    items={feature.items}
+    image={feature.image}
+    imageAlt={feature.imageAlt}
+    caption={feature.caption}
+  />
+  <FaqSection
+    intro={{ title: 'Frequently asked questions' }}
+    items={serviceDetailFaqs}
+    twoColumn
+  />
+  <TestimonialsSection
+    intro={{ title: 'What our clients say' }}
+    items={testimonials.slice(0, 3)}
+    slider
+  />
+</BaseLayout>

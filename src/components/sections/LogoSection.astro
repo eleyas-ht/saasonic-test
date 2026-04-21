@@ -1,0 +1,75 @@
+---
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  logos: ImageMetadata[];
+  /**
+   * dark={true}  → company-logo-section-with-bg  (bg-[#201f31], full-width, 100px gaps)
+   * dark={false} → company-logo-section           (no bg, container-main, 80px gaps)
+   */
+  dark?: boolean;
+}
+
+const { logos, dark = false } = Astro.props;
+---
+
+<!--
+  company-logo-section / company-logo-section-with-bg
+  Padding:  24px mobile  →  32px tablet (≥768px)  →  48px desktop (≥992px)
+  dark=false gaps: 40px mobile → 50px (≥480px) → 80px (≥768px)  — inside container-main
+  dark=true  gaps: 40px (≤479px) → 50px (≤991px) → 100px base    — full-width, no container
+  Track duplicated for seamless CSS marquee (translateX -50% loops back to start)
+-->
+{dark ? (
+  <!-- company-logo-section-with-bg: dark navy bg, full-width overflow-hidden marquee -->
+  <section class="bg-[#201f31] py-6 min-[768px]:py-8 min-[992px]:py-12">
+    <div class="overflow-hidden">
+      <div class="flex items-center">
+        <div class="flex w-max flex-none animate-logo-scroll items-center justify-start gap-[100px] max-[991px]:gap-[50px] max-[479px]:gap-[40px]">
+
+          <!-- Primary set -->
+          {logos.map((logo) => (
+            <div class="flex flex-none flex-col items-center">
+              <img src={logo.src} alt="Company Logo" class="block" loading="lazy" />
+            </div>
+          ))}
+
+          <!-- Duplicate set for seamless loop -->
+          {logos.map((logo) => (
+            <div class="flex flex-none flex-col items-center" aria-hidden="true">
+              <img src={logo.src} alt="" class="block" loading="lazy" />
+            </div>
+          ))}
+
+        </div>
+      </div>
+    </div>
+  </section>
+) : (
+  <!-- company-logo-section: no bg, constrained to container-main -->
+  <section class="py-6 min-[768px]:py-8 min-[992px]:py-12">
+    <div class="container-main">
+      <div class="overflow-hidden">
+        <div class="flex items-center">
+          <div class="flex w-max flex-none animate-logo-scroll items-center justify-start gap-[40px] min-[480px]:gap-[50px] min-[768px]:gap-[80px]">
+
+            <!-- Primary set -->
+            {logos.map((logo) => (
+              <div class="flex flex-none flex-col items-center">
+                <img src={logo.src} alt="Company Logo" class="block" loading="lazy" />
+              </div>
+            ))}
+
+            <!-- Duplicate set for seamless loop -->
+            {logos.map((logo) => (
+              <div class="flex flex-none flex-col items-center" aria-hidden="true">
+                <img src={logo.src} alt="" class="block" loading="lazy" />
+              </div>
+            ))}
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+)}

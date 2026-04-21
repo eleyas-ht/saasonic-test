@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-dm-sans);
+  --color-primary: #ff7659;
+  --color-secondary: #020315;
+  --color-paragraph: #384250;
+  --color-surface: #fffdf6;
+  --color-surface-muted: #f9fafb;
+  --color-surface-warm: #ffe9dc;
+  --color-surface-soft: #fff6d9;
+  --color-surface-mint: #d9ede2;
+  --color-border-soft: #e5e7eb;
+
+  /* Logo marquee animation — mirrors Webflow company-logo-section scroll */
+  --animate-logo-scroll: logo-scroll 28s linear infinite;
+
+  /* Feature shape float animations */
+  --animate-float: float 3s ease-in-out infinite;
+  --animate-float-delayed: float 3s ease-in-out 1.5s infinite;
+
+  /* Button arrow slide animation */
+  --animate-arrow-x: arrow-x 1.2s ease-in-out infinite;
+
+  /* Arrow shape infinity-path animation */
+  --animate-infinity: infinity-path 4s ease-in-out infinite;
+
+  /* Hero mosaic card float — 5 staggered instances */
+  --animate-hero-card-1: hero-card-float 4s ease-in-out infinite;
+  --animate-hero-card-2: hero-card-float 4s ease-in-out 0.8s infinite;
+  --animate-hero-card-3: hero-card-float 4s ease-in-out 1.6s infinite;
+  --animate-hero-card-4: hero-card-float 4s ease-in-out 2.4s infinite;
+  --animate-hero-card-5: hero-card-float 4.5s ease-in-out 1.2s infinite;
+}
+
+@keyframes arrow-x {
+  0%, 100% { transform: translateX(0); }
+  50%       { transform: translateX(5px); }
+}
+
+@keyframes logo-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-10px); }
+}
+
+@keyframes hero-card-float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+/* Infinity (∞) path: traces a horizontal figure-eight continuously */
+@keyframes infinity-path {
+  0%   { transform: translate(0px,   0px)  rotate(0deg);  }
+  12%  { transform: translate(8px,  -6px)  rotate(4deg);  }
+  25%  { transform: translate(12px,  0px)  rotate(0deg);  }
+  37%  { transform: translate(8px,   6px)  rotate(-4deg); }
+  50%  { transform: translate(0px,   0px)  rotate(0deg);  }
+  62%  { transform: translate(-8px, -6px)  rotate(4deg);  }
+  75%  { transform: translate(-12px, 0px)  rotate(0deg);  }
+  87%  { transform: translate(-8px,  6px)  rotate(-4deg); }
+  100% { transform: translate(0px,   0px)  rotate(0deg);  }
+}
+
+/* Webflow icon font — provides the dropdown-toggle glyph (\e603) */
+@font-face {
+  font-family: 'webflow-icons';
+  src: url("data:application/x-font-ttf;charset=utf-8;base64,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") format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+[class^="w-icon-"],
+[class*=" w-icon-"] {
+  font-family: 'webflow-icons' !important;
+  speak: none;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.w-icon-dropdown-toggle::before {
+  content: "\e603";
+}
+
+/* Webflow @media(min-width:1280px) → applied as base default per 1280px rule */
+body {
+  font-size: 18px;
+}
+
+/* Matches Webflow dark hero section padding across breakpoints */
+.hero-section-with-dark-bg {
+  background-color: var(--color-secondary);
+  padding-top: 156px;
+  overflow: hidden;
+}
+@media screen and (max-width: 991px) {
+  .hero-section-with-dark-bg {
+    padding-top: 140px;
+  }
+}
+@media screen and (max-width: 767px) {
+  .hero-section-with-dark-bg {
+    padding-top: 120px;
+  }
+}
+
+/* Matches Webflow hero CTA button wrapper responsive spacing */
+@media screen and (max-width: 767px) {
+  .hero-button-wrapper-centered {
+    margin-top: 30px;
+  }
+}
+@media screen and (max-width: 479px) {
+  .hero-button-wrapper-centered {
+    grid-column-gap: 16px;
+    grid-row-gap: 16px;
+    flex-wrap: wrap;
+  }
+}
+
+/* Matches Webflow h1 font-size on the smallest breakpoint */
+@media screen and (max-width: 479px) {
+  h1 {
+    font-size: 32px;
+  }
+}
+
+/* Matches Webflow .main-container: 1170px desktop, 960px tablet, with 15px side padding */
+@utility container-main {
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+  max-width: 960px;
+  padding-left: 15px;
+  padding-right: 15px;
+
+  @media (width >= 1280px) {
+    max-width: 1170px;
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+

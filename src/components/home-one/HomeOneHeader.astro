@@ -1,0 +1,31 @@
+---
+import { image } from '../../lib/images';
+
+const logo = image('brand-logo-white.png');
+---
+
+<header class="absolute inset-x-0 top-0 z-50">
+  <div class="mx-auto max-w-[990px] px-[15px] pt-6">
+    <div class="flex items-center justify-between">
+      <a href="/" class="inline-flex items-center">
+        <img src={logo.src} alt="SaaSonic" class="h-[26px] w-auto" />
+      </a>
+
+      <nav class="hidden items-center gap-[2px] md:flex">
+        <a href="/" class="px-[10px] py-1 text-[13px] font-medium text-white">Home</a>
+        <a href="/about-us" class="px-[10px] py-1 text-[13px] font-medium text-white">About us</a>
+        <a href="/our-services" class="px-[10px] py-1 text-[13px] font-medium text-white">Services</a>
+        <a href="/our-features" class="px-[10px] py-1 text-[13px] font-medium text-white">Features</a>
+        <a href="/pricing" class="px-[10px] py-1 text-[13px] font-medium text-white">Pages</a>
+        <a href="/blog" class="px-[10px] py-1 text-[13px] font-medium text-white">CMS</a>
+      </nav>
+
+      <a
+        href="/pricing"
+        class="inline-flex min-h-12 min-w-[100px] items-center justify-center rounded-full border border-primary px-6 py-3 text-[15px] font-medium leading-[1.4] text-primary"
+      >
+        Get started
+      </a>
+    </div>
+  </div>
+</header>
