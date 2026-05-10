@@ -25,10 +25,10 @@ const listIcon = getImg('list-icon.svg');
     <!-- Centered header block (matches .feature-archive-header-block) -->
     <div
       data-reveal
-      class="mx-auto mb-[60px] flex max-w-[500px] flex-col items-center gap-4 text-center transition duration-700 translate-y-6 opacity-0 scale-[0.98]"
+      class="mx-auto mb-[60px] flex max-w-[800px] flex-col items-center gap-4 text-center transition duration-700 translate-y-6 opacity-0 scale-[0.98]"
     >
-      <div class="text-sm font-bold uppercase tracking-[1.6px] text-[#fa6422]">{eyebrow}</div>
-      <h2 class="text-[2.25rem] font-semibold leading-[1.2] tracking-[-0.36px] text-secondary">{heading}</h2>
+      <div class="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/6 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-primary">{eyebrow}</div>
+      <h2 class="text-[44px] xl:text-[56px] font-bold leading-[1.2] tracking-[-0.04em] text-secondary max-md:text-[30px]">{heading}</h2>
     </div>
 
     <!-- Two-column content + image grid (matches .feature-archive-grid-layout-one / -two) -->
@@ -80,7 +80,9 @@ const listIcon = getImg('list-icon.svg');
         data-reveal
         class="transition delay-100 duration-700 translate-y-6 opacity-0 scale-[0.98]"
       >
-        <Image src={image} alt={imageAlt} class="h-auto w-full" loading="lazy" />
+        <div class="overflow-hidden rounded-[20px] border border-black/5 bg-white shadow-[var(--shadow-lg)]">
+          <Image src={image} alt={imageAlt} class="h-auto w-full" loading="lazy" />
+        </div>
       </div>
 
     </div>

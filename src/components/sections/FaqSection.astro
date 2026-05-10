@@ -12,30 +12,47 @@ const { intro, items, twoColumn = false } = Astro.props;
 ---
 
 <section class="py-20 md:py-28">
-  <div class:list={[twoColumn ? 'container-main' : 'mx-auto max-w-[980px] px-5 md:px-8']}>
+  <div class:list={[twoColumn ? 'container-main' : 'mx-auto max-w-[860px] px-5 md:px-8']}>
     <SectionIntro {...intro} center />
-    <div class:list={['mt-14 grid gap-4', twoColumn && 'md:grid-cols-2']}>
+    <div class:list={['mt-12 grid gap-3', twoColumn && 'md:grid-cols-2']}>
       {items.map((item, index) => (
-        <article class="rounded-[28px] border border-black/5 bg-white px-6 py-5 shadow-[0_24px_60px_rgba(2,3,21,0.04)]">
+        <article class="rounded-[20px] border border-black/5 bg-white px-6 py-5 shadow-[var(--shadow-sm)] transition-shadow duration-300 hover:shadow-[var(--shadow-md)]">
           <button
             type="button"
             class="flex w-full items-center justify-between gap-4 text-left"
             data-accordion-toggle
             aria-expanded={index === 0 ? 'true' : 'false'}
+            aria-controls={`faq-panel-${index}`}
           >
-            <span class="text-lg font-semibold text-secondary">{item.question}</span>
+            <span class="text-[16px] font-semibold leading-snug text-secondary">{item.question}</span>
             <span
               data-accordion-icon
               class:list={[
-                'inline-flex size-10 items-center justify-center rounded-full bg-[#fff6d9] text-xl font-semibold text-secondary transition',
+                'inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary transition-transform duration-300',
                 index === 0 && 'rotate-45'
               ]}
+              aria-hidden="true"
             >
-              +
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
             </span>
           </button>
-          <div class:list={['pt-4 text-base leading-7 text-paragraph', index !== 0 && 'hidden']}>
-            {item.answer}
+
+          <!--
+            Animated height panel using CSS grid-template-rows trick.
+            JS toggles the `accordion-open` class (defined in global.css).
+          -->
+          <div
+            id={`faq-panel-${index}`}
+            class:list={['accordion-panel', index === 0 && 'accordion-open']}
+          >
+            <div>
+              <p class="pt-4 pb-1 text-[15px] leading-[1.75] text-paragraph">
+                {item.answer}
+              </p>
+            </div>
           </div>
         </article>
       ))}

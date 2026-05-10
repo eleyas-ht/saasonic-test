@@ -1,23 +1,48 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageSections from '../components/page/PageSections.astro';
-import { footerAbout, footerServices, footerUtilities, nav, socials } from '../data/site';
-import { pages } from '../data/pages';
+import BreadcrumbHero from '../components/sections/BreadcrumbHero.astro';
+import IntegrationDetailSection from '../components/sections/IntegrationDetailSection.astro';
+import CardGrid from '../components/sections/CardGrid.astro';
+import {
+  integrationDetails,
+  services,
+  footerAbout,
+  footerServices,
+  footerUtilities,
+  nav,
+  socials
+} from '../data/site';
 
-const page = pages.find((p) => p.slug === 'detail_integrations')!;
+const integration = integrationDetails.find((i) => i.slug === 'snaphub')!;
 ---
 
 <BaseLayout
-  title={page.title}
-  description={page.description}
-  headerTheme={page.headerTheme}
-  headerTransparent={page.headerTransparent}
-  footerVariant={page.footerVariant}
+  title={`Integrate SaaSonic with ${integration.name}`}
+  description={`Learn how to integrate SaaSonic with ${integration.name} and collaborate effortlessly.`}
   nav={nav}
   footerServices={footerServices}
   footerAbout={footerAbout}
   footerUtilities={footerUtilities}
   socials={socials}
 >
-  <PageSections sections={page.sections} />
+  <BreadcrumbHero
+    hero={{
+      eyebrow: 'Integration detail',
+      title: `Integrate SaaSonic with ${integration.name}`,
+      description: `Connect SaaSonic with ${integration.name} to streamline your workflow and unlock powerful automation across your tools.`
+    }}
+  />
+
+  <IntegrationDetailSection integration={integration} />
+
+  <CardGrid
+    intro={{
+      eyebrow: 'Services',
+      title: 'Our services to help your<br> business succeed',
+      description: 'These pivotal offerings form the backbone of our activities, ensuring seamless functionality and driving the success of our endeavors.'
+    }}
+    items={services.slice(0, 3)}
+    variant="service"
+    viewAllHref="/our-services"
+  />
 </BaseLayout>

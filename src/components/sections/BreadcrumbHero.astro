@@ -14,12 +14,21 @@ const dottedShape = image('dotted-shape.svg');
 const rectangleShape = image('rectangle-shape.svg');
 ---
 
-<section class="relative flex flex-col justify-center overflow-hidden min-h-[536px]">
+<section class="relative flex flex-col justify-center overflow-hidden min-h-[536px]"
+  style="background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(255,118,89,0.08) 0%, transparent 70%), linear-gradient(180deg, #f8f9fb 0%, #ffffff 100%);"
+>
+
+  <!-- Dot-grid noise overlay -->
+  <div
+    class="pointer-events-none absolute inset-0"
+    aria-hidden="true"
+    style="background-image: radial-gradient(circle, rgba(2,3,21,0.35) 1px, transparent 1px); background-size: 32px 32px; opacity: 0.04;"
+  ></div>
 
   <!-- 10 vertical line shapes -->
   <div class="pointer-events-none absolute inset-0 flex max-w-[1610px] w-full justify-between mx-auto">
     {Array.from({ length: 10 }).map(() => (
-      <div class="h-full w-px bg-[#4d5761]/8" />
+      <div class="h-full w-px bg-[#4d5761]/6" />
     ))}
   </div>
 

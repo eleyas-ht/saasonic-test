@@ -1,4 +1,5 @@
 import { defineConfig, fontProviders } from 'astro/config';
+// Onest removed — DM Sans is now used for both body and headings
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
@@ -42,6 +43,6 @@ export default defineConfig({
           }
         ]
       }
-    }
+    },
   ]
 });

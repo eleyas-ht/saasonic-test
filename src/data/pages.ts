@@ -27,7 +27,7 @@ import {
 
 const baseCta = {
   type: 'cta' as const,
-  title: 'Ready to experience the future of business technology?',
+  title: 'Ready to experience the future of<br>business technology?',
   description: 'Book a tailored walkthrough or start exploring the product pages right away.',
   primaryCta: { label: 'Book a demo', href: '/request-a-demo' },
   secondaryCta: { label: 'Get started', href: '/pricing' }
@@ -40,6 +40,7 @@ export const pages: PageData[] = [
     description: 'Dark-mode SaaS homepage with product hero, service blocks, pricing, and social proof.',
     headerTheme: 'dark',
     headerTransparent: true,
+    footerVariant: 'marketing',
     sections: [
       {
         type: 'hero',
@@ -77,7 +78,7 @@ export const pages: PageData[] = [
         type: 'service-grid',
         intro: {
           eyebrow: 'Services',
-          title: 'Our services to help your business succeed',
+          title: 'Our services to help your<br> business succeed',
           description: 'These pivotal offerings form the backbone of our activities, ensuring seamless functionality and driving success.'
         },
         items: services.slice(0, 3),
@@ -160,7 +161,7 @@ export const pages: PageData[] = [
         type: 'service-grid',
         intro: {
           eyebrow: 'Our services',
-          title: 'Our services to help your business succeed',
+          title: 'Our services to help your<br> business succeed',
           description: 'Use the service archive or individual detail pages to show what sits around your core SaaS offer.'
         },
         items: services.slice(0, 3)
@@ -241,7 +242,7 @@ export const pages: PageData[] = [
         type: 'service-grid',
         intro: {
           eyebrow: 'Services',
-          title: 'Our services to help your business succeed',
+          title: 'Our services to help your<br> business succeed',
           description: 'These pivotal offerings form the backbone of our activities, ensuring seamless functionality and driving the success of our endeavors.'
         },
         items: services.slice(0, 3)
@@ -331,7 +332,7 @@ export const pages: PageData[] = [
         type: 'service-grid',
         intro: {
           eyebrow: 'Supporting services',
-          title: 'Our services to help your business succeed',
+          title: 'Our services to help your<br> business succeed',
           description: 'These pivotal offerings form the backbone of our activities, ensuring seamless functionality and driving the success of our endeavors.'
         },
         items: services.slice(0, 3)
@@ -364,7 +365,7 @@ export const pages: PageData[] = [
         type: 'service-grid',
         intro: {
           eyebrow: 'Services',
-          title: 'Our services to help your business succeed',
+          title: 'Our services to help your<br> business succeed',
           description: 'Keep related service navigation visible lower in the funnel.'
         },
         items: services.slice(0, 3)
@@ -407,7 +408,7 @@ export const pages: PageData[] = [
         type: 'service-grid',
         intro: {
           eyebrow: 'Services',
-          title: 'Our services to help your business succeed',
+          title: 'Our services to help your<br> business succeed',
           description: 'Carry supporting services through to the pricing stage for buyers who need extra help.'
         },
         items: services.slice(0, 3)
@@ -440,7 +441,7 @@ export const pages: PageData[] = [
         type: 'service-grid',
         intro: {
           eyebrow: 'Services',
-          title: 'Our services to help your business succeed',
+          title: 'Our services to help your<br> business succeed',
           description: 'Continue guiding visitors toward relevant solutions after they browse support content.'
         },
         items: services.slice(0, 3)
@@ -473,7 +474,7 @@ export const pages: PageData[] = [
         type: 'service-grid',
         intro: {
           eyebrow: 'Services',
-          title: 'Our services to help your business succeed',
+          title: 'Our services to help your<br> business succeed',
           description: 'Blend credibility and conversion by surfacing your services after the proof layer.'
         },
         items: services.slice(0, 3)
@@ -533,7 +534,7 @@ export const pages: PageData[] = [
         type: 'service-grid',
         intro: {
           eyebrow: 'Services',
-          title: 'Our services to help your business succeed',
+          title: 'Our services to help your<br> business succeed',
           description: 'Pair the team with the services they help deliver.'
         },
         items: services.slice(0, 3)
@@ -846,7 +847,7 @@ export const pages: PageData[] = [
             description: 'Keyword metrics play a pivotal role in assessing the effectiveness of online content. By analyzing these metrics, digital marketers and creators can gain valuable insights into the performance of specific keywords.'
           }
         ],
-        image: image('service-details.jpg'),
+        image: image('service-image-one.jpg'),
         imageAlt: 'Keyword research service detail',
         caption: 'Effective keyword research is essential for optimizing your online presence and attracting the right audience to your website or content. It can help you stay competitive in the digital landscape and reach your target audience effectively.'
       },
@@ -859,7 +860,7 @@ export const pages: PageData[] = [
       {
         type: 'testimonials',
         intro: { title: 'What our clients say' },
-        items: testimonials.slice(0, 3),
+        items: testimonials.slice(0, 2),
         slider: true
       }
     ]

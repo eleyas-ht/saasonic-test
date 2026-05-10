@@ -22,7 +22,7 @@ const { title, content, image, imageAlt, reverse = false, dark = false, bullets,
   ]}>
     <div data-reveal class="transition duration-700 translate-y-6 opacity-0 scale-[0.98]">
       <div class:list={[
-        'overflow-hidden rounded-[36px] border shadow-[0_24px_60px_rgba(2,3,21,0.08)]',
+        'overflow-hidden rounded-[20px] border shadow-[var(--shadow-lg)]',
         dark ? 'border-white/10 bg-white/5' : 'border-black/5 bg-white'
       ]}>
         <Image src={image} alt={imageAlt} class="h-auto w-full" loading="lazy" />
@@ -53,7 +53,7 @@ const { title, content, image, imageAlt, reverse = false, dark = false, bullets,
       {stats && (
         <dl class="mt-10 grid gap-6 sm:grid-cols-3">
           {stats.map((stat) => (
-            <div class:list={['rounded-[28px] border px-5 py-6', dark ? 'border-white/10 bg-white/5' : 'border-black/5 bg-white']}>
+            <div class:list={['rounded-[16px] border px-5 py-6', dark ? 'border-white/10 bg-white/5' : 'border-black/5 bg-white']}>
               <dt class:list={['text-sm uppercase tracking-[0.2em]', dark ? 'text-white/60' : 'text-paragraph/60']}>{stat.label}</dt>
               <dd class:list={['mt-2 text-3xl font-semibold', dark ? 'text-white' : 'text-secondary']}>{stat.value}</dd>
             </div>

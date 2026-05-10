@@ -2,36 +2,55 @@
 
 @theme inline {
   --font-sans: var(--font-dm-sans);
-  --color-primary: #ff7659;
-  --color-secondary: #020315;
-  --color-paragraph: #384250;
-  --color-surface: #fffdf6;
-  --color-surface-muted: #f9fafb;
-  --color-surface-warm: #ffe9dc;
-  --color-surface-soft: #fff6d9;
-  --color-surface-mint: #d9ede2;
-  --color-border-soft: #e5e7eb;
+  --font-display: var(--font-dm-sans), 'DM Sans', sans-serif;
 
-  /* Logo marquee animation — mirrors Webflow company-logo-section scroll */
-  --animate-logo-scroll: logo-scroll 28s linear infinite;
+  /* ── Brand Colours ─────────────────────────────────────────── */
+  --color-primary:          #ff7659;
+  --color-primary-dark:     #e05e3f;
+  --color-primary-glow:     rgba(255, 118, 89, 0.28);
+  --color-secondary:        #020315;
+  --color-paragraph:        #384250;
+  --color-surface:          #fafafa;
+  --color-surface-alt:      #f3f4f8;
+  --color-surface-dark:     #13141f;
+  --color-surface-card:     #1a1b2e;
+  --color-surface-muted:    #f9fafb;
+  --color-surface-warm:     #ffe9dc;
+  --color-surface-soft:     #fff6d9;
+  --color-surface-mint:     #d9ede2;
+  --color-border-soft:      #e5e7eb;
+  --color-success:          #029c78;
 
-  /* Feature shape float animations */
-  --animate-float: float 3s ease-in-out infinite;
+  /* ── Semantic Shadow Scale ──────────────────────────────────── */
+  --shadow-sm:   0 1px 3px rgba(2,3,21,0.06), 0 1px 2px rgba(2,3,21,0.04);
+  --shadow-md:   0 4px 16px rgba(2,3,21,0.08), 0 2px 6px rgba(2,3,21,0.05);
+  --shadow-lg:   0 16px 48px rgba(2,3,21,0.10), 0 4px 16px rgba(2,3,21,0.06);
+  --shadow-xl:   0 32px 80px rgba(2,3,21,0.14), 0 8px 24px rgba(2,3,21,0.07);
+  --shadow-glow: 0 0 40px var(--color-primary-glow);
+  --shadow-card-hover: 0 20px 60px rgba(2,3,21,0.14), 0 4px 16px rgba(2,3,21,0.07);
+
+  /* ── Logo marquee animation ─────────────────────────────────── */
+  --animate-logo-scroll: logo-scroll 34s linear infinite;
+
+  /* ── Feature shape float animations ────────────────────────── */
+  --animate-float:         float 3s ease-in-out infinite;
   --animate-float-delayed: float 3s ease-in-out 1.5s infinite;
 
-  /* Button arrow slide animation */
+  /* ── Button arrow slide animation ──────────────────────────── */
   --animate-arrow-x: arrow-x 1.2s ease-in-out infinite;
 
-  /* Arrow shape infinity-path animation */
+  /* ── Arrow shape infinity-path animation ───────────────────── */
   --animate-infinity: infinity-path 4s ease-in-out infinite;
 
-  /* Hero mosaic card float — 5 staggered instances */
+  /* ── Hero mosaic card float — 5 staggered instances ────────── */
   --animate-hero-card-1: hero-card-float 4s ease-in-out infinite;
   --animate-hero-card-2: hero-card-float 4s ease-in-out 0.8s infinite;
   --animate-hero-card-3: hero-card-float 4s ease-in-out 1.6s infinite;
   --animate-hero-card-4: hero-card-float 4s ease-in-out 2.4s infinite;
   --animate-hero-card-5: hero-card-float 4.5s ease-in-out 1.2s infinite;
 }
+
+/* ── Keyframe Definitions ─────────────────────────────────────── */
 
 @keyframes arrow-x {
   0%, 100% { transform: translateX(0); }
@@ -53,7 +72,6 @@
   50%       { transform: translateY(-8px); }
 }
 
-/* Infinity (∞) path: traces a horizontal figure-eight continuously */
 @keyframes infinity-path {
   0%   { transform: translate(0px,   0px)  rotate(0deg);  }
   12%  { transform: translate(8px,  -6px)  rotate(4deg);  }
@@ -66,7 +84,208 @@
   100% { transform: translate(0px,   0px)  rotate(0deg);  }
 }
 
-/* Webflow icon font — provides the dropdown-toggle glyph (\e603) */
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50%       { background-position: 100% 50%; }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50%       { opacity: 0.7; transform: scale(1.08); }
+}
+
+/* ── Base Styles ──────────────────────────────────────────────── */
+
+body {
+  font-size: 18px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+}
+
+/* Text selection brand colour */
+::selection {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+/* Global focus ring — WCAG 2.1 AA compliant */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Newsletter email inputs — suppress focus ring */
+input[type="email"]:focus-visible {
+  outline: none;
+  outline-offset: 0;
+}
+
+/* Display font + balance for headings globally */
+h1, h2, h3 {
+  text-wrap: balance;
+  font-family: var(--font-display);
+}
+
+/* H1 mobile size staircase — component Tailwind classes override these */
+@media screen and (max-width: 767px) {
+  h1 { font-size: 44px; }
+}
+@media screen and (max-width: 479px) {
+  h1 { font-size: 34px; }
+}
+
+/* ── Hero Dark Section ────────────────────────────────────────── */
+.hero-section-with-dark-bg {
+  background-color: var(--color-secondary);
+  padding-top: 156px;
+  overflow: hidden;
+}
+@media screen and (max-width: 991px) {
+  .hero-section-with-dark-bg { padding-top: 140px; }
+}
+@media screen and (max-width: 767px) {
+  .hero-section-with-dark-bg { padding-top: 120px; }
+}
+
+/* ── Hero CTA button wrapper ──────────────────────────────────── */
+@media screen and (max-width: 767px) {
+  .hero-button-wrapper-centered { margin-top: 30px; }
+}
+@media screen and (max-width: 479px) {
+  .hero-button-wrapper-centered {
+    grid-column-gap: 16px;
+    grid-row-gap: 16px;
+    flex-wrap: wrap;
+  }
+}
+
+/* ── Container ────────────────────────────────────────────────── */
+@utility container-main {
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+  max-width: 960px;
+  padding-left: 15px;
+  padding-right: 15px;
+
+  @media (width >= 1280px) {
+    max-width: 1200px;
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+/* ── Gradient mesh glow utilities ────────────────────────────── */
+.hero-glow-orb {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  filter: blur(80px);
+  animation: glow-pulse 6s ease-in-out infinite;
+}
+
+/* ── Logo marquee edge fade ───────────────────────────────────── */
+.marquee-fade {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+}
+
+.marquee-fade:hover .animate-logo-scroll {
+  animation-play-state: paused;
+}
+
+/* ── Glassmorphism card ───────────────────────────────────────── */
+.glass-card {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(14px) saturate(1.6);
+  -webkit-backdrop-filter: blur(14px) saturate(1.6);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+/* ── Testimonial glass card — richer depth & hover glow ──────── */
+.testimonial-glass-card {
+  background: rgba(255, 255, 255, 0.055);
+  backdrop-filter: blur(18px) saturate(1.7);
+  -webkit-backdrop-filter: blur(18px) saturate(1.7);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow: 0 4px 24px rgba(2, 3, 21, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+.testimonial-glass-card:hover {
+  border-color: rgba(255, 255, 255, 0.17);
+  box-shadow: 0 16px 48px rgba(2, 3, 21, 0.36), 0 4px 16px rgba(255, 118, 89, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+/* ── Animated gradient border (CTA featured) ─────────────────── */
+.gradient-border-card {
+  position: relative;
+  border-radius: 24px;
+}
+.gradient-border-card::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 25px;
+  background: linear-gradient(135deg, var(--color-primary), rgba(91, 92, 246, 0.6), var(--color-primary));
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.gradient-border-card:hover::before {
+  opacity: 1;
+}
+
+/* ── FAQ Accordion animated panel ────────────────────────────── */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 320ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.accordion-panel.accordion-open {
+  grid-template-rows: 1fr;
+}
+.accordion-panel > div {
+  overflow: hidden;
+}
+
+/* ── Pricing pane crossfade ───────────────────────────────────── */
+.pricing-pane-enter {
+  animation: pricingFadeIn 280ms ease forwards;
+}
+@keyframes pricingFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Reduced motion guards ────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .shape-float-a,
+  .shape-float-b,
+  .shape-float-x,
+  [class*="animate-float"],
+  [class*="animate-hero-card"],
+  .hero-glow-orb,
+  .animate-infinity {
+    animation: none !important;
+  }
+
+  [data-reveal] {
+    transition-duration: 0ms !important;
+  }
+
+  .accordion-panel {
+    transition-duration: 0ms !important;
+  }
+}
+
+/* ── Nav backdrop blur (scrolled state) ──────────────────────── */
+[data-sticky-header].is-scrolled {
+  backdrop-filter: blur(20px) saturate(1.8);
+  -webkit-backdrop-filter: blur(20px) saturate(1.8);
+}
+
+/* ── Webflow icon font (dropdown chevron) — legacy, kept minimal ─ */
 @font-face {
   font-family: 'webflow-icons';
   src: url("data:application/x-font-ttf;charset=utf-8;base64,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") format('truetype');
@@ -90,63 +309,3 @@
 .w-icon-dropdown-toggle::before {
   content: "\e603";
 }
-
-/* Webflow @media(min-width:1280px) → applied as base default per 1280px rule */
-body {
-  font-size: 18px;
-}
-
-/* Matches Webflow dark hero section padding across breakpoints */
-.hero-section-with-dark-bg {
-  background-color: var(--color-secondary);
-  padding-top: 156px;
-  overflow: hidden;
-}
-@media screen and (max-width: 991px) {
-  .hero-section-with-dark-bg {
-    padding-top: 140px;
-  }
-}
-@media screen and (max-width: 767px) {
-  .hero-section-with-dark-bg {
-    padding-top: 120px;
-  }
-}
-
-/* Matches Webflow hero CTA button wrapper responsive spacing */
-@media screen and (max-width: 767px) {
-  .hero-button-wrapper-centered {
-    margin-top: 30px;
-  }
-}
-@media screen and (max-width: 479px) {
-  .hero-button-wrapper-centered {
-    grid-column-gap: 16px;
-    grid-row-gap: 16px;
-    flex-wrap: wrap;
-  }
-}
-
-/* Matches Webflow h1 font-size on the smallest breakpoint */
-@media screen and (max-width: 479px) {
-  h1 {
-    font-size: 32px;
-  }
-}
-
-/* Matches Webflow .main-container: 1170px desktop, 960px tablet, with 15px side padding */
-@utility container-main {
-  margin-left: auto;
-  margin-right: auto;
-  width: 100%;
-  max-width: 960px;
-  padding-left: 15px;
-  padding-right: 15px;
-
-  @media (width >= 1280px) {
-    max-width: 1170px;
-    padding-left: 0;
-    padding-right: 0;
-  }
-}
-

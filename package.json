@@ -1,6 +1,6 @@
 {
   "name": "SaaSonic",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "description": "Saasonic — a modern SaaS marketing Astro theme for startups, agencies, and software products.",

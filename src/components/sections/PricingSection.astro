@@ -15,7 +15,7 @@ const hasYearly = !!yearly && yearly.length > 0;
 const headingShape = getImage('heading-text-shape.svg');
 const arrowOutline = getImage('primary-arrow-right.svg');
 
-const checkSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M20 6.5L9 17.5L4 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const checkSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M20 6.5L9 17.5L4 12.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 ---
 
 {compact ? (
@@ -24,38 +24,44 @@ const checkSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
     <div class="container-main">
       <SectionIntro {...intro} center />
       <div class="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-        {monthly.map((plan) => (
+        {monthly.map((plan, index) => (
           <article
             data-reveal
             class:list={[
-              'rounded-[32px] border p-8 transition duration-700 translate-y-6 opacity-0 scale-[0.98]',
+              'group relative flex flex-col rounded-[24px] border p-8 transition-all duration-500 translate-y-6 opacity-0 scale-[0.98]',
               plan.featured
-                ? 'border-primary bg-secondary text-white shadow-[0_28px_70px_rgba(2,3,21,0.18)]'
-                : 'border-black/5 bg-white text-secondary shadow-[0_24px_60px_rgba(2,3,21,0.05)]'
+                ? 'border-primary bg-secondary text-white shadow-[var(--shadow-xl)] scale-[1.02] z-10'
+                : 'border-black/6 bg-white text-secondary shadow-[var(--shadow-md)] hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)] hover:border-primary/30',
+              index === 0 ? '' : index === 1 ? 'delay-100' : index === 2 ? 'delay-200' : 'delay-300'
             ]}
           >
             <div class="flex items-start justify-between gap-4">
               <div>
-                <h3 class="text-2xl font-semibold">{plan.name}</h3>
-                <p class:list={['mt-3 text-base leading-7', plan.featured ? 'text-white/70' : 'text-paragraph']}>{plan.description}</p>
+                <h3 class="text-xl font-semibold">{plan.name}</h3>
+                <p class:list={['mt-3 text-[14px] leading-[1.6]', plan.featured ? 'text-white/65' : 'text-paragraph']}>{plan.description}</p>
               </div>
               {plan.badge && (
                 <span class:list={[
-                  'rounded-full px-3 py-1 text-xs font-semibold shrink-0',
-                  plan.featured ? 'bg-primary text-white' : 'bg-[#ffe9dc] text-[#fa6422]'
+                  'shrink-0 rounded-full px-3 py-1 text-xs font-semibold',
+                  plan.featured ? 'bg-primary text-white' : 'bg-primary/10 text-primary'
                 ]}>
                   {plan.badge}
                 </span>
               )}
             </div>
-            <div class="mt-8 flex items-end gap-2">
-              <span class="text-5xl font-semibold">{plan.price}</span>
-              <span class:list={['pb-2 text-sm', plan.featured ? 'text-white/60' : 'text-paragraph/70']}>{plan.interval}</span>
+            <div class="mt-8 flex items-end gap-1.5">
+              <span class="text-[46px] font-bold leading-none tracking-[-0.03em]">{plan.price}</span>
+              <span class:list={['mb-1.5 text-sm', plan.featured ? 'text-white/55' : 'text-paragraph/65']}>{plan.interval}</span>
             </div>
-            <ul class="mt-8 grid gap-4">
+            <ul class="mt-8 grid flex-1 gap-3.5">
               {plan.features.map((feature) => (
-                <li class="flex items-center gap-3 text-sm">
-                  <span class="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-primary text-white">✓</span>
+                <li class="flex items-center gap-3 text-[14px]">
+                  <span class:list={[
+                    'inline-flex size-5 shrink-0 items-center justify-center rounded-full text-white',
+                    plan.featured ? 'bg-primary' : 'bg-[#029c78]'
+                  ]}>
+                    <Fragment set:html={checkSvg} />
+                  </span>
                   {feature}
                 </li>
               ))}
@@ -63,8 +69,10 @@ const checkSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
             <a
               href={plan.href ?? '/contact-us'}
               class:list={[
-                'mt-8 inline-flex w-full justify-center rounded-full px-5 py-3 text-sm font-semibold',
-                plan.featured ? 'bg-white text-secondary' : 'bg-primary text-white'
+                'mt-8 inline-flex w-full justify-center rounded-full px-5 py-3 text-sm font-semibold transition-all duration-300',
+                plan.featured
+                  ? 'bg-white text-secondary hover:bg-white/90'
+                  : 'bg-primary text-white hover:bg-primary-dark hover:shadow-[var(--shadow-glow)]'
               ]}
             >
               Get started
@@ -72,19 +80,25 @@ const checkSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
           </article>
         ))}
       </div>
+
+      <!-- Trust strip -->
+      <p class="mt-10 text-center text-[13px] text-paragraph/50">
+        ✓ No credit card required &nbsp;·&nbsp; ✓ Cancel anytime &nbsp;·&nbsp; ✓ 14-day free trial
+      </p>
     </div>
   </section>
+
 ) : (
-  /* ── HOME-ONE VARIANT — tabs + Webflow card structure ── */
-  <section class="pt-[80px] pb-[130px]" data-pricing-section>
+  /* ── HOME-ONE VARIANT — tabs + elevated card structure ── */
+  <section class="pt-[130px] pb-[130px]" data-pricing-section>
     <div class="container-main">
 
-      {/* Section heading — centered, max-w-[650px] (1280px default), mb-[60px] */}
+      <!-- Section heading -->
       <div class="mx-auto mb-[60px] flex max-w-[650px] flex-col items-center gap-6 text-center">
         <div class="relative">
           <h2
             data-reveal
-            class="text-balance text-[56px] font-bold leading-tight tracking-[-0.56px] text-secondary opacity-0 translate-y-[60px] transition duration-700"
+            class="text-balance text-[50px] font-bold leading-tight tracking-[-0.04em] text-secondary opacity-0 translate-y-[60px] transition duration-700 xl:text-[56px]"
           >
             {intro.title}
           </h2>
@@ -101,30 +115,28 @@ const checkSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
         {intro.description && (
           <p
             data-reveal
-            class="max-w-[540px] text-lg leading-8 text-paragraph opacity-0 translate-y-[60px] transition delay-75 duration-700"
+            class="max-w-[540px] text-[16px] leading-[1.75] text-paragraph opacity-0 translate-y-[60px] transition delay-75 duration-700"
           >
             {intro.description}
           </p>
         )}
       </div>
 
-      {/* Monthly / Yearly toggle switch */}
+      <!-- Monthly / Yearly toggle -->
       {hasYearly && (
         <div
           data-reveal
-          class="mb-[60px] flex justify-center opacity-0 translate-y-[60px] transition delay-100 duration-700"
+          class="mb-[56px] flex justify-center opacity-0 translate-y-[60px] transition delay-100 duration-700"
         >
           <div class="inline-flex items-center gap-5">
-            {/* Monthly label */}
-            <span class="text-base font-medium text-secondary">Monthly</span>
+            <span class="text-[15px] font-medium text-secondary">Monthly</span>
 
-            {/* iOS-style toggle switch — aria-checked=false = Monthly, true = Yearly */}
             <button
               type="button"
               role="switch"
               aria-checked="false"
               data-pricing-switch
-              class="relative inline-flex h-[30px] w-[52px] shrink-0 cursor-pointer rounded-full border border-[#d2d6db] bg-white p-[4px] transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+              class="relative inline-flex h-[30px] w-[52px] shrink-0 cursor-pointer rounded-full border border-[#d2d6db] bg-white p-[4px] transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2"
             >
               <span
                 class="pricing-knob block size-[20px] rounded-full bg-primary shadow-sm transition-transform duration-300"
@@ -132,8 +144,7 @@ const checkSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
               ></span>
             </button>
 
-            {/* Yearly label + Save 20% badge */}
-            <span class="flex items-center gap-2.5 text-base font-medium text-secondary">
+            <span class="flex items-center gap-2.5 text-[15px] font-medium text-secondary">
               Yearly
               <span class="rounded-full bg-[#029c78] px-3 py-[5px] text-xs font-semibold leading-none text-white">
                 Save 20%
@@ -143,60 +154,64 @@ const checkSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
         </div>
       )}
 
-      {/* Monthly plans */}
-      <div data-pricing-pane="monthly" class="grid gap-[30px] sm:grid-cols-2 md:grid-cols-3">
+      <!-- Monthly plans grid -->
+      <div data-pricing-pane="monthly" class="grid gap-6 sm:grid-cols-2 md:grid-cols-3">
         {monthly.map((plan, index) => (
           <article
             data-reveal
             class:list={[
-              'group relative rounded-[8px] border border-[#e5e7eb] bg-white transition-all duration-[400ms] opacity-0 translate-y-[60px]',
+              'group relative flex flex-col rounded-[24px] border bg-white transition-all duration-500 opacity-0 translate-y-[60px]',
+              plan.featured
+                ? 'border-primary shadow-[0_20px_60px_rgba(255,118,89,0.18)] scale-[1.02] z-10'
+                : 'border-[#e8eaed] shadow-[var(--shadow-md)] hover:-translate-y-1.5 hover:border-primary/40 hover:shadow-[var(--shadow-card-hover)]',
               index === 0 ? '' : index === 1 ? 'delay-100' : 'delay-200',
-              'hover:border-primary hover:bg-primary hover:shadow-[0_8px_64px_rgba(255,118,89,0.42)]'
             ]}
           >
-            {/* Card content: p-8 */}
-            <div class="p-8">
-
-              {/* pricing-heading: position-relative, mb-8 */}
-              <div class="relative mb-8 border-b border-[#e5e7eb] pb-8 transition-colors group-hover:border-white/10">
-                <div class="mb-2.5 text-xl font-medium leading-snug tracking-[-0.2px] text-secondary transition-colors group-hover:text-white">
+            <div class="flex flex-1 flex-col p-8">
+              {/* Card header */}
+              <div class="relative mb-7 border-b border-[#e8eaed] pb-7">
+                <div class="mb-2 text-[15px] font-semibold uppercase tracking-[0.08em] text-paragraph/60">
                   {plan.name}
                 </div>
-                <div class="text-[46px] font-bold leading-tight tracking-[-0.46px] text-secondary transition-colors group-hover:text-white">
-                  {plan.price}/<span class="text-base font-normal tracking-normal text-[#6c737f] transition-colors group-hover:text-white/70">
-                    {plan.interval}
+                <div class="text-[48px] font-bold leading-none tracking-[-0.04em] text-secondary">
+                  {plan.price}
+                  <span class="text-[16px] font-normal tracking-normal text-paragraph/55">
+                    /{plan.interval}
                   </span>
                 </div>
                 {plan.badge && (
-                  <span class="absolute right-0 top-0 rounded-full bg-[#fbc43c] px-2 py-[5px] text-xs font-semibold leading-none text-secondary">
+                  <span class="absolute right-0 top-0 rounded-full bg-primary/10 px-3 py-1.5 text-xs font-semibold text-primary">
                     {plan.badge}
                   </span>
                 )}
               </div>
 
-              {/* pricing-main-content-block: mb-10 */}
-              <div class="mb-10">
-                <p class="mb-10 text-xl leading-snug tracking-[-0.2px] text-secondary transition-colors group-hover:text-white/90">
+              {/* Description + features */}
+              <div class="mb-8 flex-1">
+                <p class="mb-7 text-[15px] leading-[1.65] text-paragraph">
                   {plan.description}
                 </p>
                 <ul class="flex flex-col gap-3">
                   {plan.features.map((feature) => (
-                    <li class="flex items-center gap-4">
-                      <span class="shrink-0 text-primary transition-colors group-hover:text-white">
+                    <li class="flex items-center gap-3">
+                      <span class="inline-flex size-[22px] shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
                         <Fragment set:html={checkSvg} />
                       </span>
-                      <span class="text-base text-[#4d5761] transition-colors group-hover:text-white/80">
-                        {feature}
-                      </span>
+                      <span class="text-[14px] text-paragraph">{feature}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              {/* outline-button with slide animation */}
+              {/* CTA button */}
               <a
                 href={plan.href ?? '/contact-us'}
-                class="group/btn inline-flex h-[55px] w-full items-center justify-center gap-2 overflow-hidden rounded-full border border-primary px-6 text-lg font-medium text-primary transition-all duration-300 group-hover:bg-white"
+                class:list={[
+                  'group/btn inline-flex h-[52px] w-full items-center justify-center gap-2 overflow-hidden rounded-full px-6 text-[15px] font-semibold transition-all duration-300',
+                  plan.featured
+                    ? 'bg-primary text-white hover:bg-primary-dark hover:shadow-[var(--shadow-glow)]'
+                    : 'border border-primary text-primary hover:bg-primary/5'
+                ]}
               >
                 <span class="translate-x-3 transition-transform duration-300 group-hover/btn:translate-x-0">
                   Get started
@@ -205,71 +220,75 @@ const checkSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
                   src={arrowOutline.src}
                   alt=""
                   aria-hidden="true"
-                  class="-translate-x-6 opacity-0 size-4 shrink-0 transition duration-300 group-hover/btn:translate-x-0 group-hover/btn:opacity-100"
+                  class:list={[
+                    '-translate-x-6 opacity-0 size-4 shrink-0 transition duration-300 group-hover/btn:translate-x-0 group-hover/btn:opacity-100',
+                    plan.featured && 'brightness-0 invert'
+                  ]}
                 />
               </a>
-
             </div>
           </article>
         ))}
       </div>
 
-      {/* Yearly plans */}
+      <!-- Yearly plans grid -->
       {hasYearly && (
         <div
           data-pricing-pane="yearly"
-          class="grid gap-[30px] sm:grid-cols-2 md:grid-cols-3"
+          class="grid gap-6 sm:grid-cols-2 md:grid-cols-3"
           style="display:none"
         >
-          {yearly!.map((plan, index) => (
+          {yearly!.map((plan) => (
             <article
               class:list={[
-                'group relative rounded-[8px] border border-[#e5e7eb] bg-white transition-all duration-[400ms]',
-                'hover:border-primary hover:bg-primary hover:shadow-[0_8px_64px_rgba(255,118,89,0.42)]'
+                'group relative flex flex-col rounded-[24px] border bg-white transition-all duration-500',
+                plan.featured
+                  ? 'border-primary shadow-[0_20px_60px_rgba(255,118,89,0.18)] scale-[1.02] z-10'
+                  : 'border-[#e8eaed] shadow-[var(--shadow-md)] hover:-translate-y-1.5 hover:border-primary/40 hover:shadow-[var(--shadow-card-hover)]',
               ]}
             >
-              <div class="p-8">
-
-                {/* pricing-heading */}
-                <div class="relative mb-8 border-b border-[#e5e7eb] pb-8 transition-colors group-hover:border-white/10">
-                  <div class="mb-2.5 text-xl font-medium leading-snug tracking-[-0.2px] text-secondary transition-colors group-hover:text-white">
+              <div class="flex flex-1 flex-col p-8">
+                <div class="relative mb-7 border-b border-[#e8eaed] pb-7">
+                  <div class="mb-2 text-[15px] font-semibold uppercase tracking-[0.08em] text-paragraph/60">
                     {plan.name}
                   </div>
-                  <div class="text-[46px] font-bold leading-tight tracking-[-0.46px] text-secondary transition-colors group-hover:text-white">
-                    {plan.price}/<span class="text-base font-normal tracking-normal text-[#6c737f] transition-colors group-hover:text-white/70">
-                      {plan.interval}
+                  <div class="text-[48px] font-bold leading-none tracking-[-0.04em] text-secondary">
+                    {plan.price}
+                    <span class="text-[16px] font-normal tracking-normal text-paragraph/55">
+                      /{plan.interval}
                     </span>
                   </div>
                   {plan.badge && (
-                    <span class="absolute right-0 top-0 rounded-full bg-[#fbc43c] px-2 py-[5px] text-xs font-semibold leading-none text-secondary">
+                    <span class="absolute right-0 top-0 rounded-full bg-primary/10 px-3 py-1.5 text-xs font-semibold text-primary">
                       {plan.badge}
                     </span>
                   )}
                 </div>
 
-                {/* pricing-main-content-block */}
-                <div class="mb-10">
-                  <p class="mb-10 text-xl leading-snug tracking-[-0.2px] text-secondary transition-colors group-hover:text-white/90">
+                <div class="mb-8 flex-1">
+                  <p class="mb-7 text-[15px] leading-[1.65] text-paragraph">
                     {plan.description}
                   </p>
                   <ul class="flex flex-col gap-3">
                     {plan.features.map((feature) => (
-                      <li class="flex items-center gap-4">
-                        <span class="shrink-0 text-primary transition-colors group-hover:text-white">
+                      <li class="flex items-center gap-3">
+                        <span class="inline-flex size-[22px] shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
                           <Fragment set:html={checkSvg} />
                         </span>
-                        <span class="text-base text-[#4d5761] transition-colors group-hover:text-white/80">
-                          {feature}
-                        </span>
+                        <span class="text-[14px] text-paragraph">{feature}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                {/* outline-button */}
                 <a
                   href={plan.href ?? '/contact-us'}
-                  class="group/btn inline-flex h-[55px] w-full items-center justify-center gap-2 overflow-hidden rounded-full border border-primary px-6 text-lg font-medium text-primary transition-all duration-300 group-hover:bg-white"
+                  class:list={[
+                    'group/btn inline-flex h-[52px] w-full items-center justify-center gap-2 overflow-hidden rounded-full px-6 text-[15px] font-semibold transition-all duration-300',
+                    plan.featured
+                      ? 'bg-primary text-white hover:bg-primary-dark hover:shadow-[var(--shadow-glow)]'
+                      : 'border border-primary text-primary hover:bg-primary/5'
+                  ]}
                 >
                   <span class="translate-x-3 transition-transform duration-300 group-hover/btn:translate-x-0">
                     Get started
@@ -278,15 +297,22 @@ const checkSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
                     src={arrowOutline.src}
                     alt=""
                     aria-hidden="true"
-                    class="-translate-x-6 opacity-0 size-4 shrink-0 transition duration-300 group-hover/btn:translate-x-0 group-hover/btn:opacity-100"
+                    class:list={[
+                      '-translate-x-6 opacity-0 size-4 shrink-0 transition duration-300 group-hover/btn:translate-x-0 group-hover/btn:opacity-100',
+                      plan.featured && 'brightness-0 invert'
+                    ]}
                   />
                 </a>
-
               </div>
             </article>
           ))}
         </div>
       )}
+
+      <!-- Trust strip -->
+      <p class="mt-12 text-center text-[13px] text-paragraph/45">
+        ✓ No credit card required &nbsp;·&nbsp; ✓ Cancel anytime &nbsp;·&nbsp; ✓ 14-day free trial
+      </p>
 
     </div>
   </section>

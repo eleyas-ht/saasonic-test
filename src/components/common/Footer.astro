@@ -298,88 +298,30 @@ const arrowWhite   = image('arrow-right.svg');
           </div>
 
           <!-- ⑤ Newsletter column -->
-          <!--
-            footer-with-cta-newsletter
-            At tablet (991px) spans 2 cols so it gets full width
-          -->
           <div class="flex flex-col gap-6 max-[991px]:col-span-2 max-[767px]:col-span-1">
-            <!--
-              footer-heading (newsletter)
-              Same style: 20px, medium, secondary
-            -->
             <p class="text-[20px] font-medium leading-[1.4] tracking-[-0.2px] text-secondary">
               Subscribe to our newsletter to stay updated
             </p>
 
-            <!--
-              newsletter-form
-              flex-col, gap-[24px]
-            -->
-            <form class="flex flex-col gap-6" novalidate>
-
-              <!--
-                newsletter-input-field
-                Transparent bg, bottom-border only: 1px solid #d2d6db
-                h-[32px], pb-[8px], text-[16px]
-                Placeholder: #9da4ae
-                Focus: border-primary
-              -->
-              <div>
+            <form class="flex flex-col gap-4" novalidate>
+              <!-- Modern pill input row -->
+              <div class="flex items-center gap-0 rounded-full border border-[#e0e2e8] bg-surface-alt pr-1.5 transition-colors focus-within:border-[#e05e3f]">
                 <label class="sr-only" for="cta-footer-email">Email address</label>
                 <input
                   id="cta-footer-email"
                   type="email"
                   name="email"
-                  placeholder="Enter your email address"
-                  class="w-full h-[32px] bg-transparent
-                         border-0 border-b border-[#d2d6db]
-                         p-0 pb-2
-                         text-[16px] text-secondary placeholder:text-[#9da4ae]
-                         outline-none focus:border-primary
-                         transition-colors duration-300"
+                  placeholder="Enter your email"
+                  class="min-w-0 flex-1 bg-transparent py-3 pl-5 text-[14px] text-secondary placeholder:text-[#9da4ae] outline-none"
                 />
-              </div>
-
-              <!--
-                newsletter-submit-button-block
-                Flex row with "Subscribe" text + arrow SVG, in primary color
-              -->
-              <button
-                type="submit"
-                class="group inline-flex w-fit items-center gap-2
-                       text-[18px] font-medium text-primary
-                       transition-opacity duration-300 hover:opacity-75"
-              >
-                Subscribe
-                <!-- newsletter-arrow (inline SVG from Webflow) -->
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="17"
-                  viewBox="0 0 16 17"
-                  fill="none"
-                  aria-hidden="true"
-                  class="shrink-0 transition-transform duration-300 group-hover:translate-x-1"
+                <button
+                  type="submit"
+                  class="shrink-0 rounded-full bg-primary px-4 py-2 text-[13px] font-semibold text-white transition-all duration-200 hover:bg-primary-dark hover:shadow-[0_4px_12px_rgba(255,118,89,0.4)]"
                 >
-                  <path
-                    d="M9.62012 3.96875L13.6668 8.01542L9.62012 12.0621"
-                    stroke="#FF7659"
-                    stroke-width="1.5"
-                    stroke-miterlimit="10"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                  <path
-                    d="M2.33325 8.01562H13.5533"
-                    stroke="#FF7659"
-                    stroke-width="1.5"
-                    stroke-miterlimit="10"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </svg>
-              </button>
-
+                  Subscribe
+                </button>
+              </div>
+              <p class="text-[11px] text-paragraph/40">No spam. Unsubscribe at any time.</p>
             </form>
           </div>
 
@@ -419,7 +361,7 @@ const arrowWhite   = image('arrow-right.svg');
               target="_blank"
               rel="noreferrer"
               class="font-bold text-white no-underline transition-colors duration-300 hover:text-primary"
-            >Hasthemes</a>
+            >HasThemes</a>
             {' '}- Powered by -{' '}
             <a
               href="https://astro.build/"
@@ -535,12 +477,12 @@ const arrowWhite   = image('arrow-right.svg');
 
         <!--
           .footer-newsletter-block
-          @1280px+ (DEFAULT): max-w-[260px], mr-[220px]
+          @1280px+ (DEFAULT): max-w-[300px], mr-[180px]
           ≤1023px (max-lg): mr-0
           ≤767px  (max-md): w-full max-w-none
           ≤479px  (max-sm): max-w-[260px]
         -->
-        <div class="max-w-[260px] mr-[220px]
+        <div class="max-w-[300px] mr-[180px]
                     max-lg:mr-0
                     max-md:w-full max-md:max-w-none
                     max-sm:max-w-[260px]">
@@ -555,50 +497,25 @@ const arrowWhite   = image('arrow-right.svg');
             Subscribe to our newsletter to stay updated
           </p>
 
-          <!--
-            .newsletter-form: flex-col, gap-[24px]
-            ≤767px: max-w-[340px]
-          -->
-          <form class="flex flex-col gap-[24px] max-md:max-w-[340px]" novalidate>
-            <div>
+          <form class="flex flex-col gap-4 max-md:max-w-[340px]" novalidate>
+            <!-- Modern pill input row -->
+            <div class="flex items-center gap-0 rounded-full border border-[#e0e2e8] bg-surface-alt pr-1.5 transition-colors focus-within:border-[#e05e3f]">
               <label class="sr-only" for="footer-email">Email address</label>
-              <!--
-                .newsletter-input-field
-                transparent bg, bottom-border only: 1px solid #d2d6db
-                h-[32px], padding: 0 14px 8px 0
-                font-size: 16px, color: #9da4ae (placeholder)
-                focus: border-bottom → primary color
-              -->
               <input
                 id="footer-email"
                 type="email"
                 name="email"
-                placeholder="Enter your email address"
-                class="w-full h-[32px] bg-transparent
-                       border-0 border-b border-[#d2d6db]
-                       p-0 pb-2 pr-[14px]
-                       text-[16px] text-secondary placeholder:text-[#9da4ae]
-                       outline-none focus:border-primary
-                       transition-colors duration-300"
+                placeholder="Enter your email"
+                class="min-w-0 flex-1 bg-transparent py-3 pl-5 text-[14px] text-secondary placeholder:text-[#9da4ae] outline-none"
               />
+              <button
+                type="submit"
+                class="shrink-0 rounded-full bg-primary px-4 py-2 text-[13px] font-semibold text-white transition-all duration-200 hover:bg-primary-dark hover:shadow-[0_4px_12px_rgba(255,118,89,0.4)]"
+              >
+                Subscribe
+              </button>
             </div>
-
-            <!--
-              .newsletter-primary-button
-              bg-primary, white text, rounded-full
-              padding: 12px 24px, font-size: 18px, font-medium
-              hover: box-shadow glow
-            -->
-            <button
-              type="submit"
-              class="inline-flex self-start items-center justify-center
-                     rounded-full bg-primary px-6 py-3
-                     text-[18px] font-medium leading-[1.4] tracking-[-0.16px] text-white
-                     transition-shadow duration-300
-                     hover:shadow-[0_4px_16px_rgba(255,118,89,0.6)]"
-            >
-              Subscribe
-            </button>
+            <p class="text-[11px] text-paragraph/40">No spam. Unsubscribe at any time.</p>
           </form>
         </div>
 
@@ -706,7 +623,7 @@ const arrowWhite   = image('arrow-right.svg');
               target="_blank"
               rel="noreferrer"
               class="font-bold text-white no-underline transition-colors duration-300 hover:text-primary"
-            >Hasthemes</a>
+            >HasThemes</a>
             {' '}- Powered by -{' '}
             <a
               href="https://astro.build/"

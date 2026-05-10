@@ -5,6 +5,7 @@ import type {
   FeatureDetailData,
   IntegrationData,
   LinkItem,
+  NavGroup,
   PricingPlan,
   ServiceDetailData,
   SocialLink,
@@ -21,7 +22,7 @@ export const siteMeta = {
   twitterHandle: '@saasonic'
 };
 
-export const nav = [
+export const nav: NavGroup[] = [
   {
     label: 'Home',
     links: [

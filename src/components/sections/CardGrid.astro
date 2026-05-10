@@ -50,7 +50,7 @@ const twWhite     = getImage('twitter-white.svg');
                   max-[767px]:mb-[30px] max-[767px]:gap-4">
         <h2
           data-reveal
-          class="text-[44px] font-bold leading-[1.3] tracking-[-0.42px] text-secondary opacity-0 translate-y-[60px] transition duration-700"
+          class="text-[36px] font-bold leading-[1.15] tracking-[-0.03em] text-secondary md:text-[50px] xl:text-[60px] opacity-0 translate-y-[60px] transition duration-700"
         >
           {intro.title}
         </h2>
@@ -65,9 +65,9 @@ const twWhite     = getImage('twitter-white.svg');
       </div>
 
       {/* ── feature-container: bordered rounded card ── */}
-      <div class="rounded-[16px] border border-[#d2d6db] p-[85px]
-                  max-[1279px]:p-[55px]
-                  max-[991px]:p-[40px]
+      <div class="rounded-[24px] border border-[#e0e2e8] p-[72px] shadow-[var(--shadow-sm)]
+                  max-[1279px]:p-[50px]
+                  max-[991px]:p-[36px]
                   max-[767px]:p-6">
 
         {/* ── feature-list: vertical stack of rows ── */}
@@ -168,7 +168,7 @@ const twWhite     = getImage('twitter-white.svg');
           class="flex max-w-[600px] flex-col items-start gap-6 xl:max-w-[620px] opacity-0 translate-y-6 scale-[0.98] transition duration-700"
         >
           {/* h2 size/weight/tracking/leading now from @layer base in global.css */}
-          <h2 class="text-balance text-secondary text-[44px] xl:text-[56px] font-bold leading-[1.3] tracking-[-0.42px] xl:tracking-[-0.56px] m-0">
+          <h2 class="text-balance text-secondary text-[44px] xl:text-[56px] font-bold leading-[1.2] tracking-[-0.04em] m-0">
             {intro.title}
           </h2>
         </div>
@@ -195,11 +195,11 @@ const twWhite     = getImage('twitter-white.svg');
         <div
           data-reveal
           class:list={[
-            'overflow-hidden rounded-[20px] opacity-0 translate-y-6 scale-[0.98] transition delay-100 duration-700',
+            'overflow-hidden rounded-[24px] opacity-0 translate-y-6 scale-[0.98] transition delay-100 duration-700 shadow-[var(--shadow-md)]',
             items[0].background ?? 'bg-[#fff6d9]'
           ]}
         >
-          <div class="grid grid-cols-2 items-center gap-[40px] rounded-[8px] p-[40px] xl:gap-[60px] xl:p-[60px]">
+          <div class="grid grid-cols-2 items-center gap-[40px] p-[40px] xl:gap-[60px] xl:p-[60px] max-md:grid-cols-1">
             {/* Left: text */}
             <div class="flex flex-none flex-col gap-[36px] max-w-[400px] xl:max-w-[480px]">
               <div class="flex flex-col items-start gap-[16px]">
@@ -255,7 +255,7 @@ const twWhite     = getImage('twitter-white.svg');
             <article
               data-reveal
               class:list={[
-                'flex flex-col overflow-hidden rounded-[8px] p-[25px] xl:p-[50px] gap-[36px] opacity-0 translate-y-6 scale-[0.98] transition delay-150 duration-700',
+                'flex flex-col overflow-hidden rounded-[20px] p-[28px] xl:p-[48px] gap-[32px] opacity-0 translate-y-6 scale-[0.98] transition delay-150 duration-700 shadow-[var(--shadow-md)]',
                 items[1].background ?? 'bg-[#d9ede2]'
               ]}
             >
@@ -314,7 +314,7 @@ const twWhite     = getImage('twitter-white.svg');
             <article
               data-reveal
               class:list={[
-                'flex flex-col overflow-hidden rounded-[8px] p-[25px] xl:p-[50px] gap-[36px] opacity-0 translate-y-6 scale-[0.98] transition delay-200 duration-700',
+                'flex flex-col overflow-hidden rounded-[20px] p-[28px] xl:p-[48px] gap-[32px] opacity-0 translate-y-6 scale-[0.98] transition delay-200 duration-700 shadow-[var(--shadow-md)]',
                 items[2].background ?? 'bg-[#ffe9dc]'
               ]}
             >
@@ -373,7 +373,7 @@ const twWhite     = getImage('twitter-white.svg');
 
 ) : variant === 'service' ? (
   /* ─── SERVICE LAYOUT ─── */
-  <section class="bg-[#f9fafb] py-[130px]">
+  <section class="bg-[#f3f4f8] py-[120px] max-lg:py-[80px] max-md:py-[60px]">
     <div class="container-main">
 
       {/* ── Heading area ── */}
@@ -388,9 +388,9 @@ const twWhite     = getImage('twitter-white.svg');
           This matches the Webflow design where the spark floats at the upper-right
           edge of the heading text block.
         */}
-        <div class="relative inline-block max-w-[700px]">
+        <div class="relative inline-block max-w-[740px]">
           <h2 class="text-[36px] font-bold leading-[1.15] tracking-[-0.03em] text-secondary md:text-[50px] xl:text-[60px]">
-            {intro.title}
+            <Fragment set:html={intro.title} />
           </h2>
           {/* Decorative spark mark — upper-right of heading */}
           <img
@@ -425,11 +425,11 @@ const twWhite     = getImage('twitter-white.svg');
             {items.map((item, index) => (
               <article
                 data-reveal
-                class="group flex flex-col items-center justify-center rounded-[8px] border border-[#e5e7eb] bg-white px-[30px] py-[40px] text-center no-underline opacity-0 translate-y-6 scale-[0.98] transition-[box-shadow,background-color,border-radius] duration-300 hover:border-primary hover:bg-primary hover:shadow-[0_8px_32px_rgba(255,118,89,0.30)]"
+                class="group flex flex-col items-center justify-center rounded-[20px] border border-[#e5e7eb] bg-white px-[30px] py-[40px] text-center no-underline opacity-0 translate-y-6 scale-[0.98] transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/30 hover:shadow-[var(--shadow-card-hover)]"
               >
                 {item.image && (
                   <div class:list={[
-                    'relative flex flex-col items-center justify-center w-[60px] h-[60px] rounded-[15px] overflow-hidden transition duration-300 group-hover:bg-white/20',
+                    'relative flex flex-col items-center justify-center w-[60px] h-[60px] rounded-[16px] overflow-hidden transition-transform duration-300 group-hover:scale-105',
                     iconBgs[index % iconBgs.length]
                   ]}>
                     <Image
@@ -440,23 +440,23 @@ const twWhite     = getImage('twitter-white.svg');
                     />
                   </div>
                 )}
-                <div class="mt-[40px] flex flex-col items-center gap-4">
-                  <h3 class="m-0 text-[26px] xl:text-[32px] font-medium leading-[1.3] tracking-[-0.26px] xl:tracking-[-0.32px] text-secondary transition duration-300 group-hover:text-white">
+                <div class="mt-[36px] flex flex-col items-center gap-4">
+                  <h3 class="m-0 text-[22px] xl:text-[26px] font-semibold leading-[1.3] tracking-[-0.03em] text-secondary transition-colors duration-300 group-hover:text-primary">
                     {item.title}
                   </h3>
-                  <p class="m-0 text-[15px] xl:text-[18px] leading-[1.75] tracking-[0px] xl:tracking-[-0.18px] text-paragraph transition duration-300 group-hover:text-white/80">
+                  <p class="m-0 text-[14px] xl:text-[16px] leading-[1.75] text-paragraph">
                     {item.description}
                   </p>
                   <a
                     href={item.href ?? '#'}
-                    class="group/btn mt-[30px] inline-flex h-12 min-w-[180px] items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-[18px] font-medium leading-[1.4] text-primary no-underline"
+                    class="group/btn mt-[24px] inline-flex h-12 min-w-[180px] items-center justify-center gap-2 rounded-full border border-primary px-6 text-base font-medium text-primary no-underline transition-all duration-300 hover:bg-primary hover:text-white hover:shadow-[var(--shadow-glow)]"
                   >
-                    View details
+                    <span class="translate-x-2 transition-transform duration-300 group-hover/btn:translate-x-0">View details</span>
                     <img
                       src={arrowOutline.src}
                       alt=""
                       aria-hidden="true"
-                      class="h-4 w-4 opacity-0 transition-opacity duration-300 group-hover/btn:opacity-100"
+                      class="-translate-x-5 h-4 w-4 opacity-0 transition-all duration-300 group-hover/btn:translate-x-0 group-hover/btn:opacity-100 group-hover/btn:brightness-0 group-hover/btn:invert"
                     />
                   </a>
                 </div>
@@ -562,7 +562,7 @@ const twWhite     = getImage('twitter-white.svg');
         {items.map((item, index) => (
           <article
             data-reveal
-            class="flex flex-col rounded-2xl border border-[#e5e7eb] bg-white p-6 opacity-0 translate-y-6 scale-[0.98] transition duration-500 hover:-translate-y-1 hover:shadow-[0_8px_30px_rgba(2,3,21,0.08)]"
+            class="flex flex-col rounded-[20px] border border-[#e8eaed] bg-white p-6 opacity-0 translate-y-6 scale-[0.98] transition-all duration-500 hover:-translate-y-1.5 hover:border-primary/25 hover:shadow-[var(--shadow-card-hover)]"
           >
             {/* Logo + company name */}
             <div class="flex items-center gap-3">
@@ -614,7 +614,7 @@ const twWhite     = getImage('twitter-white.svg');
           <article
             data-reveal
             class:list={[
-              'group rounded-[32px] border border-black/5 bg-white p-6 shadow-[0_24px_60px_rgba(2,3,21,0.05)] transition duration-500 translate-y-6 opacity-0 scale-[0.98] hover:-translate-y-1 hover:shadow-[0_28px_70px_rgba(2,3,21,0.1)]',
+              'group rounded-[20px] border border-black/5 bg-white p-6 shadow-[var(--shadow-md)] transition-all duration-500 translate-y-6 opacity-0 scale-[0.98] hover:-translate-y-1.5 hover:border-primary/20 hover:shadow-[var(--shadow-card-hover)]',
               variant === 'blog' && 'overflow-hidden'
             ]}
           >
