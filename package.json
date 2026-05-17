@@ -3,8 +3,17 @@
   "version": "1.0.1",
   "private": true,
   "type": "module",
-  "description": "Saasonic — a modern SaaS marketing Astro theme for startups, agencies, and software products.",
-  "keywords": ["astro", "theme", "saas", "marketing", "tailwind", "startup", "software", "landing page"],
+  "description": "Saasonic \u2014 a modern SaaS marketing Astro theme for startups, agencies, and software products.",
+  "keywords": [
+    "astro",
+    "theme",
+    "saas",
+    "marketing",
+    "tailwind",
+    "startup",
+    "software",
+    "landing page"
+  ],
   "author": {
     "name": "Aslam Hasib",
     "email": "hello@hasthemes.com",
@@ -26,7 +35,10 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "release:patch": "npm version patch -m 'chore: release %s' && git push && git push --tags",
+    "release:minor": "npm version minor -m 'chore: release %s' && git push && git push --tags",
+    "release:major": "npm version major -m 'chore: release %s' && git push && git push --tags"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.2",
