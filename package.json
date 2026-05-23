@@ -52,6 +52,9 @@
   "optionalDependencies": {
     "@rolldown/binding-linux-x64-gnu": "1.0.0-rc.15"
   },
+  "overrides": {
+    "vite": "^7"
+  },
   "devDependencies": {
     "@astrojs/check": "^0.9.8",
     "prettier": "^3.8.3",
