@@ -90,7 +90,7 @@ const checkSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
 
 ) : (
   /* ── HOME-ONE VARIANT — tabs + elevated card structure ── */
-  <section class="pt-[130px] pb-[130px]" data-pricing-section>
+  <section class="pt-0 pb-[70px] md:pb-[130px]" data-pricing-section>
     <div class="container-main">
 
       <!-- Section heading -->
@@ -98,7 +98,7 @@ const checkSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
         <div class="relative">
           <h2
             data-reveal
-            class="text-balance text-[50px] font-bold leading-tight tracking-[-0.04em] text-secondary opacity-0 translate-y-[60px] transition duration-700 xl:text-[56px]"
+            class="text-balance text-[50px] font-bold leading-tight tracking-[-0.04em] text-secondary opacity-0 translate-y-[60px] transition duration-700 xl:text-[56px] max-md:text-[36px]"
           >
             {intro.title}
           </h2>
@@ -109,7 +109,7 @@ const checkSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
             data-float
             data-distance="8"
             data-duration="3000"
-            class="absolute -right-[55px] -top-[15px] w-[54px]"
+            class="absolute -right-[55px] -top-[15px] w-[54px] max-md:-right-[25px] max-md:-top-[5px] max-md:w-[30px]"
           />
         </div>
         {intro.description && (

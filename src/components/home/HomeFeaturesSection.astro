@@ -1,0 +1,14 @@
+---
+import CardGrid from '../sections/CardGrid.astro';
+import type { CardItem, SectionIntro } from '../../lib/types';
+
+interface Props {
+  intro: SectionIntro;
+  items: CardItem[];
+  viewAllHref?: string;
+}
+
+const { intro, items, viewAllHref } = Astro.props;
+---
+
+<CardGrid intro={intro} items={items} variant="feature" layout="home-one" viewAllHref={viewAllHref} />

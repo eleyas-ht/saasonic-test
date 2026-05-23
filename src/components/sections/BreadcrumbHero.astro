@@ -14,7 +14,7 @@ const dottedShape = image('dotted-shape.svg');
 const rectangleShape = image('rectangle-shape.svg');
 ---
 
-<section class="relative flex flex-col justify-center overflow-hidden min-h-[536px]"
+<section class="relative flex flex-col justify-center overflow-hidden min-h-[536px] max-[767px]:min-h-[400px]"
   style="background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(255,118,89,0.08) 0%, transparent 70%), linear-gradient(180deg, #f8f9fb 0%, #ffffff 100%);"
 >
 
@@ -105,8 +105,8 @@ const rectangleShape = image('rectangle-shape.svg');
         alt=""
         aria-hidden="true"
         class="absolute -bottom-[27px] right-[50px]
-               max-[767px]:w-[50px] max-[767px]:-bottom-[15px] max-[767px]:right-[20px]
-               animate-infinity"
+               max-[767px]:w-[50px] max-[991px]:bottom-0 max-[767px]:right-[20px]
+               animate-float"
         loading="eager"
       />
 

@@ -1,23 +1,28 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageSections from '../components/page/PageSections.astro';
+import AboutHeroSection from '../components/sections/AboutHeroSection.astro';
+import OurVisionSection from '../components/sections/OurVisionSection.astro';
+import FunFactsSection from '../components/sections/FunFactsSection.astro';
+import OurMissionSection from '../components/sections/OurMissionSection.astro';
+import CardGrid from '../components/sections/CardGrid.astro';
 import { footerAbout, footerServices, footerUtilities, nav, socials } from '../data/site';
-import { pages } from '../data/pages';
+import { aboutPageData } from '../data/aboutData';
 
-const page = pages.find((p) => p.slug === 'about-us')!;
+const { hero, vision, funFacts, mission, servicesGrid } = aboutPageData;
 ---
 
 <BaseLayout
-  title={page.title}
-  description={page.description}
-  headerTheme={page.headerTheme}
-  headerTransparent={page.headerTransparent}
-  footerVariant={page.footerVariant}
+  title="About Us"
+  description="Mission, values, supporting visuals, and services for a SaaS product company."
   nav={nav}
   footerServices={footerServices}
   footerAbout={footerAbout}
   footerUtilities={footerUtilities}
   socials={socials}
 >
-  <PageSections sections={page.sections} />
+  <AboutHeroSection {...hero} />
+  <OurVisionSection {...vision} />
+  <FunFactsSection {...funFacts} />
+  <OurMissionSection {...mission} />
+  <CardGrid {...servicesGrid} />
 </BaseLayout>

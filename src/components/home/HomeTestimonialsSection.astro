@@ -1,0 +1,13 @@
+---
+import TestimonialsSection from '../sections/TestimonialsSection.astro';
+import type { SectionIntro, Testimonial } from '../../lib/types';
+
+interface Props {
+  intro: SectionIntro;
+  items: Testimonial[];
+}
+
+const { intro, items } = Astro.props;
+---
+
+<TestimonialsSection intro={intro} items={items} />

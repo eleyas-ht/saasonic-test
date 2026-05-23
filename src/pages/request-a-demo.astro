@@ -1,23 +1,22 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageSections from '../components/page/PageSections.astro';
+import RequestDemoSection from '../components/sections/RequestDemoSection.astro';
+import LogoSection from '../components/sections/LogoSection.astro';
 import { footerAbout, footerServices, footerUtilities, nav, socials } from '../data/site';
-import { pages } from '../data/pages';
+import { requestDemoPageData } from '../data/requestDemoData';
 
-const page = pages.find((p) => p.slug === 'request-a-demo')!;
+const { requestDemo, logoStrip } = requestDemoPageData;
 ---
 
 <BaseLayout
-  title={page.title}
-  description={page.description}
-  headerTheme={page.headerTheme}
-  headerTransparent={page.headerTransparent}
-  footerVariant={page.footerVariant}
+  title="Request a Demo"
+  description="Demo booking page with a conversion-focused hero form."
   nav={nav}
   footerServices={footerServices}
   footerAbout={footerAbout}
   footerUtilities={footerUtilities}
   socials={socials}
 >
-  <PageSections sections={page.sections} />
+  <RequestDemoSection {...requestDemo} />
+  <LogoSection {...logoStrip} bg="#f9fafb" />
 </BaseLayout>

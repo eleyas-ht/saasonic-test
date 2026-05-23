@@ -1,0 +1,63 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { image } from '../../lib/images';
+
+interface Props {
+  errorImage: ImageMetadata;
+}
+
+const { errorImage } = Astro.props;
+
+const dottedShape = image('dotted-shape.svg');
+const rectShape   = image('rectangle-shape.svg');
+---
+
+<section class="relative flex flex-col items-stretch justify-center overflow-hidden bg-surface min-h-[536px] pt-[300px] pb-[175px]">
+
+  <!-- Vertical line shapes -->
+  <div class="pointer-events-none absolute inset-0 flex max-w-[1610px] w-full justify-between mx-auto" aria-hidden="true">
+    {Array.from({ length: 10 }).map(() => (
+      <div class="h-full w-px bg-[#4d5761]/8" />
+    ))}
+  </div>
+
+  <div class="container-main relative z-[2]">
+    <div class="relative flex justify-center">
+      <Image
+        src={errorImage}
+        alt="404 - Page not found"
+        class="relative z-[1] max-w-full"
+        loading="eager"
+      />
+      <Image
+        src={dottedShape}
+        alt=""
+        aria-hidden="true"
+        class="pointer-events-none absolute left-0 top-0 z-[2]"
+        loading="lazy"
+      />
+      <Image
+        src={rectShape}
+        alt=""
+        aria-hidden="true"
+        class="pointer-events-none absolute bottom-[-27px] right-[50px] z-[2]"
+        loading="lazy"
+      />
+    </div>
+    <div class="mt-10 flex justify-center">
+      <a href="/" class="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-white transition-opacity duration-200 hover:opacity-90">
+        Back to Home
+      </a>
+    </div>
+  </div>
+
+  <!-- Decorative blur circles -->
+  <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+    <div class="relative h-full max-w-[960px] mx-auto">
+      <div class="absolute -bottom-[140px] left-0 h-[357px] w-[357px] rounded-full bg-[#ff76591a] blur-[86px]" />
+      <div class="absolute -bottom-[135px] right-7 h-[345px] w-[345px] rounded-full bg-[#01735866] opacity-[0.13] blur-[85px]" />
+    </div>
+  </div>
+
+</section>

@@ -1,0 +1,12 @@
+---
+import HeroPrimary from '../sections/HeroPrimary.astro';
+import type { HeroData } from '../../lib/types';
+
+interface Props {
+  hero: HeroData;
+}
+
+const { hero } = Astro.props;
+---
+
+<HeroPrimary hero={hero} variant="home-one" />

@@ -1,23 +1,21 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageSections from '../components/page/PageSections.astro';
+import BreadcrumbHero from '../components/sections/BreadcrumbHero.astro';
 import { footerAbout, footerServices, footerUtilities, nav, socials } from '../data/site';
-import { pages } from '../data/pages';
+import { unauthorizedPageData } from '../data/unauthorizedData';
 
-const page = pages.find((p) => p.slug === '401')!;
+const { hero } = unauthorizedPageData;
 ---
 
 <BaseLayout
-  title={page.title}
-  description={page.description}
-  headerTheme={page.headerTheme}
-  headerTransparent={page.headerTransparent}
-  footerVariant={page.footerVariant}
+  title="Protected Page"
+  description="Simple protected page message."
+  footerVariant="simple"
   nav={nav}
   footerServices={footerServices}
   footerAbout={footerAbout}
   footerUtilities={footerUtilities}
   socials={socials}
 >
-  <PageSections sections={page.sections} />
+  <BreadcrumbHero hero={hero} />
 </BaseLayout>

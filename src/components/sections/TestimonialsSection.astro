@@ -8,20 +8,23 @@ interface Props {
   intro: IntroData;
   items: Testimonial[];
   slider?: boolean;
+  hideIntro?: boolean;
+  pb?: number;
 }
 
-const { intro, items, slider = false } = Astro.props;
+const { intro, items, slider = false, hideIntro = false, pb } = Astro.props;
 
 const hasColoredCards = items.some((t) => t.background);
 const primaryArrowRight = getImage('primary-arrow-right.svg');
 ---
 
-<section class="py-[100px] bg-surface-alt max-lg:py-[70px] max-md:py-[55px]">
+<section class="py-[70px] bg-surface-alt lg:py-[100px]" style={pb !== undefined ? `padding-bottom: ${pb}px;` : undefined}>
   <div class="container-main">
 
     {hasColoredCards ? (
       /* ── Light two-column card grid ── */
       <>
+        {!hideIntro && (
         <div
           data-reveal
           class="mb-[56px] flex flex-wrap items-end justify-between gap-6 max-md:mb-[36px] opacity-0 translate-y-[60px] transition duration-700"
@@ -38,12 +41,13 @@ const primaryArrowRight = getImage('primary-arrow-right.svg');
           </div>
           <a
             href="/testimonials"
-            class="group inline-flex h-[55px] w-[180px] shrink-0 items-center justify-center gap-2 overflow-hidden rounded-full border border-primary text-[18px] font-semibold text-primary no-underline transition-all duration-300 hover:bg-primary hover:text-white"
+            class="group inline-flex h-[55px] max-md:h-[50px] w-[180px] shrink-0 items-center justify-center gap-2 overflow-hidden rounded-full border border-primary text-[18px] font-semibold text-primary no-underline transition-all duration-300 hover:bg-primary hover:text-white"
           >
             <span class="translate-x-3 transition-transform duration-300 group-hover:translate-x-0">See all</span>
             <Image src={primaryArrowRight} alt="" loading="lazy" class="-translate-x-6 opacity-0 h-4 w-4 shrink-0 transition duration-300 group-hover:translate-x-0 group-hover:opacity-100 group-hover:brightness-0 group-hover:invert" aria-hidden="true" />
           </a>
         </div>
+        )}
 
         <div class="grid gap-5 md:grid-cols-2">
           {items.map((item, index) => (
@@ -67,7 +71,7 @@ const primaryArrowRight = getImage('primary-arrow-right.svg');
               </blockquote>
 
               <!-- Person -->
-              <div class="flex items-center gap-4 border-t border-black/6 pt-5">
+              <div class="flex items-center gap-4 border-t border-black/6 pt-5 max-[479px]:flex-col max-[479px]:items-start">
                 <Image
                   src={item.image}
                   alt={item.name}
@@ -75,15 +79,15 @@ const primaryArrowRight = getImage('primary-arrow-right.svg');
                   loading="lazy"
                 />
                 <div>
-                  <h3 class="text-[20px] font-semibold leading-snug text-secondary">
+                  <h3 class="text-[20px] [@media(min-width:768px)_and_(max-width:991px)]:text-[18px] font-semibold leading-snug text-secondary">
                     {item.name}
                   </h3>
-                  <p class="text-[18px] leading-snug text-paragraph/60 mt-0.5">
+                  <p class="text-[18px] [@media(min-width:768px)_and_(max-width:991px)]:text-[16px] leading-snug text-paragraph/60 mt-0.5">
                     {item.role}
                   </p>
                 </div>
                 <!-- Verified badge -->
-                <div class="ml-auto flex items-center gap-1.5 rounded-full bg-[#029c78]/8 border border-[#029c78]/15 px-2.5 py-1">
+                <div class="ml-auto max-[479px]:ml-0 flex items-center gap-1.5 rounded-full bg-[#029c78]/8 border border-[#029c78]/15 px-2.5 py-1">
                   <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                     <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="#029c78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                   </svg>
@@ -176,7 +180,7 @@ const primaryArrowRight = getImage('primary-arrow-right.svg');
                         </blockquote>
 
                         <!-- Person -->
-                        <div class="flex items-center gap-4 border-t border-black/6 pt-5">
+                        <div class="flex items-center gap-4 border-t border-black/6 pt-5 max-[479px]:flex-col max-[479px]:items-start">
                           <Image
                             src={item.image}
                             alt={item.name}
@@ -188,7 +192,7 @@ const primaryArrowRight = getImage('primary-arrow-right.svg');
                             <p class="text-[14px] leading-snug text-paragraph/60 mt-0.5">{item.role}</p>
                           </div>
                           <!-- Verified badge -->
-                          <div class="ml-auto flex items-center gap-1.5 rounded-full bg-[#029c78]/8 border border-[#029c78]/15 px-2.5 py-1">
+                          <div class="ml-auto max-[479px]:ml-0 flex items-center gap-1.5 rounded-full bg-[#029c78]/8 border border-[#029c78]/15 px-2.5 py-1">
                             <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                               <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="#029c78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                             </svg>
@@ -209,6 +213,7 @@ const primaryArrowRight = getImage('primary-arrow-right.svg');
     ) : (
       /* ── Default light grid layout ── */
       <div>
+        {!hideIntro && (
         <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <SectionIntro {...intro} light={false} />
           <a href="/testimonials" class="group hidden shrink-0 h-[52px] items-center justify-center gap-2 overflow-hidden rounded-full border border-primary px-7 text-[15px] font-semibold text-primary no-underline transition-all duration-300 hover:bg-primary hover:text-white lg:inline-flex">
@@ -216,7 +221,8 @@ const primaryArrowRight = getImage('primary-arrow-right.svg');
             <Image src={primaryArrowRight} alt="" loading="lazy" class="-translate-x-6 opacity-0 h-4 w-4 shrink-0 transition duration-300 group-hover:translate-x-0 group-hover:opacity-100 group-hover:brightness-0 group-hover:invert" aria-hidden="true" />
           </a>
         </div>
-        <div class="mt-14 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+      )}
+        <div class={`grid gap-5 md:grid-cols-2 xl:grid-cols-4 ${!hideIntro ? 'mt-14' : ''}`}>
           {items.map((item, index) => (
             <article
               data-reveal

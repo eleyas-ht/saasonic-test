@@ -26,7 +26,7 @@ const shapeOne    = image('breadcrumb-shape-one.svg');
 const rectShape   = image('rectangle-shape.svg');
 ---
 
-<section class="relative flex flex-col justify-center overflow-hidden bg-surface min-h-[536px] pt-[196px] pb-[80px]">
+<section class="relative flex flex-col justify-center overflow-hidden bg-surface min-h-[536px] pt-[100px] min-[768px]:pt-[196px] pb-[80px]">
 
   <!-- Vertical line shapes -->
   <div class="pointer-events-none absolute inset-0 flex max-w-[1610px] w-full justify-between mx-auto">
@@ -98,12 +98,12 @@ const rectShape   = image('rectangle-shape.svg');
       <!-- Right: dark form card -->
       <div
         data-reveal
-        class="relative rounded-[20px] bg-secondary p-8 opacity-0 translate-y-[-60px] transition delay-100 duration-700"
+        class="relative rounded-[20px] bg-secondary p-8 opacity-0 translate-y-[-60px] transition delay-100 duration-700 mt-[60px] min-[480px]:mt-0"
       >
-        <form class="grid grid-cols-2 gap-5">
+        <form class="demo-form grid grid-cols-1 min-[480px]:grid-cols-2 gap-5">
           {fields.map((field) => (
-            <div class:list={['flex flex-col gap-2', field.type === 'textarea' ? 'col-span-2' : '']}>
-              <label for={field.name} class="text-sm font-medium text-white">
+            <div class:list={['flex flex-col', field.type === 'textarea' ? 'min-[480px]:col-span-2' : '']}>
+              <label for={field.name} class="mb-2 text-sm font-medium text-white">
                 {field.label}
               </label>
               {field.type === 'textarea' ? (
@@ -112,21 +112,21 @@ const rectShape   = image('rectangle-shape.svg');
                   name={field.name}
                   placeholder={field.placeholder}
                   rows={7}
-                  class="w-full resize-none rounded-xl border border-white/10 bg-[#0d1128] px-4 py-3 text-base text-white placeholder:text-white/30 focus:outline-none focus:ring-1 focus:ring-primary/40"
+                  class="w-full resize-none rounded-xl border border-white/10 bg-[#1f2a37] px-4 py-3 text-base text-white placeholder:text-white/30 outline-0 ring-0 focus:outline-0 focus:ring-0 focus:border-primary focus-visible:outline-0 focus-visible:ring-0"
                 />
               ) : (
                 <input
                   id={field.name}
                   name={field.name}
-                  type={field.type ?? 'text'}
+                  type={(field.type ?? 'text') as any}
                   placeholder={field.placeholder}
-                  class="w-full rounded-xl border border-white/10 bg-[#0d1128] px-4 py-3 text-base text-white placeholder:text-white/30 focus:outline-none focus:ring-1 focus:ring-primary/40"
+                  class="w-full rounded-xl border border-white/10 bg-[#1f2a37] px-4 py-3 text-base text-white placeholder:text-white/30 outline-0 ring-0 focus:outline-0 focus:ring-0 focus:border-primary focus-visible:outline-0 focus-visible:ring-0"
                 />
               )}
             </div>
           ))}
           <!-- Submit row -->
-          <div class="col-span-2 flex justify-end pt-2">
+          <div class="min-[480px]:col-span-2 flex justify-end pt-2">
             <button
               type="submit"
               class="h-[52px] rounded-full bg-primary px-10 text-base font-medium text-white transition-shadow duration-300 hover:shadow-[0_8px_28px_rgba(255,118,89,0.45)]"

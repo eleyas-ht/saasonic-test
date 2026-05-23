@@ -11,7 +11,7 @@ interface Props {
 const { intro, items, twoColumn = false } = Astro.props;
 ---
 
-<section class="py-20 md:py-28">
+<section class="pt-[30px] pb-20 md:pt-[50px] md:pb-28">
   <div class:list={[twoColumn ? 'container-main' : 'mx-auto max-w-[860px] px-5 md:px-8']}>
     <SectionIntro {...intro} center />
     <div class:list={['mt-12 grid gap-3', twoColumn && 'md:grid-cols-2']}>

@@ -1,0 +1,14 @@
+---
+import PricingSection from '../sections/PricingSection.astro';
+import type { PricingPlan, SectionIntro } from '../../lib/types';
+
+interface Props {
+  intro: SectionIntro;
+  monthly: PricingPlan[];
+  yearly?: PricingPlan[];
+}
+
+const { intro, monthly, yearly } = Astro.props;
+---
+
+<PricingSection intro={intro} monthly={monthly} yearly={yearly} />

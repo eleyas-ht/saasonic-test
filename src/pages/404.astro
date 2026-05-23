@@ -1,6 +1,6 @@
 ---
-import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import NotFoundSection from '../components/sections/NotFoundSection.astro';
 import LogoSection from '../components/sections/LogoSection.astro';
 import {
   footerAbout,
@@ -12,9 +12,7 @@ import {
 import { homeOneLogos } from '../data/homeOne';
 import { image } from '../lib/images';
 
-const image404    = image('image-404.svg');
-const dottedShape = image('dotted-shape.svg');
-const rectShape   = image('rectangle-shape.svg');
+const image404 = image('image-404.svg');
 ---
 
 <BaseLayout
@@ -26,51 +24,6 @@ const rectShape   = image('rectangle-shape.svg');
   footerUtilities={footerUtilities}
   socials={socials}
 >
-  <!-- 404 hero section -->
-  <section class="relative flex flex-col items-stretch justify-center overflow-hidden bg-surface min-h-[536px] pt-[300px] pb-[175px]">
-
-    <!-- Vertical line shapes -->
-    <div class="pointer-events-none absolute inset-0 flex max-w-[1610px] w-full justify-between mx-auto">
-      {Array.from({ length: 10 }).map(() => (
-        <div class="h-full w-px bg-[#4d5761]/8" />
-      ))}
-    </div>
-
-    <div class="container-main relative z-[2]">
-      <div class="relative flex justify-center">
-        <Image
-          src={image404}
-          alt="404 - Page not found"
-          class="relative z-[1] max-w-full"
-          loading="eager"
-        />
-        <!-- Dotted shape -->
-        <Image
-          src={dottedShape}
-          alt=""
-          class="pointer-events-none absolute left-0 top-0 z-[2]"
-          loading="lazy"
-        />
-        <!-- Rectangle shape -->
-        <Image
-          src={rectShape}
-          alt=""
-          class="pointer-events-none absolute bottom-[-27px] right-[50px] z-[2]"
-          loading="lazy"
-        />
-      </div>
-    </div>
-
-    <!-- Decorative blur circles -->
-    <div class="pointer-events-none absolute inset-0 overflow-hidden">
-      <div class="relative h-full max-w-[960px] mx-auto">
-        <div class="absolute -bottom-[140px] left-0 h-[357px] w-[357px] rounded-full bg-[#ff76591a] blur-[86px]" />
-        <div class="absolute -bottom-[135px] right-7 h-[345px] w-[345px] rounded-full bg-[#01735866] opacity-[0.13] blur-[85px]" />
-      </div>
-    </div>
-
-  </section>
-
-  <!-- Logo carousel -->
+  <NotFoundSection errorImage={image404} />
   <LogoSection logos={homeOneLogos} />
 </BaseLayout>

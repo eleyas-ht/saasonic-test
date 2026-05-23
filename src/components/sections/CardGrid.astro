@@ -11,9 +11,11 @@ interface Props {
   columns?: 2 | 3;
   layout?: 'default' | 'home-one' | 'home-two';
   viewAllHref?: string;
+  pt?: number;
+  pb?: number;
 }
 
-const { intro, items, variant = 'feature', columns = 3, layout = 'default', viewAllHref } = Astro.props;
+const { intro, items, variant = 'feature', columns = 3, layout = 'default', viewAllHref, pt, pb } = Astro.props;
 const gridClass =
   columns === 2 ? 'lg:grid-cols-2' : 'md:grid-cols-2 xl:grid-cols-3';
 
@@ -156,11 +158,11 @@ const twWhite     = getImage('twitter-white.svg');
   </section>
 
 ) : variant === 'feature' && layout === 'home-one' ? (
-  <section class="overflow-hidden py-20 md:py-[112px] xl:py-[130px]">
+  <section class="overflow-hidden pt-[40px] pb-20 md:py-[112px] xl:py-[130px]">
     <div class="container-main">
 
       {/* ── .section-heading-flexbox: row, items-center, space-between, gap 40→124px, mb-60px ── */}
-      <div class="mb-[60px] flex flex-col gap-[40px] md:flex-row md:items-center md:justify-between xl:gap-[124px]">
+      <div class="mb-[60px] flex flex-col gap-[20px] md:flex-row md:gap-[40px] md:items-center md:justify-between xl:gap-[124px]">
 
         {/* ── .section-heading-block.feature-heading-block: max-w-[600px]→xl:620px ── */}
         <div
@@ -199,7 +201,7 @@ const twWhite     = getImage('twitter-white.svg');
             items[0].background ?? 'bg-[#fff6d9]'
           ]}
         >
-          <div class="grid grid-cols-2 items-center gap-[40px] p-[40px] xl:gap-[60px] xl:p-[60px] max-md:grid-cols-1">
+          <div class="grid grid-cols-2 items-center gap-[40px] p-[40px] xl:gap-[60px] xl:p-[60px] max-md:grid-cols-1 max-md:p-[30px]">
             {/* Left: text */}
             <div class="flex flex-none flex-col gap-[36px] max-w-[400px] xl:max-w-[480px]">
               <div class="flex flex-col items-start gap-[16px]">
@@ -373,7 +375,7 @@ const twWhite     = getImage('twitter-white.svg');
 
 ) : variant === 'service' ? (
   /* ─── SERVICE LAYOUT ─── */
-  <section class="bg-[#f3f4f8] py-[120px] max-lg:py-[80px] max-md:py-[60px]">
+  <section class="bg-[#f3f4f8] py-[120px] max-lg:py-[80px] max-md:py-[60px]" style={pt !== undefined || pb !== undefined ? `${pt !== undefined ? `padding-top: ${pt}px;` : ''} ${pb !== undefined ? `padding-bottom: ${pb}px;` : ''}` : undefined}>
     <div class="container-main">
 
       {/* ── Heading area ── */}
@@ -508,11 +510,11 @@ const twWhite     = getImage('twitter-white.svg');
           <div class="pt-[100px] max-[767px]:w-full max-[767px]:max-w-[370px]">
             <div
               data-reveal
-              class="relative flex flex-col items-center rounded-[8px] border border-[#e5e7eb] px-5 opacity-0 translate-y-[60px] transition duration-700"
+              class="group/card relative flex flex-col items-center rounded-[8px] border border-[#e5e7eb] px-5 opacity-0 translate-y-[60px] transition duration-700"
               style={`transition-delay: ${(index % 3) * 100}ms`}
             >
               {/* Social link wrapper — sits absolute over the image */}
-              <div class="absolute top-[100px] max-[479px]:top-[60px] z-[2] flex items-center gap-6">
+              <div class="absolute top-[100px] max-[479px]:top-[60px] z-[2] flex items-center gap-6 opacity-0 group-hover/card:opacity-100 transition-opacity duration-300">
                 {[
                   { href: 'https://www.facebook.com/', icon: fbPrimary, iconHover: fbWhite, label: 'Facebook' },
                   { href: 'https://www.instagram.com/', icon: igPrimary, iconHover: igWhite, label: 'Instagram' },

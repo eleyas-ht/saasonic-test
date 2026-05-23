@@ -1,23 +1,22 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageSections from '../components/page/PageSections.astro';
+import BreadcrumbHero from '../components/sections/BreadcrumbHero.astro';
+import LegalSection from '../components/sections/LegalSection.astro';
 import { footerAbout, footerServices, footerUtilities, nav, socials } from '../data/site';
-import { pages } from '../data/pages';
+import { privacyPageData } from '../data/privacyData';
 
-const page = pages.find((p) => p.slug === 'privacy-policy')!;
+const { hero, legalSection } = privacyPageData;
 ---
 
 <BaseLayout
-  title={page.title}
-  description={page.description}
-  headerTheme={page.headerTheme}
-  headerTransparent={page.headerTransparent}
-  footerVariant={page.footerVariant}
+  title="Privacy Policy"
+  description="Privacy policy page with reusable legal content blocks."
   nav={nav}
   footerServices={footerServices}
   footerAbout={footerAbout}
   footerUtilities={footerUtilities}
   socials={socials}
 >
-  <PageSections sections={page.sections} />
+  <BreadcrumbHero hero={hero} />
+  <LegalSection {...legalSection} />
 </BaseLayout>

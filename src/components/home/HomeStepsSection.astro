@@ -1,0 +1,15 @@
+---
+import StepsSection from '../sections/StepsSection.astro';
+import type { CardItem, LinkItem, SectionIntro } from '../../lib/types';
+
+interface Props {
+  intro: SectionIntro;
+  items: CardItem[];
+  bullets?: string[];
+  cta?: LinkItem;
+}
+
+const { intro, items, bullets, cta } = Astro.props;
+---
+
+<StepsSection intro={intro} items={items} bullets={bullets} cta={cta} />

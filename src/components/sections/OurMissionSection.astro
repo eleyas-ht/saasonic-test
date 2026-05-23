@@ -19,7 +19,7 @@ const rectangleShape = image('rectangle-shape.svg');
 <section class="py-[100px]">
   <div class="container-main">
 
-    <div class="grid items-center gap-10 md:grid-cols-2">
+    <div class="grid items-center gap-10 md:grid-cols-2 max-md:gap-15">
 
       <!-- Left: text content -->
       <div class="flex flex-col items-start gap-6">
@@ -50,7 +50,7 @@ const rectangleShape = image('rectangle-shape.svg');
       <!-- Right: image with decorative bg shape + element -->
       <div
         data-reveal
-        class="relative flex items-center justify-center transition delay-150 duration-700 translate-y-[-60px] opacity-0 scale-[0.98]"
+        class="relative flex items-center justify-center transition delay-150 duration-700 translate-y-[-60px] opacity-0 scale-[0.98] max-md:translate-y-0"
       >
         <Image
           src={missionImage}
@@ -63,7 +63,7 @@ const rectangleShape = image('rectangle-shape.svg');
         <Image
           src={missionElement}
           alt=""
-          class="absolute z-[2] right-0 bottom-[20px]"
+          class="absolute z-[2] right-0 bottom-[20px] max-md:w-[135px] max-md:right-5"
           loading="lazy"
         />
 

@@ -1,23 +1,24 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageSections from '../components/page/PageSections.astro';
+import AuthorHeroSection from '../components/sections/AuthorHeroSection.astro';
+import AuthorPostsSection from '../components/sections/AuthorPostsSection.astro';
+import CtaSection from '../components/sections/CtaSection.astro';
 import { footerAbout, footerServices, footerUtilities, nav, socials } from '../data/site';
-import { pages } from '../data/pages';
+import { authorDetailPageData } from '../data/authorDetailData';
 
-const page = pages.find((p) => p.slug === 'detail_author')!;
+const { author, posts, cta } = authorDetailPageData;
 ---
 
 <BaseLayout
-  title={page.title}
-  description={page.description}
-  headerTheme={page.headerTheme}
-  headerTransparent={page.headerTransparent}
-  footerVariant={page.footerVariant}
+  title="Author Detail"
+  description="Author profile and posts."
   nav={nav}
   footerServices={footerServices}
   footerAbout={footerAbout}
   footerUtilities={footerUtilities}
   socials={socials}
 >
-  <PageSections sections={page.sections} />
+  <AuthorHeroSection author={author} />
+  <AuthorPostsSection title="Posts from the author" items={posts} />
+  <CtaSection {...cta} />
 </BaseLayout>

@@ -1,23 +1,22 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageSections from '../components/page/PageSections.astro';
+import BreadcrumbHero from '../components/sections/BreadcrumbHero.astro';
+import BlogSection from '../components/sections/BlogSection.astro';
 import { footerAbout, footerServices, footerUtilities, nav, socials } from '../data/site';
-import { pages } from '../data/pages';
+import { blogArchivePageData } from '../data/blogPageData';
 
-const page = pages.find((p) => p.slug === 'blog')!;
+const { hero, blogSection } = blogArchivePageData;
 ---
 
 <BaseLayout
-  title={page.title}
-  description={page.description}
-  headerTheme={page.headerTheme}
-  headerTransparent={page.headerTransparent}
-  footerVariant={page.footerVariant}
+  title="Blog"
+  description="Insight and article archive page for SaaS growth and product content."
   nav={nav}
   footerServices={footerServices}
   footerAbout={footerAbout}
   footerUtilities={footerUtilities}
   socials={socials}
 >
-  <PageSections sections={page.sections} />
+  <BreadcrumbHero hero={hero} />
+  <BlogSection {...blogSection} />
 </BaseLayout>

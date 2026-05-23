@@ -1,23 +1,23 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageSections from '../components/page/PageSections.astro';
+import BreadcrumbHero from '../components/sections/BreadcrumbHero.astro';
+import CardGrid from '../components/sections/CardGrid.astro';
 import { footerAbout, footerServices, footerUtilities, nav, socials } from '../data/site';
-import { pages } from '../data/pages';
+import { teamPageData } from '../data/teamData';
 
-const page = pages.find((p) => p.slug === 'our-team')!;
+const { hero, teamGrid, servicesGrid } = teamPageData;
 ---
 
 <BaseLayout
-  title={page.title}
-  description={page.description}
-  headerTheme={page.headerTheme}
-  headerTransparent={page.headerTransparent}
-  footerVariant={page.footerVariant}
+  title="Our Team"
+  description="Team archive page with portraits and role descriptions."
   nav={nav}
   footerServices={footerServices}
   footerAbout={footerAbout}
   footerUtilities={footerUtilities}
   socials={socials}
 >
-  <PageSections sections={page.sections} />
+  <BreadcrumbHero hero={hero} />
+  <CardGrid {...teamGrid} />
+  <CardGrid {...servicesGrid} />
 </BaseLayout>

@@ -1,23 +1,24 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageSections from '../components/page/PageSections.astro';
+import BreadcrumbHero from '../components/sections/BreadcrumbHero.astro';
+import TestimonialsSection from '../components/sections/TestimonialsSection.astro';
+import CardGrid from '../components/sections/CardGrid.astro';
 import { footerAbout, footerServices, footerUtilities, nav, socials } from '../data/site';
-import { pages } from '../data/pages';
+import { testimonialsPageData } from '../data/testimonialsData';
 
-const page = pages.find((p) => p.slug === 'testimonials')!;
+const { hero, testimonialsSection, servicesGrid } = testimonialsPageData;
 ---
 
 <BaseLayout
-  title={page.title}
-  description={page.description}
-  headerTheme={page.headerTheme}
-  headerTransparent={page.headerTransparent}
-  footerVariant={page.footerVariant}
+  title="Testimonials"
+  description="Dedicated testimonial archive with portrait-driven proof blocks."
   nav={nav}
   footerServices={footerServices}
   footerAbout={footerAbout}
   footerUtilities={footerUtilities}
   socials={socials}
 >
-  <PageSections sections={page.sections} />
+  <BreadcrumbHero hero={hero} />
+  <TestimonialsSection {...testimonialsSection} />
+  <CardGrid {...servicesGrid} />
 </BaseLayout>

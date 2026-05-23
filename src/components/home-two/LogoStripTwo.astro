@@ -1,0 +1,12 @@
+---
+import LogoSection from '../sections/LogoSection.astro';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  logos: ImageMetadata[];
+}
+
+const { logos } = Astro.props;
+---
+
+<LogoSection logos={logos} dark={true} />

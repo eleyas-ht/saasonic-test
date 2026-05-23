@@ -1,23 +1,22 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageSections from '../../components/page/PageSections.astro';
+import BreadcrumbHero from '../../components/sections/BreadcrumbHero.astro';
+import LicensesCardsSection from '../../components/sections/LicensesCardsSection.astro';
 import { footerAbout, footerServices, footerUtilities, nav, socials } from '../../data/site';
-import { pages } from '../../data/pages';
+import { licensesPageData } from '../../data/licensesData';
 
-const page = pages.find((p) => p.slug === 'template-info/licenses')!;
+const { hero, licensesCards } = licensesPageData;
 ---
 
 <BaseLayout
-  title={page.title}
-  description={page.description}
-  headerTheme={page.headerTheme}
-  headerTransparent={page.headerTransparent}
-  footerVariant={page.footerVariant}
+  title="Licenses"
+  description="License information page for bundled assets and theme usage."
   nav={nav}
   footerServices={footerServices}
   footerAbout={footerAbout}
   footerUtilities={footerUtilities}
   socials={socials}
 >
-  <PageSections sections={page.sections} />
+  <BreadcrumbHero hero={hero} />
+  <LicensesCardsSection {...licensesCards} />
 </BaseLayout>

@@ -1,15 +1,24 @@
 ---
 import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import type { CardItem, SectionIntro } from '../../lib/types';
 import { image as getImage } from '../../lib/images';
+
+interface BlogAuthor {
+  slug: string;
+  name: string;
+  role: string;
+  avatar: ImageMetadata;
+}
 
 interface Props {
   intro: SectionIntro;
   featured?: CardItem;
   items: CardItem[];
+  authors?: BlogAuthor[];
 }
 
-const { intro, featured, items } = Astro.props;
+const { intro, featured, items, authors = [] } = Astro.props;
 const arrowOutline = getImage('primary-arrow-right.svg');
 
 const sliderPosts: CardItem[] = featured ? [featured, ...items] : items;
@@ -90,57 +99,74 @@ const categories = [...new Set(sliderPosts.map(p => p.eyebrow).filter(Boolean))]
 </div>
 
 {/* ═══════════════════════════════════════════════════════
-    MOBILE FEATURED CARD  (< 992px)
-    Shows first post as a single static card.
+    MOBILE MOST POPULAR ARTICLES  (< 992px)
+    Simple stacked card layout — mirrors the desktop slider.
     ═══════════════════════════════════════════════════════ */}
-{featured && (
-  <div class="hidden max-[991px]:block pt-[80px] max-[767px]:pt-[60px] max-[479px]:pt-[40px]">
-    <div class="container-main">
-      {/* Heading */}
-      <div class="mx-auto mb-[40px] max-[767px]:mb-[30px] max-w-[700px] text-center">
-        <h2 class="m-0 text-[36px] font-bold leading-[1.3] tracking-[-0.36px] text-secondary max-[767px]:text-[28px]">
-          {intro.title}
-        </h2>
-      </div>
+<div class="hidden max-[991px]:block pt-[80px] max-[767px]:pt-[60px] max-[479px]:pt-[40px] pb-[60px] max-[767px]:pb-[40px]">
+  <div class="container-main">
 
-      {/* Featured card */}
-      <div
-        data-reveal
-        class="flex flex-col max-[479px]:gap-4 gap-5 rounded-[16px] bg-white p-6 shadow-[0_8px_64px_rgba(31,57,125,0.08)] opacity-0 translate-y-[60px] transition duration-700 max-[767px]:mx-auto max-[767px]:max-w-[570px]"
-      >
-        {featured.image && (
-          <a href={featured.href ?? '#'} class="block overflow-hidden rounded-[8px]">
-            <Image
-              src={featured.image}
-              alt={featured.alt ?? featured.title}
-              class="w-full aspect-[16/9] object-cover"
-              loading="eager"
-            />
-          </a>
-        )}
-        <div class="flex flex-col gap-4">
-          <div class="flex items-center justify-between gap-4 flex-wrap">
-            {featured.eyebrow && (
-              <span class="inline-flex bg-[#029c78] text-white uppercase tracking-[1.4px] font-bold text-[13px] leading-[1.2] rounded-[4px] px-3 py-1.5">
-                {featured.eyebrow}
-              </span>
-            )}
-            {featured.date && (
-              <span class="text-paragraph text-[14px]">{featured.date}</span>
-            )}
-          </div>
-          <a href={featured.href ?? '#'} class="no-underline">
-            <h3 class="m-0 text-[24px] font-bold leading-[1.3] text-primary">{featured.title}</h3>
-          </a>
-          <p class="m-0 text-paragraph leading-relaxed">{featured.description}</p>
-        </div>
-      </div>
+    {/* Heading */}
+    <div class="mb-[40px] max-[767px]:mb-[28px] text-center">
+      <h2 class="m-0 text-[36px] font-bold leading-[1.3] tracking-[-0.04em] text-secondary max-[767px]:text-[28px]">
+        {intro.title}
+      </h2>
     </div>
+
+    {/* Posts grid: 2-col 768–991px, 1-col below 768px */}
+    <div class="grid grid-cols-2 gap-[20px] max-[767px]:grid-cols-1 max-[767px]:gap-[16px]">
+      {sliderPosts.map((post, i) => (
+        <article
+          data-reveal
+          class="group flex flex-col gap-0 rounded-[16px] border border-[#e5e7eb] bg-white overflow-hidden
+                 transition-shadow duration-300 hover:shadow-[0_12px_32px_rgba(24,34,58,0.10)]
+                 opacity-0 translate-y-[60px]"
+          style={`transition-delay:${i * 50}ms`}
+        >
+          {post.image && (
+            <a href={post.href ?? '#'} class="block overflow-hidden flex-none">
+              <Image
+                src={post.image}
+                alt={post.alt ?? post.title}
+                class="w-full aspect-[16/9] object-cover transition duration-500 group-hover:scale-[1.03]"
+                loading={i === 0 ? 'eager' : 'lazy'}
+              />
+            </a>
+          )}
+          <div class="flex flex-col gap-4 p-5 max-[479px]:p-4">
+            <div class="flex items-center justify-between gap-3 flex-wrap">
+              {post.eyebrow && (
+                <span class="inline-flex bg-[#029c78] text-white uppercase tracking-[1.4px] font-bold text-[11px] leading-[1.2] rounded-[4px] px-3 py-1.5">
+                  {post.eyebrow}
+                </span>
+              )}
+              {post.date && (
+                <span class="text-paragraph text-[13px]">{post.date}</span>
+              )}
+            </div>
+            <a href={post.href ?? '#'} class="no-underline">
+              <h3 class="m-0 text-[18px] font-semibold leading-[1.35] text-secondary transition-colors duration-300 group-hover:text-primary">
+                {post.title}
+              </h3>
+            </a>
+            <p class="m-0 text-paragraph text-[14px] leading-relaxed line-clamp-2">{post.description}</p>
+            <a
+              href={post.href ?? '#'}
+              class="group/l inline-flex items-center gap-2 text-primary font-medium text-[15px] no-underline transition-colors duration-300 hover:text-secondary"
+            >
+              <span class="translate-x-3 transition-transform duration-300 group-hover/l:translate-x-0">View details</span>
+              <img src={arrowOutline.src} alt="" aria-hidden="true"
+                class="-translate-x-6 h-4 w-4 opacity-0 transition-[transform,opacity] duration-300 group-hover/l:translate-x-0 group-hover/l:opacity-100" />
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+
   </div>
-)}
+</div>
 
 {/* ═══════════════════════════════════════════════════════
-    BLOG ARCHIVE SECTION
+    BLOG ARCHIVE SECTION  (all widths)
     Filter bar + 2-column card grid with category filtering.
     ═══════════════════════════════════════════════════════ */}
 <section
@@ -180,17 +206,77 @@ const categories = [...new Set(sliderPosts.map(p => p.eyebrow).filter(Boolean))]
         ))}
       </div>
 
-      {/* Authors dropdown — decorative */}
-      <div
-        class="flex items-center gap-2 bg-[#f3f4f6] text-secondary rounded-full px-5 py-[10px]
-               min-w-[200px] max-[991px]:min-w-0 max-[479px]:hidden
-               cursor-pointer select-none tracking-[-0.16px] text-[15px]"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 shrink-0" viewBox="0 0 20 20" fill="currentColor">
-          <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
-        </svg>
-        <span>Authors</span>
-      </div>
+      {/* Authors dropdown */}
+      {authors.length > 0 && (
+        <div class="relative max-[479px]:hidden" data-author-dropdown>
+          <button
+            data-author-toggle
+            class="flex items-center gap-2 bg-[#f3f4f6] text-secondary rounded-full px-5 py-[10px]
+                   min-w-[200px] max-[991px]:min-w-0
+                   cursor-pointer select-none tracking-[-0.16px] text-[15px]
+                   transition-colors duration-200 hover:bg-[#eaecef] focus:outline-none"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 shrink-0 transition-transform duration-200" data-author-chevron viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+            </svg>
+            <span data-author-label>Authors</span>
+          </button>
+
+          {/* Dropdown panel */}
+          <div
+            data-author-panel
+            class="absolute right-0 top-[calc(100%+8px)] z-50 hidden
+                   w-[280px] rounded-[16px] bg-white
+                   shadow-[0_8px_40px_rgba(24,34,58,0.14)]
+                   border border-[#f0f1f3]
+                   py-2 overflow-hidden"
+            role="listbox"
+            aria-label="Filter by author"
+          >
+            {/* All authors option */}
+            <button
+              data-author-option=""
+              class="w-full flex items-center gap-3 px-4 py-3 text-left
+                     hover:bg-[#f8f9fb] transition-colors duration-150
+                     text-[14px] font-medium text-paragraph"
+              role="option"
+            >
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#f0f1f3] text-secondary">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+              </span>
+              <span class="text-secondary font-semibold">All Authors</span>
+            </button>
+
+            <div class="my-1 border-t border-[#f0f1f3]" />
+
+            {authors.map(author => (
+              <button
+                data-author-option={author.slug}
+                class="w-full flex items-center gap-3 px-4 py-3 text-left
+                       hover:bg-[#f8f9fb] transition-colors duration-150"
+                role="option"
+              >
+                <Image
+                  src={author.avatar}
+                  alt={author.name}
+                  width={36}
+                  height={36}
+                  class="h-9 w-9 shrink-0 rounded-full object-cover"
+                  loading="lazy"
+                />
+                <div class="min-w-0">
+                  <p class="m-0 text-[14px] font-semibold leading-[1.3] text-secondary truncate">{author.name}</p>
+                  <p class="m-0 text-[12px] leading-[1.4] text-paragraph truncate">{author.role}</p>
+                </div>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
 
     {/* ── Archive card grid ── */}
@@ -198,11 +284,13 @@ const categories = [...new Set(sliderPosts.map(p => p.eyebrow).filter(Boolean))]
       data-archive-grid
       class="grid grid-cols-2 gap-[30px] max-[991px]:gap-[20px] max-[767px]:grid-cols-1 max-[767px]:justify-items-center"
     >
+      {/* Featured post — mobile only (desktop slider already shows it) */}
       {items.map((item, index) => (
         <article
           data-reveal
           data-archive-card
           data-category={item.eyebrow?.toLowerCase() ?? ''}
+          data-author={item.badge ?? ''}
           class="group flex flex-col gap-6 max-[767px]:gap-4 max-[479px]:gap-4
                  rounded-[16px] border border-[#e5e7eb] bg-white
                  p-6 max-[1279px]:p-5 max-[479px]:p-4
@@ -330,6 +418,17 @@ const categories = [...new Set(sliderPosts.map(p => p.eyebrow).filter(Boolean))]
     const ACTIVE   = ['bg-surface', 'text-primary'];
     const INACTIVE = ['text-paragraph'];
 
+    let activeCategory = 'all';
+    let activeAuthor   = '';
+
+    function applyFilters() {
+      archiveCards.forEach(card => {
+        const catMatch    = activeCategory === 'all' || card.dataset.category === activeCategory;
+        const authorMatch = activeAuthor === '' || card.dataset.author === activeAuthor;
+        card.style.display = catMatch && authorMatch ? '' : 'none';
+      });
+    }
+
     function setActive(btn: HTMLElement) {
       filterBtns.forEach(b => {
         ACTIVE.forEach(c => b.classList.remove(c));
@@ -342,13 +441,59 @@ const categories = [...new Set(sliderPosts.map(p => p.eyebrow).filter(Boolean))]
     filterBtns.forEach(btn => {
       btn.addEventListener('click', e => {
         e.preventDefault();
-        const cat = btn.dataset.category ?? 'all';
+        activeCategory = btn.dataset.category ?? 'all';
         setActive(btn);
-        archiveCards.forEach(card => {
-          const match = cat === 'all' || card.dataset.category === cat;
-          card.style.display = match ? '' : 'none';
-        });
+        applyFilters();
       });
+    });
+
+    /* ── Author dropdown ─────────────────────────────────────────── */
+    const dropdown = document.querySelector('[data-author-dropdown]') as HTMLElement | null;
+    const toggle   = document.querySelector('[data-author-toggle]')   as HTMLButtonElement | null;
+    const panel    = document.querySelector('[data-author-panel]')    as HTMLElement | null;
+    const chevron  = document.querySelector('[data-author-chevron]')  as HTMLElement | null;
+    const label    = document.querySelector('[data-author-label]')    as HTMLElement | null;
+    const options  = document.querySelectorAll<HTMLButtonElement>('[data-author-option]');
+
+    function openPanel() {
+      if (!panel || !toggle || !chevron) return;
+      panel.classList.remove('hidden');
+      toggle.setAttribute('aria-expanded', 'true');
+      chevron.style.transform = 'rotate(180deg)';
+    }
+
+    function closePanel() {
+      if (!panel || !toggle || !chevron) return;
+      panel.classList.add('hidden');
+      toggle.setAttribute('aria-expanded', 'false');
+      chevron.style.transform = '';
+    }
+
+    toggle?.addEventListener('click', () => {
+      const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+      isOpen ? closePanel() : openPanel();
+    });
+
+    options.forEach(opt => {
+      opt.addEventListener('click', () => {
+        activeAuthor = opt.dataset.authorOption ?? '';
+        if (label) {
+          const nameEl = opt.querySelector('p');
+          label.textContent = nameEl ? nameEl.textContent ?? 'Authors' : 'Authors';
+        }
+        /* Highlight selected option */
+        options.forEach(o => o.classList.remove('bg-[#f8f9fb]', 'font-semibold'));
+        opt.classList.add('bg-[#f8f9fb]');
+        closePanel();
+        applyFilters();
+      });
+    });
+
+    /* Close when clicking outside */
+    document.addEventListener('click', e => {
+      if (dropdown && !dropdown.contains(e.target as Node)) {
+        closePanel();
+      }
     });
   })();
 </script>

@@ -122,6 +122,13 @@ input[type="email"]:focus-visible {
   outline-offset: 0;
 }
 
+/* Demo form inputs — suppress all focus outlines, border handles active state */
+.demo-form input,
+.demo-form textarea {
+  outline: none !important;
+  outline-offset: 0 !important;
+}
+
 /* Display font + balance for headings globally */
 h1, h2, h3 {
   text-wrap: balance;

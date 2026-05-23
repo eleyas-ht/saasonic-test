@@ -20,7 +20,7 @@ const arrowWhite   = image('arrow-right.svg');
   <div class="container-main">
 
     <!-- Bordered wrapper -->
-    <div class="rounded-2xl border-2 border-border-soft p-[45px]">
+    <div class="rounded-2xl border-2 border-border-soft p-[45px] max-md:p-[30px]">
 
       <!-- Full-width heading -->
       <div class="max-w-[970px]">
@@ -33,10 +33,10 @@ const arrowWhite   = image('arrow-right.svg');
       </div>
 
       <!-- 2-column grid: content + image -->
-      <div class="mt-10 grid items-start gap-8 md:grid-cols-2">
+      <div class="mt-10 grid items-start gap-0 md:gap-8 md:grid-cols-2">
 
         <!-- Left: paragraph + buttons -->
-        <div class="flex flex-col gap-0">
+        <div class="flex flex-col gap-0 max-md:order-last">
           <p
             data-reveal
             class="text-base leading-7 text-paragraph transition duration-700 translate-y-[60px] opacity-0 scale-[0.98]"
@@ -74,7 +74,7 @@ const arrowWhite   = image('arrow-right.svg');
         <!-- Right: image with decorative shape -->
         <div
           data-reveal
-          class="relative mt-[50px] flex justify-end transition delay-150 duration-700 translate-y-[-60px] opacity-0 scale-[0.98]"
+          class="relative mt-[50px] flex justify-end transition delay-150 duration-700 translate-y-[-60px] opacity-0 scale-[0.98] max-md:order-first"
         >
           <!-- Yellow shape behind image -->
           <div class="absolute right-0 top-0 -z-[1] h-[200px] w-[250px] rounded-2xl bg-surface-soft" />

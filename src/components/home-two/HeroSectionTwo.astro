@@ -1,0 +1,181 @@
+---
+import { Image } from 'astro:assets';
+import { image } from '../../lib/images';
+import type { ImageMetadata } from 'astro';
+
+interface MosaicImages {
+  topLeft:     ImageMetadata;
+  topRight:    ImageMetadata;
+  bottomLeft:  ImageMetadata;
+  bottomRight: ImageMetadata;
+  overlay:     ImageMetadata;
+}
+
+interface Cta {
+  label: string;
+  href:  string;
+}
+
+interface Props {
+  /** Raw HTML allowed — use a <span> for the highlighted word */
+  headingHtml:  string;
+  description:  string;
+  primaryCta:   Cta;
+  secondaryCta: Cta;
+  mosaicImages: MosaicImages;
+}
+
+const { headingHtml, description, primaryCta, secondaryCta, mosaicImages } = Astro.props;
+
+const arrowRight   = image('arrow-right.svg');
+const primaryArrow = image('primary-arrow-right.svg');
+---
+
+<section class="relative overflow-hidden bg-surface-muted
+                pt-[155px] pb-[50px]
+                max-[991px]:pt-[140px]
+                max-[767px]:pt-[120px]">
+
+  <!-- 12 vertical line decorations -->
+  <div class="pointer-events-none absolute inset-0 flex justify-between" aria-hidden="true">
+    {Array.from({ length: 12 }).map(() => (
+      <div class="h-full w-px bg-[#4d576114]"></div>
+    ))}
+  </div>
+
+  <!-- Gradient blur shapes -->
+  <div class="pointer-events-none absolute bottom-0 left-0 right-0 mx-auto h-full w-full max-w-[1170px]" aria-hidden="true">
+    <div class="absolute top-[62px] -right-[40px] h-[357px] w-[357px] rounded-full bg-[#ff76591a] blur-[86px]
+                max-[767px]:top-[40px] max-[767px]:right-[20px] max-[767px]:h-[260px] max-[767px]:w-[260px]
+                max-[479px]:h-[220px] max-[479px]:w-[220px]"></div>
+    <div class="absolute -bottom-[90px] -right-[20px] h-[345px] w-[345px] rounded-full bg-[#01735866] blur-[85px] opacity-[0.13]
+                max-[767px]:-bottom-[100px] max-[767px]:right-[40px] max-[767px]:h-[240px] max-[767px]:w-[240px]
+                max-[479px]:-bottom-[30px] max-[479px]:h-[200px] max-[479px]:w-[200px]"></div>
+  </div>
+
+  <div class="container-main">
+    <div class="relative z-2 flex items-center
+                gap-[110px]
+                min-[1440px]:gap-[130px]
+                max-[1279px]:gap-[70px]
+                max-[991px]:flex-col max-[991px]:gap-[60px]
+                max-[767px]:gap-[40px]">
+
+      <!-- Left: text content -->
+      <div class="max-w-[500px]
+                  min-[1440px]:max-w-[560px]
+                  max-[1279px]:max-w-[450px]
+                  max-[991px]:max-w-[650px]">
+        <h1
+          data-reveal
+          set:html={headingHtml}
+          class="font-bold leading-[1.2] text-secondary opacity-0 translate-y-[60px] transition duration-700
+                 text-[70px]
+                 min-[1440px]:text-[70px]
+                 max-[1279px]:text-[56px]
+                 max-[991px]:text-[44px]
+                 max-[767px]:text-[36px]
+                 max-[479px]:text-[32px]"
+        />
+        <p
+          data-reveal
+          class="leading-relaxed text-paragraph opacity-0 translate-y-[60px] transition delay-75 duration-700
+                 mt-6 text-[18px]
+                 max-[991px]:mt-4 max-[991px]:text-base"
+        >
+          {description}
+        </p>
+
+        <!-- CTA buttons -->
+        <div
+          data-reveal
+          class="flex gap-6 opacity-0 translate-y-[60px] transition delay-150 duration-700
+                 mt-[50px]
+                 max-[991px]:mt-[30px]
+                 max-[479px]:flex-col max-[479px]:items-start"
+        >
+          <a
+            href={primaryCta.href}
+            class="group inline-flex h-[55px] min-w-[180px] items-center justify-center gap-2
+                   overflow-hidden rounded-full border border-primary px-6 text-[18px] font-medium
+                   text-primary no-underline transition-colors duration-300 hover:bg-primary/5"
+          >
+            <span class="translate-x-3 transition-transform duration-300 group-hover:translate-x-0">
+              {primaryCta.label}
+            </span>
+            <img
+              src={primaryArrow.src}
+              alt=""
+              aria-hidden="true"
+              class="-translate-x-6 h-4 w-4 opacity-0 transition-[transform,opacity] duration-300
+                     group-hover:translate-x-0 group-hover:opacity-100"
+            />
+          </a>
+
+          <a
+            href={secondaryCta.href}
+            class="group inline-flex h-[55px] min-w-[180px] items-center justify-center gap-2
+                   overflow-hidden rounded-full bg-primary px-6 text-[18px] font-medium
+                   text-white no-underline transition-shadow duration-300
+                   hover:shadow-[0_4px_16px_#ff765999]"
+          >
+            <span class="translate-x-3 transition-transform duration-300 group-hover:translate-x-0">
+              {secondaryCta.label}
+            </span>
+            <img
+              src={arrowRight.src}
+              alt=""
+              aria-hidden="true"
+              class="-translate-x-6 h-4 w-4 opacity-0 transition-[transform,opacity] duration-300
+                     group-hover:translate-x-0 group-hover:opacity-100"
+            />
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: dashboard image mosaic -->
+      <div
+        data-reveal
+        class="relative flex flex-col items-center
+               w-[600px] gap-[15px]
+               opacity-0 scale-[0.95] transition delay-200 duration-700
+               max-[1279px]:w-auto max-[1279px]:flex-1 max-[1279px]:min-w-0
+               max-[991px]:w-full max-[991px]:flex-none max-[991px]:items-end
+               max-[479px]:gap-[10px]"
+      >
+        <!-- Upper row -->
+        <div class="flex items-end justify-between gap-[15px]
+                    max-[1279px]:grid max-[1279px]:grid-cols-[1fr_0.95fr]
+                    max-[767px]:w-4/5
+                    max-[479px]:gap-[10px]">
+          <Image src={mosaicImages.topLeft}  alt="Hero dashboard card one" class="h-auto max-w-full rounded-2xl animate-hero-card-1 max-[1279px]:w-full" loading="eager" />
+          <Image src={mosaicImages.topRight} alt="Hero dashboard card two" class="h-auto max-w-full rounded-[8px] animate-hero-card-2 max-[1279px]:w-full" loading="eager" />
+        </div>
+
+        <!-- Lower row -->
+        <div class="flex justify-between gap-[15px]
+                    max-[1279px]:grid max-[1279px]:grid-cols-[0.7fr_1fr]
+                    max-[767px]:w-4/5
+                    max-[479px]:gap-[10px]">
+          <Image src={mosaicImages.bottomLeft}  alt="Hero dashboard card three" class="h-auto max-w-full rounded-2xl animate-hero-card-3 max-[1279px]:w-full" loading="eager" />
+          <Image src={mosaicImages.bottomRight} alt="Hero dashboard card four"  class="h-auto max-w-full rounded-2xl animate-hero-card-4 max-[1279px]:w-full" loading="eager" />
+        </div>
+
+        <!-- Absolute overlay card -->
+        <Image
+          src={mosaicImages.overlay}
+          alt="Hero dashboard highlight"
+          class="absolute top-[114px] rounded-2xl shadow-[0_8px_64px_#1f397d14] animate-hero-card-5
+                 w-auto -left-[80px]
+                 min-[1440px]:-left-[100px]
+                 max-[1279px]:-left-[60px]
+                 max-[991px]:left-0
+                 max-[767px]:w-[35%] max-[767px]:top-[60px]
+                 max-[479px]:w-[30%]"
+          loading="eager"
+        />
+      </div>
+
+    </div>
+  </div>
+</section>

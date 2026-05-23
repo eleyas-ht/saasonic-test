@@ -108,9 +108,9 @@ export type PageSection =
   | { type: 'our-mission'; heading: string; paragraph: string; cta?: { label: string; href: string } }
   | { type: 'request-demo'; subtitle?: string; heading: string; paragraph: string; benefits?: string[]; fields: { label: string; name: string; type?: string; placeholder: string }[]; submitLabel: string }
   | { type: 'split'; image: ImageMetadata; imageAlt: string; title: string; content: string[]; reverse?: boolean; dark?: boolean; bullets?: string[]; stats?: { label: string; value: string }[] }
-  | { type: 'feature-split'; eyebrow: string; heading: string; subheading: string; description: string; bullets: string[]; image: ImageMetadata; imageAlt: string; reverse?: boolean; cta?: LinkItem }
+  | { type: 'feature-split'; eyebrow: string; heading: string; subheading: string; description: string; bullets: string[]; image: ImageMetadata; imageAlt: string; reverse?: boolean; cta?: LinkItem; pt?: number; pb?: number }
   | { type: 'feature-grid'; intro: SectionIntro; items: CardItem[]; columns?: 2 | 3; layout?: 'default' | 'home-one' | 'home-two'; viewAllHref?: string }
-  | { type: 'service-grid'; intro: SectionIntro; items: CardItem[]; viewAllHref?: string }
+  | { type: 'service-grid'; intro: SectionIntro; items: CardItem[]; viewAllHref?: string; pt?: number; pb?: number }
   | { type: 'integration-grid'; intro: SectionIntro; items: CardItem[] }
   | { type: 'steps'; intro: SectionIntro; image?: ImageMetadata; imageAlt?: string; accents?: { image: ImageMetadata; alt: string; className: string }[]; items: CardItem[]; bullets?: string[]; cta?: LinkItem }
   | { type: 'logo-strip'; logos: ImageMetadata[] }

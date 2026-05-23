@@ -45,7 +45,7 @@ const arrowOutline   = getImage('primary-arrow-right.svg');
     Matches: .breadcrumb-section on detail post pages
     Adds: .breadcrumb-subtitle (category) + .blog-date
     ═══════════════════════════════════════════════════ */}
-<section class="relative flex flex-col justify-center overflow-hidden min-h-[536px]">
+<section class="relative flex flex-col justify-center overflow-hidden min-h-[536px] max-[767px]:min-h-[400px]">
 
   <!-- 10 vertical line shapes -->
   <div class="pointer-events-none absolute inset-0 flex max-w-[1610px] w-full justify-between mx-auto">
@@ -61,7 +61,7 @@ const arrowOutline   = getImage('primary-arrow-right.svg');
       <!-- Breadcrumb nav -->
       <div
         data-reveal
-        class="opacity-0 translate-y-6 scale-[0.98] transition duration-700"
+        class="opacity-0 translate-y-6 scale-[0.98] transition duration-700 mb-[25px]"
       >
         <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-[14px] font-medium text-paragraph">
           <a href="/" class="hover:text-primary transition-colors duration-200">Home</a>
@@ -72,21 +72,8 @@ const arrowOutline   = getImage('primary-arrow-right.svg');
         </nav>
       </div>
 
-      <!-- Category eyebrow -->
-      <div
-        data-reveal
-        class="opacity-0 translate-y-6 scale-[0.98] transition duration-700"
-      >
-        <span
-          class="inline-block text-[13px] font-bold uppercase tracking-[1.6px] leading-[1.2]"
-          style={`color: ${categoryColor};`}
-        >
-          {category}
-        </span>
-      </div>
-
       <!-- Title -->
-      <div class="max-w-[860px]">
+      <div class="max-w-auto">
         <h1
           data-reveal
           class="text-balance text-[64px] max-[1279px]:text-[56px] max-[991px]:text-[44px] max-[767px]:text-[36px] max-[479px]:text-[30px] font-bold leading-[1.15] tracking-[-0.64px] text-secondary transition duration-700 delay-75 translate-y-6 opacity-0 scale-[0.98]"
@@ -152,22 +139,24 @@ const arrowOutline   = getImage('primary-arrow-right.svg');
         data-reveal
         class="mt-[40px] max-[991px]:mt-[30px] mb-[24px] opacity-0 translate-y-[60px] transition duration-700 delay-100"
       >
-        {body.map(({ heading, paragraphs }) => (
-          <div>
-            {heading && (
-              <h3
-                class="text-[32px] max-[991px]:text-[26px] max-[767px]:text-[22px] font-semibold leading-[1.3] tracking-[-0.32px] text-secondary mb-[24px] max-[767px]:mb-[16px] mt-[40px] max-[991px]:mt-[30px] first:mt-0"
-              >
-                {heading}
-              </h3>
-            )}
-            {paragraphs.map(p => (
-              <p class="text-paragraph leading-[1.75] text-[17px] mb-[16px] last:mb-0">
-                {p}
-              </p>
-            ))}
-          </div>
-        ))}
+        <div class="flex flex-col gap-[40px] max-[991px]:gap-[30px]">
+          {body.map(({ heading, paragraphs }) => (
+            <div>
+              {heading && (
+                <h3
+                  class="text-[32px] max-[991px]:text-[26px] max-[767px]:text-[22px] font-semibold leading-[1.3] tracking-[-0.32px] text-secondary mb-[24px] max-[767px]:mb-[16px]"
+                >
+                  {heading}
+                </h3>
+              )}
+              {paragraphs.map(p => (
+                <p class="text-paragraph leading-[1.75] text-[17px] mb-[16px] last:mb-0">
+                  {p}
+                </p>
+              ))}
+            </div>
+          ))}
+        </div>
       </div>
 
       {/* Conclusion block — .blog-conclusion-block: bg-secondary rounded-16 p-60px */}
@@ -227,23 +216,20 @@ const arrowOutline   = getImage('primary-arrow-right.svg');
   >
     <div class="container-main">
 
-      {/* Section heading row: title left, arrows right */}
-      <div data-slider class="relative">
+      {/* Desktop blog carousel — hidden on mobile */}
+      <div data-blog-carousel class="max-[767px]:hidden">
 
-        <div class="flex items-start justify-between gap-6 max-[767px]:flex-col max-[767px]:items-center max-[767px]:text-center">
-          <h2
-            class="text-[44px] max-[1279px]:text-[36px] max-[767px]:text-[30px] font-bold leading-[1.3] tracking-[-0.44px] text-secondary m-0"
-          >
+        {/* Heading row */}
+        <div class="flex items-center justify-between gap-6 mb-[60px] max-[991px]:mb-[40px]">
+          <h2 class="text-[44px] max-[1279px]:text-[36px] font-bold leading-[1.3] tracking-[-0.44px] text-secondary m-0">
             More blog posts
           </h2>
-
-          {/* Prev / Next arrows */}
-          <div class="flex items-center gap-4 shrink-0 max-[767px]:absolute max-[767px]:top-0 max-[767px]:right-0">
+          <div class="flex items-center gap-4 shrink-0">
             <button
-              data-prev
+              data-carousel-prev
               type="button"
               aria-label="Previous post"
-              class="inline-flex size-12 max-[479px]:size-10 items-center justify-center rounded-full border border-primary text-primary transition-colors duration-300 hover:bg-primary hover:text-white"
+              class="inline-flex size-12 items-center justify-center rounded-full border border-primary text-primary transition-colors duration-300 hover:bg-primary hover:text-white disabled:opacity-40 disabled:pointer-events-none"
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="17" viewBox="0 0 16 17" fill="none">
                 <path d="M6.38 3.97 2.33 8.02l4.05 4.04" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
@@ -251,10 +237,10 @@ const arrowOutline   = getImage('primary-arrow-right.svg');
               </svg>
             </button>
             <button
-              data-next
+              data-carousel-next
               type="button"
               aria-label="Next post"
-              class="inline-flex size-12 max-[479px]:size-10 items-center justify-center rounded-full border border-primary text-primary transition-colors duration-300 hover:bg-primary hover:text-white"
+              class="inline-flex size-12 items-center justify-center rounded-full border border-primary text-primary transition-colors duration-300 hover:bg-primary hover:text-white disabled:opacity-40 disabled:pointer-events-none"
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="17" viewBox="0 0 16 17" fill="none">
                 <path d="M9.62 3.97l4.05 4.05-4.05 4.04" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
@@ -264,93 +250,238 @@ const arrowOutline   = getImage('primary-arrow-right.svg');
           </div>
         </div>
 
-        {/* Slides — each shows 3 cards on desktop, 1 on mobile */}
-        {Array.from({ length: Math.ceil(relatedPosts.length / 3) }).map((_, groupIdx) => {
-          const group = relatedPosts.slice(groupIdx * 3, groupIdx * 3 + 3);
-          return (
-            <div data-slide class="mt-[60px] max-[991px]:mt-[40px] max-[767px]:mt-[30px]">
-              <div class="grid grid-cols-3 gap-[30px] max-[991px]:grid-cols-2 max-[991px]:gap-5 max-[767px]:grid-cols-1 max-[767px]:justify-items-center">
-                {group.map((post, i) => {
-                  /* Category badge color — matches Webflow inline color per category */
-                  const cat = post.eyebrow ?? '';
-                  const badgeColor =
-                    cat === 'Management' ? '#fbc43c' :
-                    cat === 'Business'   ? '#029c78' :
-                    '#ff7659'; /* Analytics / default = primary */
-                  return (
-                    <article
-                      data-reveal
-                      class="group flex flex-col gap-6 rounded-[16px] border border-[#e5e7eb] bg-white
-                             p-[32px] max-[1279px]:p-6 max-[767px]:p-5 max-[479px]:p-4
-                             transition-shadow duration-300 hover:shadow-[0_16px_40px_rgba(24,34,58,0.1)]
-                             opacity-0 translate-y-[60px]
-                             max-[767px]:max-w-[570px] max-[767px]:w-full"
-                      style={`transition-delay: ${i * 100}ms`}
-                    >
-                      {/* Image */}
-                      {post.image && (
-                        <a href={post.href ?? '#'} class="block overflow-hidden rounded-[8px]">
-                          <Image
-                            src={post.image}
-                            alt={post.alt ?? post.title}
-                            class="w-full aspect-[16/9] object-cover transition duration-500 group-hover:scale-[1.03]"
-                            loading="lazy"
-                          />
-                        </a>
-                      )}
-
-                      {/* Card content */}
-                      <div class="flex flex-col gap-6 flex-1">
-                        {/* Meta: category badge + date */}
-                        <div class="flex items-center justify-between gap-4 flex-wrap">
-                          {post.eyebrow && (
-                            <span
-                              class="inline-flex text-white uppercase tracking-[1.4px] font-bold text-[13px] leading-[1.2] rounded-[4px] px-4 py-2"
-                              style={`background-color: ${badgeColor};`}
-                            >
-                              {post.eyebrow}
-                            </span>
-                          )}
-                          {post.date && (
-                            <span class="text-paragraph text-[15px] tracking-[-0.16px]">{post.date}</span>
-                          )}
-                        </div>
-
-                        {/* Title */}
-                        <a href={post.href ?? '#'} class="no-underline group/n">
-                          <h3 class="m-0 text-[22px] max-[1279px]:text-[20px] font-semibold leading-[1.3] text-secondary transition-colors duration-300 group-hover/n:text-primary">
-                            {post.title}
-                          </h3>
-                        </a>
-
-                        {/* Description */}
-                        <p class="m-0 text-paragraph leading-relaxed flex-1">{post.description}</p>
-                      </div>
-
-                      {/* View details link */}
-                      <a
-                        href={post.href ?? '#'}
-                        class="group/l inline-flex items-center gap-2 text-primary font-medium text-[18px] leading-[1.4] no-underline transition-colors duration-300 hover:text-secondary"
-                      >
-                        <span class="translate-x-3 transition-transform duration-300 group-hover/l:translate-x-0">
-                          View details
-                        </span>
-                        <img
-                          src={arrowOutline.src}
-                          alt=""
-                          aria-hidden="true"
-                          class="-translate-x-6 h-4 w-4 opacity-0 transition-[transform,opacity] duration-300 group-hover/l:translate-x-0 group-hover/l:opacity-100"
+        {/* Track viewport */}
+        <div class="overflow-hidden">
+          <div data-carousel-track class="flex gap-[30px] max-[991px]:gap-5" style="transition: transform 0.5s ease; will-change: transform;">
+            {relatedPosts.map((post) => {
+              const cat = post.eyebrow ?? '';
+              const badgeColor =
+                cat === 'Management' ? '#fbc43c' :
+                cat === 'Business'   ? '#029c78' :
+                '#ff7659';
+              return (
+                <div data-carousel-card class="flex-shrink-0">
+                  <article class="group flex flex-col gap-6 h-full rounded-[16px] border border-border-soft bg-white p-[32px] max-[1279px]:p-6 transition-shadow duration-300 hover:shadow-[0_16px_40px_rgba(24,34,58,0.1)]">
+                    {post.image && (
+                      <a href={post.href ?? '#'} class="block overflow-hidden rounded-[8px]">
+                        <Image
+                          src={post.image}
+                          alt={post.alt ?? post.title}
+                          class="w-full aspect-video object-cover transition duration-500 group-hover:scale-[1.03]"
+                          loading="lazy"
                         />
                       </a>
-                    </article>
-                  );
-                })}
-              </div>
-            </div>
-          );
-        })}
+                    )}
+                    <div class="flex flex-col gap-6 flex-1">
+                      <div class="flex items-center justify-between gap-4 flex-wrap">
+                        {post.eyebrow && (
+                          <span
+                            class="inline-flex text-white uppercase tracking-[1.4px] font-bold text-[13px] leading-[1.2] rounded-[4px] px-4 py-2"
+                            style={`background-color: ${badgeColor};`}
+                          >
+                            {post.eyebrow}
+                          </span>
+                        )}
+                        {post.date && (
+                          <span class="text-paragraph text-[15px] tracking-[-0.16px]">{post.date}</span>
+                        )}
+                      </div>
+                      <a href={post.href ?? '#'} class="no-underline group/n">
+                        <h3 class="m-0 text-[22px] max-[1279px]:text-[20px] font-semibold leading-[1.3] text-secondary transition-colors duration-300 group-hover/n:text-primary">
+                          {post.title}
+                        </h3>
+                      </a>
+                      <p class="m-0 text-paragraph leading-relaxed flex-1">{post.description}</p>
+                    </div>
+                    <a
+                      href={post.href ?? '#'}
+                      class="group/l inline-flex items-center gap-2 text-primary font-medium text-[18px] leading-[1.4] no-underline transition-colors duration-300 hover:text-secondary"
+                    >
+                      <span class="translate-x-3 transition-transform duration-300 group-hover/l:translate-x-0">View details</span>
+                      <img
+                        src={arrowOutline.src}
+                        alt=""
+                        aria-hidden="true"
+                        class="-translate-x-6 h-4 w-4 opacity-0 transition-[transform,opacity] duration-300 group-hover/l:translate-x-0 group-hover/l:opacity-100"
+                      />
+                    </a>
+                  </article>
+                </div>
+              );
+            })}
+          </div>
+        </div>
 
-      </div>{/* end data-slider */}
+      </div>{/* end data-blog-carousel */}
+
+      {/* ── Mobile-only slider (hidden on ≥768px) ── */}
+      <div class="hidden max-[767px]:block">
+        <h2 class="text-[30px] font-bold leading-[1.3] tracking-[-0.3px] text-secondary text-center mb-[30px]">
+          More blog posts
+        </h2>
+
+        <div data-mobile-slider class="relative overflow-hidden">
+          {relatedPosts.map((post, i) => {
+            const cat = post.eyebrow ?? '';
+            const badgeColor =
+              cat === 'Management' ? '#fbc43c' :
+              cat === 'Business'   ? '#029c78' :
+              '#ff7659';
+            return (
+              <div
+                data-mobile-slide
+                class={`transition-all duration-500 ease-in-out ${i === 0 ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-full absolute top-0 left-0 w-full pointer-events-none'}`}
+              >
+                <article class="flex flex-col gap-6 rounded-[16px] border border-[#e5e7eb] bg-white p-5 max-[479px]:p-4">
+                  {post.image && (
+                    <a href={post.href ?? '#'} class="block overflow-hidden rounded-[8px]">
+                      <Image
+                        src={post.image}
+                        alt={post.alt ?? post.title}
+                        class="w-full aspect-[16/9] object-cover"
+                        loading="lazy"
+                      />
+                    </a>
+                  )}
+                  <div class="flex flex-col gap-4 flex-1">
+                    <div class="flex items-center justify-between gap-4 flex-wrap">
+                      {post.eyebrow && (
+                        <span
+                          class="inline-flex text-white uppercase tracking-[1.4px] font-bold text-[13px] leading-[1.2] rounded-[4px] px-4 py-2"
+                          style={`background-color: ${badgeColor};`}
+                        >
+                          {post.eyebrow}
+                        </span>
+                      )}
+                      {post.date && (
+                        <span class="text-paragraph text-[15px] tracking-[-0.16px]">{post.date}</span>
+                      )}
+                    </div>
+                    <a href={post.href ?? '#'} class="no-underline">
+                      <h3 class="m-0 text-[20px] font-semibold leading-[1.3] text-secondary">{post.title}</h3>
+                    </a>
+                    <p class="m-0 text-paragraph leading-relaxed flex-1">{post.description}</p>
+                  </div>
+                  <a
+                    href={post.href ?? '#'}
+                    class="inline-flex items-center gap-2 text-primary font-medium text-[16px] leading-[1.4] no-underline"
+                  >
+                    View details
+                  </a>
+                </article>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Mobile prev/next — centered below card */}
+        <div class="flex items-center justify-center gap-4 mt-[30px]">
+          <button
+            data-mobile-prev
+            type="button"
+            aria-label="Previous post"
+            class="inline-flex size-12 max-[479px]:size-10 items-center justify-center rounded-full border border-primary text-primary transition-colors duration-300 hover:bg-primary hover:text-white"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="17" viewBox="0 0 16 17" fill="none">
+              <path d="M6.38 3.97 2.33 8.02l4.05 4.04" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M13.67 8.02H2.45" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button
+            data-mobile-next
+            type="button"
+            aria-label="Next post"
+            class="inline-flex size-12 max-[479px]:size-10 items-center justify-center rounded-full border border-primary text-primary transition-colors duration-300 hover:bg-primary hover:text-white"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="17" viewBox="0 0 16 17" fill="none">
+              <path d="M9.62 3.97l4.05 4.05-4.05 4.04" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M2.33 8.02h11.22" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
     </div>
   </section>
 )}
+
+<script>
+  // ── Desktop blog carousel (3 visible, 1 at a time) ──────────────
+  document.querySelectorAll<HTMLElement>('[data-blog-carousel]').forEach(carousel => {
+    const track    = carousel.querySelector<HTMLElement>('[data-carousel-track]')!;
+    const viewport = track.parentElement!;
+    const prevBtn  = carousel.querySelector<HTMLButtonElement>('[data-carousel-prev]')!;
+    const nextBtn  = carousel.querySelector<HTMLButtonElement>('[data-carousel-next]')!;
+    const cards    = [...carousel.querySelectorAll<HTMLElement>('[data-carousel-card]')];
+    let index      = 0;
+
+    const cols = () => window.innerWidth <= 991 ? 2 : 3;
+    const gap  = () => window.innerWidth <= 991 ? 20 : 30;
+
+    const setWidths = () => {
+      const cardW = (viewport.offsetWidth - (cols() - 1) * gap()) / cols();
+      cards.forEach(card => { card.style.width = cardW + 'px'; card.style.minWidth = cardW + 'px'; });
+    };
+
+    const maxIndex = () => Math.max(0, cards.length - cols());
+
+    const cardStep = () => (cards[0]?.offsetWidth ?? 0) + gap();
+
+    const update = () => {
+      track.style.transform = `translateX(-${index * cardStep()}px)`;
+      prevBtn.disabled = index === 0;
+      nextBtn.disabled = index >= maxIndex();
+    };
+
+    prevBtn.addEventListener('click', () => { if (index > 0)           { index--; update(); } });
+    nextBtn.addEventListener('click', () => { if (index < maxIndex())  { index++; update(); } });
+
+    setWidths();
+    update();
+
+    window.addEventListener('resize', () => { setWidths(); index = 0; update(); });
+  });
+
+  // ── Mobile slider (1 card at a time, fade + slide) ──────────────
+  document.querySelectorAll<HTMLElement>('[data-mobile-slider]').forEach(slider => {
+    const slides   = [...slider.querySelectorAll<HTMLElement>('[data-mobile-slide]')];
+    const wrap     = slider.parentElement!;
+    const prevBtn  = wrap.querySelector<HTMLButtonElement>('[data-mobile-prev]')!;
+    const nextBtn  = wrap.querySelector<HTMLButtonElement>('[data-mobile-next]')!;
+    let current    = 0;
+
+    const goTo = (next: number, direction: 'right' | 'left') => {
+      const leaving  = slides[current];
+      const entering = slides[next];
+      const inX  = direction === 'right' ? '100%' : '-100%';
+      const outX = direction === 'right' ? '-100%' : '100%';
+
+      entering.style.transition = 'none';
+      entering.style.transform  = `translateX(${inX})`;
+      entering.style.opacity    = '0';
+      entering.style.position   = 'absolute';
+      entering.style.top = '0'; entering.style.left = '0'; entering.style.width = '100%';
+
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        entering.style.transition = 'opacity 0.45s ease, transform 0.45s ease';
+        leaving.style.transition  = 'opacity 0.45s ease, transform 0.45s ease';
+        leaving.style.transform   = `translateX(${outX})`;
+        leaving.style.opacity     = '0';
+        entering.style.transform  = 'translateX(0)';
+        entering.style.opacity    = '1';
+
+        setTimeout(() => {
+          leaving.style.position = 'absolute';
+          leaving.style.pointerEvents = 'none';
+          entering.style.position = 'relative';
+          entering.style.top = ''; entering.style.left = ''; entering.style.width = '';
+          entering.style.pointerEvents = 'auto';
+          current = next;
+        }, 460);
+      }));
+    };
+
+    prevBtn.addEventListener('click', () => { if (current > 0)               goTo(current - 1, 'left');  });
+    nextBtn.addEventListener('click', () => { if (current < slides.length - 1) goTo(current + 1, 'right'); });
+  });
+</script>

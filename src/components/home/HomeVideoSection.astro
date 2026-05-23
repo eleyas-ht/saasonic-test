@@ -1,0 +1,15 @@
+---
+import VideoPopupSection from '../sections/VideoPopupSection.astro';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  title: string;
+  image: ImageMetadata;
+  imageAlt: string;
+  videoUrl?: string;
+}
+
+const { title, image, imageAlt, videoUrl } = Astro.props;
+---
+
+<VideoPopupSection title={title} image={image} imageAlt={imageAlt} videoUrl={videoUrl} />

@@ -13,11 +13,9 @@ const imgOne    = image('about-image-one.jpg');
 const imgTwo    = image('about-image-two.jpg');
 const imgThree  = image('about-image-three.jpg');
 const imgFour   = image('about-image-four.jpg');
-const shapeOne  = image('breadcrumb-shape-one.svg');
-const dottedShape = image('dotted-shape.svg');
 ---
 
-<section class="relative overflow-hidden pt-[96px]">
+<section class="relative overflow-hidden pt-[96px] max-[767px]:pt-[50px]">
 
   <!-- 10 vertical line shapes -->
   <div class="pointer-events-none absolute inset-0 flex max-w-[1610px] w-full justify-between mx-auto">
@@ -47,8 +45,7 @@ const dottedShape = image('dotted-shape.svg');
       <!-- 4-column image grid — columns: .7fr 1fr .75fr .85fr -->
       <div
         data-reveal
-        class="mt-[60px] grid items-start gap-4 transition delay-150 duration-700 translate-y-[60px] opacity-0 scale-[0.98]"
-        style="grid-template-columns: 0.7fr 1fr 0.75fr 0.85fr;"
+        class="about-img-grid mt-[60px] grid items-start gap-4 transition delay-150 duration-700 translate-y-[60px] opacity-0 scale-[0.98]"
       >
         <Image src={imgOne}   alt="About image 1" class="w-full rounded-2xl mb-[30px]" loading="lazy" />
         <Image src={imgTwo}   alt="About image 2" class="w-full rounded-2xl" loading="lazy" />
@@ -61,8 +58,6 @@ const dottedShape = image('dotted-shape.svg');
   <!-- Decorative shape container -->
   <div class="pointer-events-none absolute inset-0 overflow-hidden">
     <div class="relative h-full max-w-[960px] mx-auto">
-      <Image src={shapeOne} alt="" class="absolute bottom-[62px] left-0" loading="lazy" />
-      <Image src={dottedShape} alt="" class="absolute top-[145px] left-[168px]" loading="lazy" />
       <!-- Red blurry circle (top-right) -->
       <div class="absolute top-[72px] -right-[127px] h-[357px] w-[357px] rounded-full bg-[#ff76591a] blur-[86px]" />
       <!-- Green blurry circle -->
@@ -71,3 +66,14 @@ const dottedShape = image('dotted-shape.svg');
   </div>
 
 </section>
+
+<style>
+  .about-img-grid {
+    grid-template-columns: 0.7fr 1fr 0.75fr 0.85fr;
+  }
+  @media (max-width: 479px) {
+    .about-img-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>

@@ -10,9 +10,11 @@ interface Props {
   dark?: boolean;
   /** Optional override for the context label */
   label?: string;
+  /** Optional background color override for the light variant */
+  bg?: string;
 }
 
-const { logos, dark = false, label = 'Trusted by teams at' } = Astro.props;
+const { logos, dark = false, label = 'Trusted by teams at', bg } = Astro.props;
 ---
 
 {dark ? (
@@ -62,7 +64,7 @@ const { logos, dark = false, label = 'Trusted by teams at' } = Astro.props;
   </section>
 
 ) : (
-  <section class="py-8 min-[768px]:py-10 min-[992px]:py-12">
+  <section class="py-8 min-[768px]:py-10 min-[992px]:py-12" style={bg ? `background-color: ${bg};` : undefined}>
     <div class="container-main">
 
 <!-- Marquee with edge fade -->

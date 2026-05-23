@@ -88,11 +88,11 @@ const { sections } = Astro.props;
   }
 
   if (section.type === 'feature-split') {
-    return <FeatureSplitSection eyebrow={section.eyebrow} heading={section.heading} subheading={section.subheading} description={section.description} bullets={section.bullets} image={section.image} imageAlt={section.imageAlt} reverse={section.reverse} cta={section.cta} />;
+    return <FeatureSplitSection eyebrow={section.eyebrow} heading={section.heading} subheading={section.subheading} description={section.description} bullets={section.bullets} image={section.image} imageAlt={section.imageAlt} reverse={section.reverse} cta={section.cta} pt={section.pt} pb={section.pb} />;
   }
 
   if (section.type === 'feature-grid') return <CardGrid intro={section.intro} items={section.items} variant="feature" columns={section.columns} layout={section.layout} viewAllHref={section.viewAllHref} />;
-  if (section.type === 'service-grid') return <CardGrid intro={section.intro} items={section.items} variant="service" viewAllHref={section.viewAllHref} />;
+  if (section.type === 'service-grid') return <CardGrid intro={section.intro} items={section.items} variant="service" viewAllHref={section.viewAllHref} pt={section.pt} pb={section.pb} />;
   if (section.type === 'integration-grid') return <CardGrid intro={section.intro} items={section.items} variant="integration" />;
   if (section.type === 'team') return <CardGrid intro={section.intro} items={section.items} variant="team" />;
   if (section.type === 'blog') return <BlogSection intro={section.intro} featured={section.featured} items={section.items} />;

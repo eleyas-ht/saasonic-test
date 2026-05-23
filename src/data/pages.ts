@@ -280,6 +280,8 @@ export const pages: PageData[] = [
     sections: [
       {
         type: 'breadcrumb',
+        pt: 100,
+        pb: 50,
         hero: {
           eyebrow: 'Features',
           title: 'Powerful <span class="bg-[#029c78] text-white rounded-2xl px-3 inline-block">features</span> to boost your business',
@@ -288,6 +290,7 @@ export const pages: PageData[] = [
       },
       {
         type: 'feature-split',
+        pt: 50, pb: 50,
         eyebrow: 'Realtime Analytics',
         heading: 'Streamline your business process with our intuitive',
         subheading: 'Key benefits of using our analysis app',
@@ -299,6 +302,7 @@ export const pages: PageData[] = [
       },
       {
         type: 'feature-split',
+        pt: 50, pb: 50,
         eyebrow: 'All-Time Contact',
         heading: 'Enhance your customer experience with us',
         subheading: 'Full safety & identity verification',
@@ -315,6 +319,7 @@ export const pages: PageData[] = [
       },
       {
         type: 'feature-split',
+        pt: 50, pb: 50,
         eyebrow: 'Automated Reports',
         heading: 'Manage your financial reports with us',
         subheading: "It's generates reports automatically without the need for manual intervention.",
@@ -330,6 +335,7 @@ export const pages: PageData[] = [
       },
       {
         type: 'service-grid',
+        pt: 50, pb: 100,
         intro: {
           eyebrow: 'Supporting services',
           title: 'Our services to help your<br> business succeed',

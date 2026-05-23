@@ -13,13 +13,15 @@ interface Props {
   imageAlt: string;
   reverse?: boolean;
   cta?: LinkItem;
+  pt?: number;
+  pb?: number;
 }
 
-const { eyebrow, heading, subheading, description, bullets, image, imageAlt, reverse = false, cta } = Astro.props;
+const { eyebrow, heading, subheading, description, bullets, image, imageAlt, reverse = false, cta, pt = 100, pb = 100 } = Astro.props;
 const listIcon = getImg('list-icon.svg');
 ---
 
-<section class="py-[100px]">
+<section style={`padding-top: ${pt}px; padding-bottom: ${pb}px;`}>
   <div class="container-main">
 
     <!-- Centered header block (matches .feature-archive-header-block) -->
@@ -34,10 +36,10 @@ const listIcon = getImg('list-icon.svg');
     <!-- Two-column content + image grid (matches .feature-archive-grid-layout-one / -two) -->
     <div
       class:list={[
-        'grid items-center gap-10 lg:gap-x-[60px] lg:gap-y-[40px]',
+        'grid items-center gap-10 min-[992px]:gap-x-[60px] min-[992px]:gap-y-[40px]',
         reverse
-          ? 'lg:grid-cols-[1fr_1.1fr] lg:[&>*:first-child]:order-2'
-          : 'lg:grid-cols-[1.1fr_1fr]',
+          ? 'min-[992px]:grid-cols-[1fr_1.1fr] min-[992px]:[&>*:first-child]:order-2'
+          : 'min-[992px]:grid-cols-[1.1fr_1fr]',
       ]}
     >
 

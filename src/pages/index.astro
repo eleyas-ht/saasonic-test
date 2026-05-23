@@ -1,6 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageSections from '../components/page/PageSections.astro';
+import HomeHero from '../components/home/HomeHero.astro';
+import HomeLogoStrip from '../components/home/HomeLogoStrip.astro';
+import HomeFeaturesSection from '../components/home/HomeFeaturesSection.astro';
+import HomeServicesSection from '../components/home/HomeServicesSection.astro';
+import HomeStepsSection from '../components/home/HomeStepsSection.astro';
+import HomeVideoSection from '../components/home/HomeVideoSection.astro';
+import HomePricingSection from '../components/home/HomePricingSection.astro';
+import HomeTestimonialsSection from '../components/home/HomeTestimonialsSection.astro';
+import HomeCtaSection from '../components/home/HomeCtaSection.astro';
 import {
   footerAbout,
   footerServices,
@@ -8,27 +16,30 @@ import {
   nav,
   socials
 } from '../data/site';
-import { pages } from '../data/pages';
+import { homeOneData } from '../data/homeOneData';
 
-const homePage = pages.find((page) => page.slug === 'home/home-one');
-
-if (!homePage) {
-  throw new Error('Home One page data is missing.');
-}
-
+const { hero, logoStrip, features, services, steps, video, pricing, testimonials, cta } = homeOneData;
 ---
 
 <BaseLayout
-  title={homePage.title}
-  description={homePage.description}
-  headerTheme={homePage.headerTheme}
-  headerTransparent={homePage.headerTransparent}
-  footerVariant={homePage.footerVariant}
+  title="Home One"
+  description="Dark-mode SaaS homepage with product hero, service blocks, pricing, and social proof."
+  headerTheme="dark"
+  headerTransparent={true}
+  footerVariant="marketing"
   nav={nav}
   footerServices={footerServices}
   footerAbout={footerAbout}
   footerUtilities={footerUtilities}
   socials={socials}
 >
-  <PageSections sections={homePage.sections} />
+  <HomeHero hero={hero} />
+  <HomeLogoStrip {...logoStrip} />
+  <HomeFeaturesSection {...features} />
+  <HomeServicesSection {...services} />
+  <HomeStepsSection {...steps} />
+  <HomeVideoSection {...video} />
+  <HomePricingSection {...pricing} />
+  <HomeTestimonialsSection {...testimonials} />
+  <HomeCtaSection {...cta} />
 </BaseLayout>

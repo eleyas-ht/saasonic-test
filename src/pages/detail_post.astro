@@ -1,23 +1,20 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageSections from '../components/page/PageSections.astro';
+import BlogDetailSection from '../components/sections/BlogDetailSection.astro';
 import { footerAbout, footerServices, footerUtilities, nav, socials } from '../data/site';
-import { pages } from '../data/pages';
+import { blogPostDetailData } from '../data/blogPostDetailData';
 
-const page = pages.find((p) => p.slug === 'detail_post')!;
+const { post } = blogPostDetailData;
 ---
 
 <BaseLayout
-  title={page.title}
-  description={page.description}
-  headerTheme={page.headerTheme}
-  headerTransparent={page.headerTransparent}
-  footerVariant={page.footerVariant}
+  title="Navigate analytics excellence for smart data moves"
+  description="Achieving analytics excellence involves harnessing data effectively to make informed decisions."
   nav={nav}
   footerServices={footerServices}
   footerAbout={footerAbout}
   footerUtilities={footerUtilities}
   socials={socials}
 >
-  <PageSections sections={page.sections} />
+  <BlogDetailSection {...post} />
 </BaseLayout>

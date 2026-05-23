@@ -11,9 +11,9 @@ interface Props {
 const { intro, rows, planLabels } = Astro.props;
 ---
 
-<section class="py-20 md:py-28">
+<section class="pt-0 pb-20 md:pb-28">
   <div class="container-main">
-    <SectionIntro {...intro} />
+    <SectionIntro {...intro} center />
     <div class="mt-12 overflow-hidden rounded-[20px] border border-black/5 bg-white shadow-[var(--shadow-md)]">
       <div class="overflow-x-auto">
         <table class="min-w-full border-collapse text-left">

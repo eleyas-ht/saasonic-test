@@ -3,7 +3,7 @@
   "version": "1.0.1",
   "private": true,
   "type": "module",
-  "description": "Saasonic \u2014 a modern SaaS marketing Astro theme for startups, agencies, and software products.",
+  "description": "Saasonic — a modern SaaS marketing Astro theme for startups, agencies, and software products.",
   "keywords": [
     "astro",
     "theme",
@@ -29,6 +29,9 @@
     "url": "#",
     "email": "support@hasthemes.com"
   },
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
@@ -36,14 +39,14 @@
     "preview": "astro preview",
     "check": "astro check",
     "format": "prettier --write .",
-    "release:patch": "npm version patch -m 'chore: release %s' && git push && git push --tags",
-    "release:minor": "npm version minor -m 'chore: release %s' && git push && git push --tags",
-    "release:major": "npm version major -m 'chore: release %s' && git push && git push --tags"
+    "release:patch": "npm version patch -m \"chore: release %s\" && git push && git push --tags",
+    "release:minor": "npm version minor -m \"chore: release %s\" && git push && git push --tags",
+    "release:major": "npm version major -m \"chore: release %s\" && git push && git push --tags"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.2",
     "@tailwindcss/vite": "^4.1.4",
-    "astro": "^6.1.8",
+    "astro": "^6.3.7",
     "tailwindcss": "^4.1.4"
   },
   "optionalDependencies": {
