@@ -172,20 +172,23 @@ const videoId = videoUrl ? getYouTubeId(videoUrl) : null;
 
     if (!trigger || !modal || !closeBtn || !iframe) return;
 
+    const modalEl  = modal;
+    const iframeEl = iframe;
+
     const videoId  = trigger.dataset.videoId ?? '';
     const embedSrc = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`;
 
     function openModal() {
-      iframe.src = embedSrc;
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      iframeEl.src = embedSrc;
+      modalEl.classList.remove('hidden');
+      modalEl.classList.add('flex');
       document.body.style.overflow = 'hidden';
     }
 
     function closeModal() {
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      iframe.src = '';
+      modalEl.classList.add('hidden');
+      modalEl.classList.remove('flex');
+      iframeEl.src = '';
       document.body.style.overflow = '';
     }
 

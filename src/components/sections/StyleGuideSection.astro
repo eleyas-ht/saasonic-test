@@ -88,7 +88,7 @@ const colors = [
               @1440px (2xl): gap-[30px]
               ≤479px: grid-cols-2
             -->
-            <div class="grid grid-cols-4 gap-[20px] 2xl:gap-[30px] max-[479px]:grid-cols-2">
+            <div class="grid grid-cols-4 gap-[20px] 2xl:gap-[30px] max-xs:grid-cols-2">
               {colors.map(({ name, hex, bg }) => (
                 <div class="overflow-hidden rounded-[8px] border border-[#e5e7eb]">
                   <!-- color-block: border-bottom, min-h-[150px] -->
@@ -128,7 +128,7 @@ const colors = [
 
             <!-- H1 -->
             <div>
-              <h1 class="m-0 text-[70px] font-bold leading-[1.2] text-secondary max-lg:text-[44px] max-md:text-[36px] max-[479px]:text-[32px]">
+              <h1 class="m-0 text-[70px] font-bold leading-[1.2] text-secondary max-lg:text-[44px] max-md:text-[36px] max-xs:text-[32px]">
                 Heading 1
               </h1>
               <p class="m-0 mt-[30px] font-medium text-primary">
@@ -138,7 +138,7 @@ const colors = [
 
             <!-- H1 Text Span -->
             <div>
-              <h1 class="m-0 text-[70px] font-bold leading-[1.2] max-lg:text-[44px] max-md:text-[36px] max-[479px]:text-[32px]">
+              <h1 class="m-0 text-[70px] font-bold leading-[1.2] max-lg:text-[44px] max-md:text-[36px] max-xs:text-[32px]">
                 <span class="inline-block rounded-[16px] bg-[#029c78] px-3 text-white max-md:rounded-[10px] max-md:px-[5px]">Span</span>
               </h1>
               <p class="m-0 mt-[30px] font-medium text-primary">
@@ -201,7 +201,7 @@ const colors = [
 
             <!-- Blockquote — intentional Lorem ipsum for typography demonstration only -->
             <div>
-              <blockquote class="m-0 rounded-[16px] bg-secondary p-[40px] text-[20px] font-semibold leading-[1.5] text-white max-lg:p-[30px] max-md:rounded-[10px] max-md:p-5 max-[479px]:text-[18px]">
+              <blockquote class="m-0 rounded-[16px] bg-secondary p-[40px] text-[20px] font-semibold leading-[1.5] text-white max-lg:p-[30px] max-md:rounded-[10px] max-md:p-5 max-xs:text-[18px]">
                 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique. Duis cursus, mi quis viverra ornare, eros dolor interdum nulla,
               </blockquote>
               <p class="m-0 mt-[30px] font-medium text-primary">

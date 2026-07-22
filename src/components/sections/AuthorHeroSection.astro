@@ -33,14 +33,12 @@ const socialIcons: Record<string, string> = {
 ---
 
 <section
-  class="relative flex flex-col justify-center overflow-hidden min-h-[540px] max-[767px]:min-h-[420px]"
-  style="background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(255,118,89,0.08) 0%, transparent 70%), linear-gradient(180deg, #f8f9fb 0%, #ffffff 100%);"
+  class="relative flex flex-col justify-center overflow-hidden min-h-[540px] max-md:min-h-[420px] bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(255,118,89,0.08)_0%,transparent_70%),linear-gradient(180deg,#f8f9fb_0%,#ffffff_100%)]"
 >
   <!-- Dot-grid noise overlay -->
   <div
-    class="pointer-events-none absolute inset-0"
+    class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle,rgba(2,3,21,0.35)_1px,transparent_1px)] bg-[length:32px_32px] opacity-[0.04]"
     aria-hidden="true"
-    style="background-image: radial-gradient(circle, rgba(2,3,21,0.35) 1px, transparent 1px); background-size: 32px 32px; opacity: 0.04;"
   ></div>
 
   <!-- Vertical line shapes -->
@@ -64,7 +62,7 @@ const socialIcons: Record<string, string> = {
           alt={author.name}
           width={120}
           height={120}
-          class="w-[120px] h-[120px] max-[767px]:w-[96px] max-[767px]:h-[96px] rounded-full object-cover ring-4 ring-white shadow-[0_8px_32px_rgba(31,57,125,0.12)]"
+          class="w-[120px] h-[120px] max-md:w-[96px] max-md:h-[96px] rounded-full object-cover ring-4 ring-white shadow-[0_8px_32px_rgba(31,57,125,0.12)]"
           loading="eager"
         />
       </div>
@@ -72,7 +70,7 @@ const socialIcons: Record<string, string> = {
       <!-- Name -->
       <h1
         data-reveal
-        class="m-0 text-[56px] max-xl:text-[44px] max-md:text-[36px] max-[479px]:text-[28px] font-bold leading-[1.1] tracking-[-0.04em] text-secondary transition delay-75 duration-700 translate-y-6 opacity-0 scale-[0.98]"
+        class="m-0 text-[56px] max-xl:text-[44px] max-md:text-[36px] max-xs:text-[28px] font-bold leading-[1.1] tracking-[-0.04em] text-secondary transition delay-75 duration-700 translate-y-6 opacity-0 scale-[0.98]"
       >
         {author.name}
       </h1>
@@ -125,9 +123,9 @@ const socialIcons: Record<string, string> = {
         alt=""
         aria-hidden="true"
         class="absolute bottom-[62px] left-0 xl:left-[50px]
-               max-[991px]:w-[80px] max-[991px]:bottom-[20px] max-[991px]:left-[20px]
-               max-[767px]:w-[60px] max-[767px]:bottom-[10px] max-[767px]:left-[10px]
-               max-[479px]:w-[50px]
+               max-tablet:w-[80px] max-tablet:bottom-[20px] max-tablet:left-[20px]
+               max-md:w-[60px] max-md:bottom-[10px] max-md:left-[10px]
+               max-xs:w-[50px]
                animate-float"
         loading="lazy"
       />
@@ -137,8 +135,8 @@ const socialIcons: Record<string, string> = {
         alt=""
         aria-hidden="true"
         class="absolute top-[145px] left-[168px]
-               max-[991px]:top-[125px] max-[991px]:left-[130px]
-               max-[767px]:top-[100px] max-[767px]:left-[30px]
+               max-tablet:top-[125px] max-tablet:left-[130px]
+               max-md:top-[100px] max-md:left-[30px]
                animate-float-delayed"
         loading="lazy"
       />
@@ -148,7 +146,7 @@ const socialIcons: Record<string, string> = {
         alt=""
         aria-hidden="true"
         class="absolute -bottom-[27px] right-[50px]
-               max-[767px]:w-[50px] max-[991px]:bottom-0 max-[767px]:right-[20px]
+               max-md:w-[50px] max-tablet:bottom-0 max-md:right-[20px]
                animate-float"
         loading="eager"
       />

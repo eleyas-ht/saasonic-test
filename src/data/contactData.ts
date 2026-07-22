@@ -13,9 +13,9 @@ export const contactPageData = {
     fields: [
       { label: 'Name of the company', name: 'company', placeholder: 'Enter your company name' },
       { label: 'Address', name: 'address', placeholder: 'Enter your address' },
-      { label: 'Email', name: 'email', type: 'email', placeholder: 'Enter your email' },
-      { label: 'Phone', name: 'phone', type: 'tel', placeholder: 'Enter your phone number' },
-      { label: 'Message', name: 'message', type: 'textarea', placeholder: 'Let us know how we can assist you' }
+      { label: 'Email', name: 'email', type: 'email' as const, placeholder: 'Enter your email' },
+      { label: 'Phone', name: 'phone', type: 'tel' as const, placeholder: 'Enter your phone number' },
+      { label: 'Message', name: 'message', type: 'textarea' as const, placeholder: 'Let us know how we can assist you' }
     ],
     submitLabel: 'Submit'
   }

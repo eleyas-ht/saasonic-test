@@ -30,13 +30,13 @@ const categories = [...new Set(sliderPosts.map(p => p.eyebrow).filter(Boolean))]
     Sticky-scroll: the wrapper takes (n-1)*cardStep + 100vh height.
     JS translates the flex track as the user scrolls through it.
     ═══════════════════════════════════════════════════════ */}
-<div data-blog-scroll-wrapper class="relative max-[991px]:hidden">
+<div data-blog-scroll-wrapper class="relative max-tablet:hidden">
   <div data-blog-scroll-sticky class="sticky top-0 overflow-hidden">
-    <div class="container-main pt-[130px] max-[1279px]:pt-[100px] pb-[80px]">
+    <div class="container-main pt-[130px] max-xl:pt-[100px] pb-[80px]">
 
       {/* Section heading */}
-      <div class="mx-auto mb-[60px] max-[1279px]:mb-[40px] max-w-[700px] text-center">
-        <h2 class="m-0 text-[44px] font-bold leading-[1.3] tracking-[-0.42px] text-secondary max-[1279px]:text-[36px]">
+      <div class="mx-auto mb-[60px] max-xl:mb-[40px] max-w-[700px] text-center">
+        <h2 class="m-0 text-[44px] font-bold leading-[1.3] tracking-[-0.42px] text-secondary max-xl:text-[36px]">
           {intro.title}
         </h2>
       </div>
@@ -44,12 +44,11 @@ const categories = [...new Set(sliderPosts.map(p => p.eyebrow).filter(Boolean))]
       {/* Horizontal slider track — extends beyond container to the right */}
       <div
         data-blog-slider
-        class="flex gap-[40px] will-change-transform"
-        style="touch-action: none;"
+        class="flex gap-[40px] will-change-transform touch-none"
       >
         {sliderPosts.map((post, i) => (
           <div
-            class="flex-none w-[1250px] flex flex-row items-center gap-[40px] max-[1279px]:gap-[28px] rounded-[16px] p-[40px] max-[1279px]:p-[28px] shadow-[0_8px_64px_rgba(31,57,125,0.08)] bg-white"
+            class="flex-none w-[1250px] flex flex-row items-center gap-[40px] max-xl:gap-[28px] rounded-[16px] p-[40px] max-xl:p-[28px] shadow-[0_8px_64px_rgba(31,57,125,0.08)] bg-white"
           >
             {/* Image — left side */}
             {post.image && (
@@ -82,7 +81,7 @@ const categories = [...new Set(sliderPosts.map(p => p.eyebrow).filter(Boolean))]
 
               {/* Title — primary color like a link */}
               <a href={post.href ?? '#'} class="no-underline group/t">
-                <h3 class="m-0 text-[30px] max-[1279px]:text-[24px] font-bold leading-[1.3] tracking-[-0.3px] text-primary transition-opacity duration-300 group-hover/t:opacity-75">
+                <h3 class="m-0 text-[30px] max-xl:text-[24px] font-bold leading-[1.3] tracking-[-0.3px] text-primary transition-opacity duration-300 group-hover/t:opacity-75">
                   {post.title}
                 </h3>
               </a>
@@ -102,18 +101,18 @@ const categories = [...new Set(sliderPosts.map(p => p.eyebrow).filter(Boolean))]
     MOBILE MOST POPULAR ARTICLES  (< 992px)
     Simple stacked card layout — mirrors the desktop slider.
     ═══════════════════════════════════════════════════════ */}
-<div class="hidden max-[991px]:block pt-[80px] max-[767px]:pt-[60px] max-[479px]:pt-[40px] pb-[60px] max-[767px]:pb-[40px]">
+<div class="hidden max-tablet:block pt-[80px] max-md:pt-[60px] max-xs:pt-[40px] pb-[60px] max-md:pb-[40px]">
   <div class="container-main">
 
     {/* Heading */}
-    <div class="mb-[40px] max-[767px]:mb-[28px] text-center">
-      <h2 class="m-0 text-[36px] font-bold leading-[1.3] tracking-[-0.04em] text-secondary max-[767px]:text-[28px]">
+    <div class="mb-[40px] max-md:mb-[28px] text-center">
+      <h2 class="m-0 text-[36px] font-bold leading-[1.3] tracking-[-0.04em] text-secondary max-md:text-[28px]">
         {intro.title}
       </h2>
     </div>
 
     {/* Posts grid: 2-col 768–991px, 1-col below 768px */}
-    <div class="grid grid-cols-2 gap-[20px] max-[767px]:grid-cols-1 max-[767px]:gap-[16px]">
+    <div class="grid grid-cols-2 gap-[20px] max-md:grid-cols-1 max-md:gap-[16px]">
       {sliderPosts.map((post, i) => (
         <article
           data-reveal
@@ -132,7 +131,7 @@ const categories = [...new Set(sliderPosts.map(p => p.eyebrow).filter(Boolean))]
               />
             </a>
           )}
-          <div class="flex flex-col gap-4 p-5 max-[479px]:p-4">
+          <div class="flex flex-col gap-4 p-5 max-xs:p-4">
             <div class="flex items-center justify-between gap-3 flex-wrap">
               {post.eyebrow && (
                 <span class="inline-flex bg-[#029c78] text-white uppercase tracking-[1.4px] font-bold text-[11px] leading-[1.2] rounded-[4px] px-3 py-1.5">
@@ -170,22 +169,22 @@ const categories = [...new Set(sliderPosts.map(p => p.eyebrow).filter(Boolean))]
     Filter bar + 2-column card grid with category filtering.
     ═══════════════════════════════════════════════════════ */}
 <section
-  class="pb-[130px] max-[1279px]:pb-[100px] max-[991px]:pb-[80px] max-[767px]:pb-[60px] max-[479px]:pb-[40px]
-         pt-[80px] max-[991px]:pt-[60px] max-[767px]:pt-[40px]"
+  class="pb-[130px] max-xl:pb-[100px] max-tablet:pb-[80px] max-md:pb-[60px] max-xs:pb-[40px]
+         pt-[80px] max-tablet:pt-[60px] max-md:pt-[40px]"
 >
   <div class="container-main">
 
     {/* ── Filter menu bar ── */}
     <div
-      class="mb-[60px] max-[991px]:mb-[40px] max-[767px]:mb-[30px]
+      class="mb-[60px] max-tablet:mb-[40px] max-md:mb-[30px]
              flex items-center justify-between gap-6 flex-wrap
-             rounded-full max-[991px]:rounded-[30px] max-[767px]:rounded-[20px]
-             px-6 max-[479px]:px-4 py-5
+             rounded-full max-tablet:rounded-[30px] max-md:rounded-[20px]
+             px-6 max-xs:px-4 py-5
              shadow-[0_8px_64px_rgba(31,57,125,0.08)]
-             max-[991px]:justify-center"
+             max-tablet:justify-center"
     >
       {/* Category buttons */}
-      <div class="flex items-center gap-1 flex-wrap max-[767px]:justify-center">
+      <div class="flex items-center gap-1 flex-wrap max-md:justify-center">
         <a
           href="#"
           data-filter-btn
@@ -208,11 +207,11 @@ const categories = [...new Set(sliderPosts.map(p => p.eyebrow).filter(Boolean))]
 
       {/* Authors dropdown */}
       {authors.length > 0 && (
-        <div class="relative max-[479px]:hidden" data-author-dropdown>
+        <div class="relative max-xs:hidden" data-author-dropdown>
           <button
             data-author-toggle
             class="flex items-center gap-2 bg-[#f3f4f6] text-secondary rounded-full px-5 py-[10px]
-                   min-w-[200px] max-[991px]:min-w-0
+                   min-w-[200px] max-tablet:min-w-0
                    cursor-pointer select-none tracking-[-0.16px] text-[15px]
                    transition-colors duration-200 hover:bg-[#eaecef] focus:outline-none"
             aria-haspopup="listbox"
@@ -282,7 +281,7 @@ const categories = [...new Set(sliderPosts.map(p => p.eyebrow).filter(Boolean))]
     {/* ── Archive card grid ── */}
     <div
       data-archive-grid
-      class="grid grid-cols-2 gap-[30px] max-[991px]:gap-[20px] max-[767px]:grid-cols-1 max-[767px]:justify-items-center"
+      class="grid grid-cols-2 gap-[30px] max-tablet:gap-[20px] max-md:grid-cols-1 max-md:justify-items-center"
     >
       {/* Featured post — mobile only (desktop slider already shows it) */}
       {items.map((item, index) => (
@@ -291,12 +290,12 @@ const categories = [...new Set(sliderPosts.map(p => p.eyebrow).filter(Boolean))]
           data-archive-card
           data-category={item.eyebrow?.toLowerCase() ?? ''}
           data-author={item.badge ?? ''}
-          class="group flex flex-col gap-6 max-[767px]:gap-4 max-[479px]:gap-4
+          class="group flex flex-col gap-6 max-md:gap-4 max-xs:gap-4
                  rounded-[16px] border border-[#e5e7eb] bg-white
-                 p-6 max-[1279px]:p-5 max-[479px]:p-4
+                 p-6 max-xl:p-5 max-xs:p-4
                  transition-shadow duration-300 hover:shadow-[0_16px_40px_rgba(24,34,58,0.1)]
                  opacity-0 translate-y-[60px]
-                 max-[767px]:max-w-[570px] max-[767px]:w-full"
+                 max-md:max-w-[570px] max-md:w-full"
           style={`transition-delay: ${(index % 2) * 100}ms`}
         >
           {/* Image */}
@@ -312,11 +311,11 @@ const categories = [...new Set(sliderPosts.map(p => p.eyebrow).filter(Boolean))]
           )}
 
           {/* Content */}
-          <div class="flex flex-col gap-6 max-[767px]:gap-4 flex-1">
+          <div class="flex flex-col gap-6 max-md:gap-4 flex-1">
             {/* Meta */}
             <div class="flex items-center justify-between gap-4 flex-wrap">
               {item.eyebrow && (
-                <span class="inline-flex bg-[#029c78] text-white uppercase tracking-[1.4px] font-bold text-[13px] leading-[1.2] rounded-[4px] px-4 py-2 max-[479px]:px-3">
+                <span class="inline-flex bg-[#029c78] text-white uppercase tracking-[1.4px] font-bold text-[13px] leading-[1.2] rounded-[4px] px-4 py-2 max-xs:px-3">
                   {item.eyebrow}
                 </span>
               )}
@@ -365,32 +364,34 @@ const categories = [...new Set(sliderPosts.map(p => p.eyebrow).filter(Boolean))]
     const slider  = document.querySelector('[data-blog-slider]')        as HTMLElement | null;
 
     if (wrapper && slider) {
+      const wrapperEl = wrapper;
+      const sliderEl  = slider;
       const GAP = 40;
       let raf = 0;
       let targetX = 0;
       let currentX = 0;
 
       function cardWidth(): number {
-        const c = slider.children[0] as HTMLElement | null;
+        const c = sliderEl.children[0] as HTMLElement | null;
         return c ? c.getBoundingClientRect().width : 900;
       }
 
       function initHeight() {
         const w     = cardWidth();
-        const count = slider.children.length;
+        const count = sliderEl.children.length;
         const total = (count - 1) * (w + GAP);
-        wrapper.style.height = `${total + window.innerHeight}px`;
+        wrapperEl.style.height = `${total + window.innerHeight}px`;
       }
 
       function onScroll() {
-        const wTop    = wrapper.getBoundingClientRect().top + window.scrollY;
-        const wHeight = wrapper.offsetHeight;
+        const wTop    = wrapperEl.getBoundingClientRect().top + window.scrollY;
+        const wHeight = wrapperEl.offsetHeight;
         const vh      = window.innerHeight;
         const sy      = window.scrollY;
         const progress = Math.max(0, Math.min(1, (sy - wTop) / (wHeight - vh)));
 
         const w     = cardWidth();
-        const count = slider.children.length;
+        const count = sliderEl.children.length;
         const max   = (count - 1) * (w + GAP);
         targetX = progress * max;
       }
@@ -399,7 +400,7 @@ const categories = [...new Set(sliderPosts.map(p => p.eyebrow).filter(Boolean))]
         /* Lerp for smooth deceleration on scroll stop */
         currentX += (targetX - currentX) * 0.12;
         if (Math.abs(targetX - currentX) < 0.1) currentX = targetX;
-        slider.style.transform = `translateX(${-currentX}px)`;
+        sliderEl.style.transform = `translateX(${-currentX}px)`;
         raf = requestAnimationFrame(tick);
       }
 

@@ -19,29 +19,27 @@ const { logos, dark = false, label = 'Trusted by teams at', bg } = Astro.props;
 
 {dark ? (
   <section
-    class="relative overflow-hidden border-y py-10 min-[768px]:py-12 min-[992px]:py-16"
-    style="background-color: var(--color-surface-dark); border-color: rgba(255,255,255,0.06);"
+    class="relative overflow-hidden border-y py-10 md:py-12 tablet:py-16 bg-[var(--color-surface-dark)] border-[rgba(255,255,255,0.06)]"
   >
     <!-- Subtle primary glow backdrop -->
     <div
-      class="pointer-events-none absolute inset-0"
-      style="background: radial-gradient(ellipse 55% 120% at 50% 50%, rgba(255,118,89,0.05) 0%, transparent 70%);"
+      class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_120%_at_50%_50%,rgba(255,118,89,0.05)_0%,transparent_70%)]"
       aria-hidden="true"
     ></div>
 
     <!-- Label row with decorative lines -->
-    <div class="relative mb-8 min-[768px]:mb-10 flex items-center justify-center gap-4 px-6">
-      <div class="h-px flex-1 max-w-[80px]" style="background: linear-gradient(to right, transparent, rgba(255,255,255,0.12));"></div>
-      <p class="flex-none text-[10px] font-semibold uppercase tracking-[0.28em]" style="color: rgba(255,255,255,0.28);">
+    <div class="relative mb-8 md:mb-10 flex items-center justify-center gap-4 px-6">
+      <div class="h-px flex-1 max-w-[80px] bg-[linear-gradient(to_right,transparent,rgba(255,255,255,0.12))]"></div>
+      <p class="flex-none text-[10px] font-semibold uppercase tracking-[0.28em] text-[rgba(255,255,255,0.28)]">
         {label}
       </p>
-      <div class="h-px flex-1 max-w-[80px]" style="background: linear-gradient(to left, transparent, rgba(255,255,255,0.12));"></div>
+      <div class="h-px flex-1 max-w-[80px] bg-[linear-gradient(to_left,transparent,rgba(255,255,255,0.12))]"></div>
     </div>
 
     <!-- Marquee with edge fade -->
     <div class="marquee-fade overflow-hidden">
       <div class="flex items-center">
-        <div class="flex w-max flex-none animate-logo-scroll items-center gap-[90px] max-[991px]:gap-[56px] max-[479px]:gap-[40px]">
+        <div class="flex w-max flex-none animate-logo-scroll items-center gap-[90px] max-tablet:gap-[56px] max-xs:gap-[40px]">
 
           <!-- Primary set -->
           {logos.map((logo) => (
@@ -64,13 +62,13 @@ const { logos, dark = false, label = 'Trusted by teams at', bg } = Astro.props;
   </section>
 
 ) : (
-  <section class="py-8 min-[768px]:py-10 min-[992px]:py-12" style={bg ? `background-color: ${bg};` : undefined}>
+  <section class="py-8 md:py-10 tablet:py-12" style={bg ? `background-color: ${bg};` : undefined}>
     <div class="container-main">
 
 <!-- Marquee with edge fade -->
       <div class="marquee-fade overflow-hidden">
         <div class="flex items-center">
-          <div class="flex w-max flex-none animate-logo-scroll items-center gap-[48px] min-[480px]:gap-[60px] min-[768px]:gap-[80px]">
+          <div class="flex w-max flex-none animate-logo-scroll items-center gap-[48px] xs:gap-[60px] md:gap-[80px]">
 
             <!-- Primary set -->
             {logos.map((logo) => (

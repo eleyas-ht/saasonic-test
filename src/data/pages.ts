@@ -280,8 +280,6 @@ export const pages: PageData[] = [
     sections: [
       {
         type: 'breadcrumb',
-        pt: 100,
-        pb: 50,
         hero: {
           eyebrow: 'Features',
           title: 'Powerful <span class="bg-[#029c78] text-white rounded-2xl px-3 inline-block">features</span> to boost your business',

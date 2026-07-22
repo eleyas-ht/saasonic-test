@@ -65,7 +65,7 @@ export const homeOneData = {
     title: 'Bring your customer service to the next level of excellence',
     image: image('video-popup-image.jpg'),
     imageAlt: 'Customer service excellence',
-    videoUrl: 'https://www.youtube.com/watch?v=wrFmJckptN8'
+    videoUrl: 'https://www.youtube.com/watch?v=gW22hVe5_fI'
   },
 
   pricing: {

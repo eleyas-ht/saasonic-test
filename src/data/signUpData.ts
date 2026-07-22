@@ -10,9 +10,9 @@ export const signUpPageData = {
     intro: { title: 'Get started!' },
     fields: [
       { label: 'Name', name: 'name', placeholder: 'Enter your name', half: true },
-      { label: 'Email', name: 'email', type: 'email', placeholder: 'Enter your e-mail', half: true },
-      { label: 'Password', name: 'password', type: 'password', placeholder: 'Enter your password' },
-      { label: 'Confirm password', name: 'confirm_password', type: 'password', placeholder: 'Confirm your password' }
+      { label: 'Email', name: 'email', type: 'email' as const, placeholder: 'Enter your e-mail', half: true },
+      { label: 'Password', name: 'password', type: 'password' as const, placeholder: 'Enter your password' },
+      { label: 'Confirm password', name: 'confirm_password', type: 'password' as const, placeholder: 'Confirm your password' }
     ],
     submitLabel: 'Register',
     termsText:

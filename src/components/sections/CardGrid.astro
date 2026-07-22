@@ -41,15 +41,15 @@ const twWhite     = getImage('twitter-white.svg');
     Image side: flex-1, fills remaining width
 */}
 {variant === 'feature' && layout === 'home-two' ? (
-  <section class="overflow-hidden py-[130px] max-[1279px]:py-[100px] max-[991px]:py-[80px] max-[767px]:py-[60px]">
+  <section class="overflow-hidden py-[130px] max-xl:py-[100px] max-tablet:py-[80px] max-md:py-[60px]">
     <div class="container-main">
 
       {/* ── section-heading-wrapper.max-width-version-three ── */}
       <div class="mx-auto mb-[60px] flex flex-col items-center gap-6 text-center
                   max-w-[695px]
-                  max-[1279px]:max-w-[630px]
-                  max-[991px]:max-w-[550px] max-[991px]:mb-[40px]
-                  max-[767px]:mb-[30px] max-[767px]:gap-4">
+                  max-xl:max-w-[630px]
+                  max-tablet:max-w-[550px] max-tablet:mb-[40px]
+                  max-md:mb-[30px] max-md:gap-4">
         <h2
           data-reveal
           class="text-[36px] font-bold leading-[1.15] tracking-[-0.03em] text-secondary md:text-[50px] xl:text-[60px] opacity-0 translate-y-[60px] transition duration-700"
@@ -68,9 +68,9 @@ const twWhite     = getImage('twitter-white.svg');
 
       {/* ── feature-container: bordered rounded card ── */}
       <div class="rounded-[24px] border border-[#e0e2e8] p-[72px] shadow-[var(--shadow-sm)]
-                  max-[1279px]:p-[50px]
-                  max-[991px]:p-[36px]
-                  max-[767px]:p-6">
+                  max-xl:p-[50px]
+                  max-tablet:p-[36px]
+                  max-md:p-6">
 
         {/* ── feature-list: vertical stack of rows ── */}
         <div class="flex flex-col gap-[40px]">
@@ -83,18 +83,18 @@ const twWhite     = getImage('twitter-white.svg');
                 /* stagger */
                 i === 0 ? '' : i === 1 ? 'delay-100' : 'delay-200',
                 /* horizontal gap: 80px default (1280px+), 40px below */
-                'gap-[80px] max-[1279px]:gap-[40px]',
+                'gap-[80px] max-xl:gap-[40px]',
                 /* even rows reverse (nth-child 2n = index 1, 3, …) */
                 i % 2 === 1 ? 'flex-row-reverse' : '',
                 /* mobile: always stack text-first */
-                'max-[767px]:flex-col max-[767px]:items-start max-[767px]:gap-[30px]',
+                'max-md:flex-col max-md:items-start max-md:gap-[30px]',
               ]}
             >
               {/* ── feature-list-content-wrapper ── */}
               <div class="flex flex-none flex-col gap-[36px]
                           max-w-[480px]
-                          max-[1279px]:max-w-[400px]
-                          max-[767px]:max-w-none max-[767px]:w-full">
+                          max-xl:max-w-[400px]
+                          max-md:max-w-none max-md:w-full">
 
                 {/* ── feature-list-content-block (name / h3 / p) ── */}
                 <div class="flex flex-col items-start gap-4">
@@ -104,8 +104,8 @@ const twWhite     = getImage('twitter-white.svg');
                     </div>
                   )}
                   <h3 class="m-0 text-[42px] font-medium leading-[1.2] tracking-[-0.42px] text-secondary
-                             max-[1279px]:text-[36px] max-[1279px]:tracking-[-0.36px]
-                             max-[767px]:text-[28px] max-[767px]:tracking-[-0.28px]">
+                             max-xl:text-[36px] max-xl:tracking-[-0.36px]
+                             max-md:text-[28px] max-md:tracking-[-0.28px]">
                     {item.title}
                   </h3>
                   <p class="leading-relaxed text-paragraph">
@@ -121,8 +121,8 @@ const twWhite     = getImage('twitter-white.svg');
                            rounded-full border border-primary px-6
                            text-[18px] font-medium text-primary no-underline
                            transition-[border-color,box-shadow] duration-300 hover:border-primary/70 hover:shadow-[0_2px_12px_rgba(255,118,89,0.18)]
-                           max-[1279px]:h-[48px] max-[1279px]:text-base
-                           max-[767px]:min-w-[160px]"
+                           max-xl:h-[48px] max-xl:text-base
+                           max-md:min-w-[160px]"
                   >
                     <span class="translate-x-3 transition-transform duration-300 group-hover:translate-x-0">
                       Learn more
@@ -399,7 +399,7 @@ const twWhite     = getImage('twitter-white.svg');
             src={headingTextShape.src}
             alt=""
             aria-hidden="true"
-            class="pointer-events-none absolute -right-[50px] -top-[12%] select-none animate-float w-[43px] h-[47px] max-[768px]:w-[30px] max-[768px]:-right-[10px]"
+            class="pointer-events-none absolute -right-[50px] -top-[12%] select-none animate-float w-[43px] h-[47px] max-md:w-[30px] max-md:-right-[10px]"
           />
         </div>
 
@@ -502,19 +502,19 @@ const twWhite     = getImage('twitter-white.svg');
      Image: -mt-100px (floats above card border)
      Social links: absolute top-100px (at 1280px+), overlaid on image
      Info: name + designation, centered, pt-30 pb-30 */
-  <section class="pt-[80px] pb-[100px] max-[991px]:pt-[60px] max-[767px]:pt-[40px]">
+  <section class="pt-[80px] pb-[100px] max-tablet:pt-[60px] max-md:pt-[40px]">
     <div class="container-main">
       <SectionIntro {...intro} />
-      <div class="mt-[60px] grid grid-cols-3 gap-x-5 gap-y-[30px] max-[991px]:grid-cols-2 max-[767px]:grid-cols-1 max-[767px]:justify-items-center">
+      <div class="mt-[60px] grid grid-cols-3 gap-x-5 gap-y-[30px] max-tablet:grid-cols-2 max-md:grid-cols-1 max-md:justify-items-center">
         {items.map((item, index) => (
-          <div class="pt-[100px] max-[767px]:w-full max-[767px]:max-w-[370px]">
+          <div class="pt-[100px] max-md:w-full max-md:max-w-[370px]">
             <div
               data-reveal
               class="group/card relative flex flex-col items-center rounded-[8px] border border-[#e5e7eb] px-5 opacity-0 translate-y-[60px] transition duration-700"
               style={`transition-delay: ${(index % 3) * 100}ms`}
             >
               {/* Social link wrapper — sits absolute over the image */}
-              <div class="absolute top-[100px] max-[479px]:top-[60px] z-[2] flex items-center gap-6 opacity-0 group-hover/card:opacity-100 transition-opacity duration-300">
+              <div class="absolute top-[100px] max-xs:top-[60px] z-[2] flex items-center gap-6 opacity-0 group-hover/card:opacity-100 transition-opacity duration-300">
                 {[
                   { href: 'https://www.facebook.com/', icon: fbPrimary, iconHover: fbWhite, label: 'Facebook' },
                   { href: 'https://www.instagram.com/', icon: igPrimary, iconHover: igWhite, label: 'Instagram' },
@@ -544,7 +544,7 @@ const twWhite     = getImage('twitter-white.svg');
               )}
 
               {/* Name + designation */}
-              <div class="relative flex w-full flex-col items-center pb-[30px] pt-[30px] max-[479px]:pb-5 max-[479px]:pt-5">
+              <div class="relative flex w-full flex-col items-center pb-[30px] pt-[30px] max-xs:pb-5 max-xs:pt-5">
                 <h3 class="mb-2 text-center text-[24px] font-semibold leading-[1.3] text-secondary">{item.title}</h3>
                 <div class="tracking-[-0.16px] text-paragraph">{item.description}</div>
               </div>
@@ -620,7 +620,7 @@ const twWhite     = getImage('twitter-white.svg');
               variant === 'blog' && 'overflow-hidden'
             ]}
           >
-            {item.image && variant !== 'service' && variant !== 'feature' && (
+            {item.image && variant !== 'feature' && (
               <div class="mb-6 overflow-hidden rounded-[24px]">
                 <Image
                   src={item.image}

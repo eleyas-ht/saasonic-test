@@ -14,15 +14,13 @@ const dottedShape = image('dotted-shape.svg');
 const rectangleShape = image('rectangle-shape.svg');
 ---
 
-<section class="relative flex flex-col justify-center overflow-hidden min-h-[536px] max-[767px]:min-h-[400px]"
-  style="background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(255,118,89,0.08) 0%, transparent 70%), linear-gradient(180deg, #f8f9fb 0%, #ffffff 100%);"
+<section class="relative flex flex-col justify-center overflow-hidden min-h-[536px] max-md:min-h-[400px] bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(255,118,89,0.08)_0%,transparent_70%),linear-gradient(180deg,#f8f9fb_0%,#ffffff_100%)]"
 >
 
   <!-- Dot-grid noise overlay -->
   <div
-    class="pointer-events-none absolute inset-0"
+    class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle,rgba(2,3,21,0.35)_1px,transparent_1px)] bg-[length:32px_32px] opacity-[0.04]"
     aria-hidden="true"
-    style="background-image: radial-gradient(circle, rgba(2,3,21,0.35) 1px, transparent 1px); background-size: 32px 32px; opacity: 0.04;"
   ></div>
 
   <!-- 10 vertical line shapes -->
@@ -80,9 +78,9 @@ const rectangleShape = image('rectangle-shape.svg');
         alt=""
         aria-hidden="true"
         class="absolute bottom-[62px] left-0 xl:left-[50px]
-               max-[991px]:w-[80px] max-[991px]:bottom-[20px] max-[991px]:left-[20px]
-               max-[767px]:w-[60px] max-[767px]:bottom-[10px] max-[767px]:left-[10px]
-               max-[479px]:w-[50px]
+               max-tablet:w-[80px] max-tablet:bottom-[20px] max-tablet:left-[20px]
+               max-md:w-[60px] max-md:bottom-[10px] max-md:left-[10px]
+               max-xs:w-[50px]
                animate-float"
         loading="lazy"
       />
@@ -93,8 +91,8 @@ const rectangleShape = image('rectangle-shape.svg');
         alt=""
         aria-hidden="true"
         class="absolute top-[145px] left-[168px]
-               max-[991px]:top-[125px] max-[991px]:left-[130px]
-               max-[767px]:top-[100px] max-[767px]:left-[30px]
+               max-tablet:top-[125px] max-tablet:left-[130px]
+               max-md:top-[100px] max-md:left-[30px]
                animate-float-delayed"
         loading="lazy"
       />
@@ -105,7 +103,7 @@ const rectangleShape = image('rectangle-shape.svg');
         alt=""
         aria-hidden="true"
         class="absolute -bottom-[27px] right-[50px]
-               max-[767px]:w-[50px] max-[991px]:bottom-0 max-[767px]:right-[20px]
+               max-md:w-[50px] max-tablet:bottom-0 max-md:right-[20px]
                animate-float"
         loading="eager"
       />

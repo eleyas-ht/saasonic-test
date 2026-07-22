@@ -8,9 +8,11 @@ interface Props {
   monthly: PricingPlan[];
   yearly?: PricingPlan[];
   compact?: boolean;
+  /** Override the section's top padding (px) — use 0 when the preceding section already has generous bottom spacing */
+  pt?: number;
 }
 
-const { intro, monthly, yearly, compact = false } = Astro.props;
+const { intro, monthly, yearly, compact = false, pt } = Astro.props;
 const hasYearly = !!yearly && yearly.length > 0;
 const headingShape = getImage('heading-text-shape.svg');
 const arrowOutline = getImage('primary-arrow-right.svg');
@@ -90,7 +92,11 @@ const checkSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
 
 ) : (
   /* ── HOME-ONE VARIANT — tabs + elevated card structure ── */
-  <section class="pt-0 pb-[70px] md:pb-[130px]" data-pricing-section>
+  <section
+    class="pt-[70px] pb-[70px] md:pt-[130px] md:pb-[130px]"
+    style={pt !== undefined ? `padding-top: ${pt}px` : undefined}
+    data-pricing-section
+  >
     <div class="container-main">
 
       <!-- Section heading -->
@@ -140,7 +146,6 @@ const checkSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
             >
               <span
                 class="pricing-knob block size-[20px] rounded-full bg-primary shadow-sm transition-transform duration-300"
-                style="transform: translateX(0)"
               ></span>
             </button>
 

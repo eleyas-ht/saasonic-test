@@ -33,8 +33,8 @@ const primaryArrow = image('primary-arrow-right.svg');
 
 <section class="relative overflow-hidden bg-surface-muted
                 pt-[155px] pb-[50px]
-                max-[991px]:pt-[140px]
-                max-[767px]:pt-[120px]">
+                max-tablet:pt-[140px]
+                max-md:pt-[120px]">
 
   <!-- 12 vertical line decorations -->
   <div class="pointer-events-none absolute inset-0 flex justify-between" aria-hidden="true">
@@ -46,42 +46,42 @@ const primaryArrow = image('primary-arrow-right.svg');
   <!-- Gradient blur shapes -->
   <div class="pointer-events-none absolute bottom-0 left-0 right-0 mx-auto h-full w-full max-w-[1170px]" aria-hidden="true">
     <div class="absolute top-[62px] -right-[40px] h-[357px] w-[357px] rounded-full bg-[#ff76591a] blur-[86px]
-                max-[767px]:top-[40px] max-[767px]:right-[20px] max-[767px]:h-[260px] max-[767px]:w-[260px]
-                max-[479px]:h-[220px] max-[479px]:w-[220px]"></div>
+                max-md:top-[40px] max-md:right-[20px] max-md:h-[260px] max-md:w-[260px]
+                max-xs:h-[220px] max-xs:w-[220px]"></div>
     <div class="absolute -bottom-[90px] -right-[20px] h-[345px] w-[345px] rounded-full bg-[#01735866] blur-[85px] opacity-[0.13]
-                max-[767px]:-bottom-[100px] max-[767px]:right-[40px] max-[767px]:h-[240px] max-[767px]:w-[240px]
-                max-[479px]:-bottom-[30px] max-[479px]:h-[200px] max-[479px]:w-[200px]"></div>
+                max-md:-bottom-[100px] max-md:right-[40px] max-md:h-[240px] max-md:w-[240px]
+                max-xs:-bottom-[30px] max-xs:h-[200px] max-xs:w-[200px]"></div>
   </div>
 
   <div class="container-main">
     <div class="relative z-2 flex items-center
                 gap-[110px]
-                min-[1440px]:gap-[130px]
-                max-[1279px]:gap-[70px]
-                max-[991px]:flex-col max-[991px]:gap-[60px]
-                max-[767px]:gap-[40px]">
+                wide:gap-[130px]
+                max-xl:gap-[70px]
+                max-tablet:flex-col max-tablet:gap-[60px]
+                max-md:gap-[40px]">
 
       <!-- Left: text content -->
       <div class="max-w-[500px]
-                  min-[1440px]:max-w-[560px]
-                  max-[1279px]:max-w-[450px]
-                  max-[991px]:max-w-[650px]">
+                  wide:max-w-[560px]
+                  max-xl:max-w-[450px]
+                  max-tablet:max-w-[650px]">
         <h1
           data-reveal
           set:html={headingHtml}
           class="font-bold leading-[1.2] text-secondary opacity-0 translate-y-[60px] transition duration-700
                  text-[70px]
-                 min-[1440px]:text-[70px]
-                 max-[1279px]:text-[56px]
-                 max-[991px]:text-[44px]
-                 max-[767px]:text-[36px]
-                 max-[479px]:text-[32px]"
+                 wide:text-[70px]
+                 max-xl:text-[56px]
+                 max-tablet:text-[44px]
+                 max-md:text-[36px]
+                 max-xs:text-[32px]"
         />
         <p
           data-reveal
           class="leading-relaxed text-paragraph opacity-0 translate-y-[60px] transition delay-75 duration-700
                  mt-6 text-[18px]
-                 max-[991px]:mt-4 max-[991px]:text-base"
+                 max-tablet:mt-4 max-tablet:text-base"
         >
           {description}
         </p>
@@ -91,8 +91,8 @@ const primaryArrow = image('primary-arrow-right.svg');
           data-reveal
           class="flex gap-6 opacity-0 translate-y-[60px] transition delay-150 duration-700
                  mt-[50px]
-                 max-[991px]:mt-[30px]
-                 max-[479px]:flex-col max-[479px]:items-start"
+                 max-tablet:mt-[30px]
+                 max-xs:flex-col max-xs:items-start"
         >
           <a
             href={primaryCta.href}
@@ -139,26 +139,26 @@ const primaryArrow = image('primary-arrow-right.svg');
         class="relative flex flex-col items-center
                w-[600px] gap-[15px]
                opacity-0 scale-[0.95] transition delay-200 duration-700
-               max-[1279px]:w-auto max-[1279px]:flex-1 max-[1279px]:min-w-0
-               max-[991px]:w-full max-[991px]:flex-none max-[991px]:items-end
-               max-[479px]:gap-[10px]"
+               max-xl:w-auto max-xl:flex-1 max-xl:min-w-0
+               max-tablet:w-full max-tablet:flex-none max-tablet:items-end
+               max-xs:gap-[10px]"
       >
         <!-- Upper row -->
         <div class="flex items-end justify-between gap-[15px]
-                    max-[1279px]:grid max-[1279px]:grid-cols-[1fr_0.95fr]
-                    max-[767px]:w-4/5
-                    max-[479px]:gap-[10px]">
-          <Image src={mosaicImages.topLeft}  alt="Hero dashboard card one" class="h-auto max-w-full rounded-2xl animate-hero-card-1 max-[1279px]:w-full" loading="eager" />
-          <Image src={mosaicImages.topRight} alt="Hero dashboard card two" class="h-auto max-w-full rounded-[8px] animate-hero-card-2 max-[1279px]:w-full" loading="eager" />
+                    max-xl:grid max-xl:grid-cols-[1fr_0.95fr]
+                    max-md:w-4/5
+                    max-xs:gap-[10px]">
+          <Image src={mosaicImages.topLeft}  alt="Hero dashboard card one" class="h-auto max-w-full rounded-2xl animate-hero-card-1 max-xl:w-full" loading="eager" />
+          <Image src={mosaicImages.topRight} alt="Hero dashboard card two" class="h-auto max-w-full rounded-[8px] animate-hero-card-2 max-xl:w-full" loading="eager" />
         </div>
 
         <!-- Lower row -->
         <div class="flex justify-between gap-[15px]
-                    max-[1279px]:grid max-[1279px]:grid-cols-[0.7fr_1fr]
-                    max-[767px]:w-4/5
-                    max-[479px]:gap-[10px]">
-          <Image src={mosaicImages.bottomLeft}  alt="Hero dashboard card three" class="h-auto max-w-full rounded-2xl animate-hero-card-3 max-[1279px]:w-full" loading="eager" />
-          <Image src={mosaicImages.bottomRight} alt="Hero dashboard card four"  class="h-auto max-w-full rounded-2xl animate-hero-card-4 max-[1279px]:w-full" loading="eager" />
+                    max-xl:grid max-xl:grid-cols-[0.7fr_1fr]
+                    max-md:w-4/5
+                    max-xs:gap-[10px]">
+          <Image src={mosaicImages.bottomLeft}  alt="Hero dashboard card three" class="h-auto max-w-full rounded-2xl animate-hero-card-3 max-xl:w-full" loading="eager" />
+          <Image src={mosaicImages.bottomRight} alt="Hero dashboard card four"  class="h-auto max-w-full rounded-2xl animate-hero-card-4 max-xl:w-full" loading="eager" />
         </div>
 
         <!-- Absolute overlay card -->
@@ -167,11 +167,11 @@ const primaryArrow = image('primary-arrow-right.svg');
           alt="Hero dashboard highlight"
           class="absolute top-[114px] rounded-2xl shadow-[0_8px_64px_#1f397d14] animate-hero-card-5
                  w-auto -left-[80px]
-                 min-[1440px]:-left-[100px]
-                 max-[1279px]:-left-[60px]
-                 max-[991px]:left-0
-                 max-[767px]:w-[35%] max-[767px]:top-[60px]
-                 max-[479px]:w-[30%]"
+                 wide:-left-[100px]
+                 max-xl:-left-[60px]
+                 max-tablet:left-0
+                 max-md:left-[5%] max-md:w-[35%] max-md:top-[60px]
+                 max-xs:left-[5%] max-xs:w-[30%]"
           loading="eager"
         />
       </div>

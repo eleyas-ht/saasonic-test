@@ -21,7 +21,7 @@ const shapeArrow      = image('hero-section-arrow-shape.svg');
 ---
 
 {isHomeOne ? (
-  <!-- HOME-ONE: centred, dark hero with gradient mesh -->
+  /* HOME-ONE: centred, dark hero with gradient mesh */
   <section class="hero-section-with-dark-bg relative overflow-hidden">
 
     <!-- Ambient glow orbs (CSS-animated, GPU-composited) -->
@@ -30,13 +30,11 @@ const shapeArrow      = image('hero-section-arrow-shape.svg');
       aria-hidden="true"
     ></div>
     <div
-      class="hero-glow-orb absolute left-[10%] top-[40%] h-[300px] w-[300px] bg-[#5b5cf6]/15"
-      style="animation-delay:2s"
+      class="hero-glow-orb absolute left-[10%] top-[40%] h-[300px] w-[300px] bg-[#5b5cf6]/15 [animation-delay:2s]"
       aria-hidden="true"
     ></div>
     <div
-      class="hero-glow-orb absolute right-[8%] top-[30%] h-[250px] w-[250px] bg-primary/10"
-      style="animation-delay:3.5s"
+      class="hero-glow-orb absolute right-[8%] top-[30%] h-[250px] w-[250px] bg-primary/10 [animation-delay:3.5s]"
       aria-hidden="true"
     ></div>
 
@@ -162,19 +160,18 @@ const shapeArrow      = image('hero-section-arrow-shape.svg');
       <!-- Green star shape — right side, level with top of dashboard -->
       <img src={shapeRectangle.src} alt="" aria-hidden="true" class="shape-float-a absolute -top-[220px] right-0 xl:-right-[115px] max-lg:w-10 max-lg:-top-[100px] max-lg:-right-[10px] max-md:-top-[130px]" />
       <!-- Yellow arrow shape — above left floating card -->
-      <img src={shapeArrow.src} alt="" aria-hidden="true" class="shape-float-x absolute top-[-260px] left-0 xl:left-[-120px] max-[991px]:top-[-120px] max-[767px]:w-[60px] max-[767px]:top-[-80px] max-[767px]:left-[-13px] max-[479px]:top-[-25px]" />
+      <img src={shapeArrow.src} alt="" aria-hidden="true" class="shape-float-x absolute top-[-260px] left-0 xl:left-[-120px] max-tablet:top-[-120px] max-md:w-[60px] max-md:top-[-80px] max-md:left-[-13px] max-xs:top-[-25px]" />
 
     </div>
   </section>
 
 ) : (
-  <!-- HOME-TWO: light, two-column -->
+  /* HOME-TWO: light, two-column */
   <section class="relative overflow-hidden bg-surface pt-36 md:pt-40">
 
     <!-- Subtle top glow for depth -->
     <div
-      class="pointer-events-none absolute left-1/2 top-0 h-[300px] w-[600px] -translate-x-1/2 rounded-full bg-primary/6"
-      style="filter:blur(80px)"
+      class="pointer-events-none absolute left-1/2 top-0 h-[300px] w-[600px] -translate-x-1/2 rounded-full bg-primary/6 blur-[80px]"
       aria-hidden="true"
     ></div>
 
@@ -271,28 +268,3 @@ const shapeArrow      = image('hero-section-arrow-shape.svg');
     </div>
   </section>
 )}
-
-<style>
-  @keyframes hero-float-y-up {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-14px); }
-  }
-  @keyframes hero-float-y-down {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(12px); }
-  }
-  @keyframes hero-float-side {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-12px); }
-  }
-
-  .shape-float-a {
-    animation: hero-float-y-up 3.8s ease-in-out infinite;
-  }
-  .shape-float-b {
-    animation: hero-float-y-down 4.5s ease-in-out infinite;
-  }
-  .shape-float-x {
-    animation: hero-float-side 4s ease-in-out infinite;
-  }
-</style>

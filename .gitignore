@@ -23,6 +23,7 @@ Thumbs.db
 CLAUDE.md
 blueprint/
 audit/
+CLIENT-ISSUES-AUDIT.md
 
 # Dev tooling
 .prettierrc

@@ -1,0 +1,221 @@
+/* ─────────────────────────────────────────────────────────────────
+   SaaSonic design tokens & portable section utilities
+
+   This file holds everything a component in src/components/sections
+   needs to render correctly on its own: brand colors, shadows, the
+   container width utility, and the small set of animation/utility
+   classes shared across hero/feature sections (glow orbs, floating
+   shapes, glassmorphism cards, the marquee fade mask).
+
+   To reuse a single section (e.g. HeroPrimary.astro) in another
+   project, copy this file alongside it. Site-wide base styles and
+   component-specific glue (FAQ accordion, pricing toggle, header
+   scroll state) stay in global.css since they aren't part of the
+   portable design system.
+   ───────────────────────────────────────────────────────────────── */
+
+@theme inline {
+  --font-sans: var(--font-dm-sans);
+  --font-display: var(--font-dm-sans), 'DM Sans', sans-serif;
+
+  /* ── Named breakpoints ────────────────────────────────────────
+     Match the theme's existing pixel breakpoints exactly (was
+     scattered as max-[991px]/min-[992px]-style arbitrary values
+     across components) so the design is unchanged but the naming
+     is consistent and reusable. md (768) and xl (1280) already
+     equal Tailwind's defaults, so only the non-default steps are
+     added here. */
+  --breakpoint-xs:      480px;
+  --breakpoint-compact: 540px;
+  --breakpoint-tablet:  992px;
+  --breakpoint-wide:    1440px;
+
+  /* ── Brand Colours ─────────────────────────────────────────── */
+  --color-primary:          #ff7659;
+  --color-primary-dark:     #e05e3f;
+  --color-primary-glow:     rgba(255, 118, 89, 0.28);
+  --color-secondary:        #020315;
+  --color-paragraph:        #384250;
+  --color-surface:          #fafafa;
+  --color-surface-alt:      #f3f4f8;
+  --color-surface-dark:     #13141f;
+  --color-surface-card:     #1a1b2e;
+  --color-surface-muted:    #f9fafb;
+  --color-surface-warm:     #ffe9dc;
+  --color-surface-soft:     #fff6d9;
+  --color-surface-mint:     #d9ede2;
+  --color-border-soft:      #e5e7eb;
+  --color-success:          #029c78;
+
+  /* ── Semantic Shadow Scale ──────────────────────────────────── */
+  --shadow-sm:   0 1px 3px rgba(2,3,21,0.06), 0 1px 2px rgba(2,3,21,0.04);
+  --shadow-md:   0 4px 16px rgba(2,3,21,0.08), 0 2px 6px rgba(2,3,21,0.05);
+  --shadow-lg:   0 16px 48px rgba(2,3,21,0.10), 0 4px 16px rgba(2,3,21,0.06);
+  --shadow-xl:   0 32px 80px rgba(2,3,21,0.14), 0 8px 24px rgba(2,3,21,0.07);
+  --shadow-glow: 0 0 40px var(--color-primary-glow);
+  --shadow-card-hover: 0 20px 60px rgba(2,3,21,0.14), 0 4px 16px rgba(2,3,21,0.07);
+
+  /* ── Logo marquee animation ─────────────────────────────────── */
+  --animate-logo-scroll: logo-scroll 34s linear infinite;
+
+  /* ── Feature shape float animations ────────────────────────── */
+  --animate-float:         float 3s ease-in-out infinite;
+  --animate-float-delayed: float 3s ease-in-out 1.5s infinite;
+
+  /* ── Button arrow slide animation ──────────────────────────── */
+  --animate-arrow-x: arrow-x 1.2s ease-in-out infinite;
+
+  /* ── Arrow shape infinity-path animation ───────────────────── */
+  --animate-infinity: infinity-path 4s ease-in-out infinite;
+
+  /* ── Hero mosaic card float — 5 staggered instances ────────── */
+  --animate-hero-card-1: hero-card-float 4s ease-in-out infinite;
+  --animate-hero-card-2: hero-card-float 4s ease-in-out 0.8s infinite;
+  --animate-hero-card-3: hero-card-float 4s ease-in-out 1.6s infinite;
+  --animate-hero-card-4: hero-card-float 4s ease-in-out 2.4s infinite;
+  --animate-hero-card-5: hero-card-float 4.5s ease-in-out 1.2s infinite;
+}
+
+/* ── Keyframe Definitions ─────────────────────────────────────── */
+
+@keyframes arrow-x {
+  0%, 100% { transform: translateX(0); }
+  50%       { transform: translateX(5px); }
+}
+
+@keyframes logo-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-10px); }
+}
+
+@keyframes hero-card-float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+@keyframes infinity-path {
+  0%   { transform: translate(0px,   0px)  rotate(0deg);  }
+  12%  { transform: translate(8px,  -6px)  rotate(4deg);  }
+  25%  { transform: translate(12px,  0px)  rotate(0deg);  }
+  37%  { transform: translate(8px,   6px)  rotate(-4deg); }
+  50%  { transform: translate(0px,   0px)  rotate(0deg);  }
+  62%  { transform: translate(-8px, -6px)  rotate(4deg);  }
+  75%  { transform: translate(-12px, 0px)  rotate(0deg);  }
+  87%  { transform: translate(-8px,  6px)  rotate(-4deg); }
+  100% { transform: translate(0px,   0px)  rotate(0deg);  }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50%       { opacity: 0.7; transform: scale(1.08); }
+}
+
+@keyframes hero-float-y-up {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+@keyframes hero-float-y-down {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(12px); }
+}
+@keyframes hero-float-side {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+/* ── Container ────────────────────────────────────────────────── */
+@utility container-main {
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+  max-width: 960px;
+  padding-left: 15px;
+  padding-right: 15px;
+
+  @media (width >= 1280px) {
+    max-width: 1200px;
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+/* ── Hero Dark Section ────────────────────────────────────────── */
+.hero-section-with-dark-bg {
+  background-color: var(--color-secondary);
+  padding-top: 156px;
+  overflow: hidden;
+}
+@media screen and (max-width: 991px) {
+  .hero-section-with-dark-bg { padding-top: 140px; }
+}
+@media screen and (max-width: 767px) {
+  .hero-section-with-dark-bg { padding-top: 120px; }
+}
+
+/* ── Hero CTA button wrapper ──────────────────────────────────── */
+@media screen and (max-width: 767px) {
+  .hero-button-wrapper-centered { margin-top: 30px; }
+}
+@media screen and (max-width: 479px) {
+  .hero-button-wrapper-centered {
+    grid-column-gap: 16px;
+    grid-row-gap: 16px;
+    flex-wrap: wrap;
+  }
+}
+
+/* ── Gradient mesh glow utilities ────────────────────────────── */
+.hero-glow-orb {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  filter: blur(80px);
+  animation: glow-pulse 6s ease-in-out infinite;
+}
+
+/* ── Hero floating shape animations ───────────────────────────── */
+.shape-float-a {
+  animation: hero-float-y-up 3.8s ease-in-out infinite;
+}
+.shape-float-b {
+  animation: hero-float-y-down 4.5s ease-in-out infinite;
+}
+.shape-float-x {
+  animation: hero-float-side 4s ease-in-out infinite;
+}
+
+/* ── Logo marquee edge fade ───────────────────────────────────── */
+.marquee-fade {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+}
+
+.marquee-fade:hover .animate-logo-scroll {
+  animation-play-state: paused;
+}
+
+/* ── Glassmorphism card ───────────────────────────────────────── */
+.glass-card {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(14px) saturate(1.6);
+  -webkit-backdrop-filter: blur(14px) saturate(1.6);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+/* ── Reduced motion guard for the above animations ────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .shape-float-a,
+  .shape-float-b,
+  .shape-float-x,
+  [class*="animate-float"],
+  [class*="animate-hero-card"],
+  .hero-glow-orb,
+  .animate-infinity {
+    animation: none !important;
+  }
+}

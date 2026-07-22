@@ -5,6 +5,8 @@ export type LinkItem = {
   href: string;
 };
 
+export type FormFieldInputType = 'text' | 'email' | 'password' | 'tel' | 'number' | 'search' | 'url' | 'date';
+
 export type MegaSection = {
   heading: string;
   links: LinkItem[];
@@ -106,7 +108,7 @@ export type PageSection =
   | { type: 'our-vision'; heading: string; paragraph: string; primaryCta?: { label: string; href: string }; secondaryCta?: { label: string; href: string } }
   | { type: 'fun-facts'; heading: string; description: string; stats: FunFactItem[] }
   | { type: 'our-mission'; heading: string; paragraph: string; cta?: { label: string; href: string } }
-  | { type: 'request-demo'; subtitle?: string; heading: string; paragraph: string; benefits?: string[]; fields: { label: string; name: string; type?: string; placeholder: string }[]; submitLabel: string }
+  | { type: 'request-demo'; subtitle?: string; heading: string; paragraph: string; benefits?: string[]; fields: { label: string; name: string; type?: FormFieldInputType | 'textarea'; placeholder: string }[]; submitLabel: string }
   | { type: 'split'; image: ImageMetadata; imageAlt: string; title: string; content: string[]; reverse?: boolean; dark?: boolean; bullets?: string[]; stats?: { label: string; value: string }[] }
   | { type: 'feature-split'; eyebrow: string; heading: string; subheading: string; description: string; bullets: string[]; image: ImageMetadata; imageAlt: string; reverse?: boolean; cta?: LinkItem; pt?: number; pb?: number }
   | { type: 'feature-grid'; intro: SectionIntro; items: CardItem[]; columns?: 2 | 3; layout?: 'default' | 'home-one' | 'home-two'; viewAllHref?: string }
@@ -122,9 +124,9 @@ export type PageSection =
   | { type: 'service-detail'; activeTitle: string; heading: string; intro: string; items: { title: string; description: string }[]; image: ImageMetadata; imageAlt: string; caption: string }
   | { type: 'team'; intro: SectionIntro; items: CardItem[] }
   | { type: 'blog'; intro: SectionIntro; featured?: CardItem; items: CardItem[] }
-  | { type: 'contact'; intro?: SectionIntro; image?: ImageMetadata; imageAlt?: string; items: ContactItem[]; formTitle?: string; formDescription?: string; fields: { label: string; name: string; type?: string; placeholder: string }[]; submitLabel: string }
+  | { type: 'contact'; intro?: SectionIntro; image?: ImageMetadata; imageAlt?: string; items: ContactItem[]; formTitle?: string; formDescription?: string; fields: { label: string; name: string; type?: FormFieldInputType | 'textarea'; placeholder: string }[]; submitLabel: string }
   | { type: 'legal'; intro: SectionIntro; blocks: { title: string; paragraphs: string[] }[] }
-  | { type: 'auth'; variant?: 'card'; intro: SectionIntro; fields: { label: string; name: string; type?: string; placeholder: string; half?: boolean }[]; submitLabel: string; helperLinks?: LinkItem[]; helperPrefix?: string; forgotPasswordHref?: string; termsText?: string; sideTitle?: string; sideDescription?: string; sideImage?: ImageMetadata }
+  | { type: 'auth'; variant?: 'card'; intro: SectionIntro; fields: { label: string; name: string; type?: FormFieldInputType; placeholder: string; half?: boolean }[]; submitLabel: string; helperLinks?: LinkItem[]; helperPrefix?: string; forgotPasswordHref?: string; termsText?: string; sideTitle?: string; sideDescription?: string; sideImage?: ImageMetadata }
   | { type: 'utility'; intro: SectionIntro; items?: CardItem[] }
   | { type: 'cta'; title: string; description: string; primaryCta: LinkItem; secondaryCta?: LinkItem }
   | { type: 'style-guide' }

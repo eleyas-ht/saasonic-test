@@ -36,10 +36,10 @@ const listIcon = getImg('list-icon.svg');
     <!-- Two-column content + image grid (matches .feature-archive-grid-layout-one / -two) -->
     <div
       class:list={[
-        'grid items-center gap-10 min-[992px]:gap-x-[60px] min-[992px]:gap-y-[40px]',
+        'grid items-center gap-10 tablet:gap-x-[60px] tablet:gap-y-[40px]',
         reverse
-          ? 'min-[992px]:grid-cols-[1fr_1.1fr] min-[992px]:[&>*:first-child]:order-2'
-          : 'min-[992px]:grid-cols-[1.1fr_1fr]',
+          ? 'tablet:grid-cols-[1fr_1.1fr] tablet:[&>*:first-child]:order-2'
+          : 'tablet:grid-cols-[1.1fr_1fr]',
       ]}
     >
 

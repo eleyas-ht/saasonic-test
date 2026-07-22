@@ -1,12 +1,12 @@
 ---
 import { Image } from 'astro:assets';
 import SectionIntro from '../common/SectionIntro.astro';
-import type { LinkItem, SectionIntro as IntroData } from '../../lib/types';
+import type { FormFieldInputType, LinkItem, SectionIntro as IntroData } from '../../lib/types';
 
 interface Props {
   variant?: 'card';
   intro: IntroData;
-  fields: { label: string; name: string; type?: string; placeholder: string; half?: boolean }[];
+  fields: { label: string; name: string; type?: FormFieldInputType; placeholder: string; half?: boolean }[];
   submitLabel: string;
   helperLinks?: LinkItem[];
   helperPrefix?: string;
@@ -39,10 +39,10 @@ const { variant, intro, fields, submitLabel, helperLinks, helperPrefix, forgotPa
           </h2>
         )}
 
-        <form class="grid grid-cols-2 gap-x-5 gap-y-7 max-[479px]:grid-cols-1">
+        <form class="grid grid-cols-2 gap-x-5 gap-y-7 max-xs:grid-cols-1">
 
           {fields.map((field) => (
-            <div class:list={[field.half ? 'col-span-1' : 'col-span-2 max-[479px]:col-span-1']}>
+            <div class:list={[field.half ? 'col-span-1' : 'col-span-2 max-xs:col-span-1']}>
               <label
                 for={field.name}
                 class="mb-2 block text-[15px] font-medium leading-[1.62] text-white"
@@ -65,7 +65,7 @@ const { variant, intro, fields, submitLabel, helperLinks, helperPrefix, forgotPa
           ))}
 
           {termsText && (
-            <div class="col-span-2 max-[479px]:col-span-1 flex items-center gap-3">
+            <div class="col-span-2 max-xs:col-span-1 flex items-center gap-3">
               <input
                 id="terms"
                 name="terms"
@@ -84,7 +84,7 @@ const { variant, intro, fields, submitLabel, helperLinks, helperPrefix, forgotPa
           )}
 
           {forgotPasswordHref && (
-            <div class="col-span-2 max-[479px]:col-span-1 -mt-2">
+            <div class="col-span-2 max-xs:col-span-1 -mt-2">
               <a
                 href={forgotPasswordHref}
                 class="text-[15px] font-bold text-white underline underline-offset-2
@@ -97,7 +97,7 @@ const { variant, intro, fields, submitLabel, helperLinks, helperPrefix, forgotPa
 
           <button
             type="submit"
-            class="col-span-2 max-[479px]:col-span-1
+            class="col-span-2 max-xs:col-span-1
                    flex w-full items-center justify-center
                    rounded-full border border-primary bg-primary
                    py-[17px] text-[15px] font-semibold text-white

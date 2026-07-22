@@ -4,7 +4,7 @@ import type { PricingPlan } from '../lib/types';
 
 export const homeTwoData = {
   hero: {
-    headingHtml: 'Make life easy with our <span class="inline-block rounded-2xl bg-success px-3 text-white max-[767px]:rounded-[10px] max-[767px]:px-[5px]">SaaS</span> product',
+    headingHtml: 'Make life easy with our <span class="inline-block rounded-2xl bg-success px-3 text-white max-md:rounded-[10px] max-md:px-[5px]">SaaS</span> product',
     description:
       "Our cutting-edge software as a service (SaaS) solution is designed to empower organizations of all sizes and industries to thrive in today's fast-paced digital landscape.",
     primaryCta: { label: 'Book a demo', href: '/request-a-demo' },
@@ -106,7 +106,7 @@ export const homeTwoData = {
 
   video: {
     image:       image('video-popup-grid-image.jpg'),
-    videoId:     'wrFmJckptN8',
+    videoId:     'gW22hVe5_fI',
     heading:     'How it works to help your business',
     description: 'Unlock the secrets to business success! Click the button to watch our exclusive video and uncover the seamless process that can elevate your business to new heights.',
     cta:         { label: 'Book a demo', href: '/request-a-demo' }

@@ -1,13 +1,13 @@
 ---
 import { Image } from 'astro:assets';
-import type { ContactItem, SectionIntro as IntroData } from '../../lib/types';
+import type { ContactItem, FormFieldInputType, SectionIntro as IntroData } from '../../lib/types';
 
 interface Props {
   intro?: IntroData;
   items: ContactItem[];
   formTitle?: string;
   formDescription?: string;
-  fields: { label: string; name: string; type?: string; placeholder: string }[];
+  fields: { label: string; name: string; type?: FormFieldInputType | 'textarea'; placeholder: string }[];
   submitLabel: string;
   image?: import('astro').ImageMetadata;
   imageAlt?: string;
@@ -24,9 +24,9 @@ const { items, fields, submitLabel } = Astro.props;
       data-reveal
       class="mx-auto w-full max-w-[780px] rounded-[20px] bg-secondary p-8 md:p-10 opacity-0 scale-[0.8] transition duration-700"
     >
-      <form class="grid grid-cols-2 gap-5">
+      <form class="contact-form grid grid-cols-2 gap-5 max-xs:grid-cols-1">
         {fields.map((field) => (
-          <div class:list={['flex flex-col gap-2', field.type === 'textarea' ? 'col-span-2' : '']}>
+          <div class:list={['flex flex-col gap-2', field.type === 'textarea' ? 'col-span-2 max-xs:col-span-1' : '']}>
             <label for={field.name} class="text-sm font-medium text-white">
               {field.label}
             </label>
@@ -51,7 +51,7 @@ const { items, fields, submitLabel } = Astro.props;
         ))}
 
         <!-- Submit — right-aligned -->
-        <div class="col-span-2 flex justify-end pt-2">
+        <div class="col-span-2 max-xs:col-span-1 flex justify-end pt-2">
           <button
             type="submit"
             class="h-[48px] rounded-full bg-primary px-10 text-base font-medium text-white transition-shadow duration-300 hover:shadow-[0_8px_28px_rgba(255,118,89,0.45)]"

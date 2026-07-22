@@ -1,3 +1,4 @@
+import { PUBLIC_SITE_URL } from 'astro:env/client';
 import { image } from '../lib/images';
 import type {
   CardItem,
@@ -17,7 +18,7 @@ import type {
 export const siteMeta = {
   name: 'Saasonic',
   description: 'Saasonic — a modern SaaS marketing theme built with Astro and Tailwind CSS.',
-  siteUrl: import.meta.env.PUBLIC_SITE_URL ?? 'https://your-domain.com',
+  siteUrl: PUBLIC_SITE_URL,
   logoUrl: '/favicon.png',
   twitterHandle: '@saasonic'
 };

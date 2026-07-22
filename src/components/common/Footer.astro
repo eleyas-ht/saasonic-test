@@ -48,14 +48,14 @@ const arrowWhite   = image('arrow-right.svg');
 
 {variant === 'with-cta' ? (
 
-  <!--
+  /*
     footer-with-cta  (home-two variant)
     Structure:
       1. footer-cta-wrapper    — CTA bar:  heading (left) + two buttons (right)
       2. footer-with-cta-main  — 5-column grid: logo/socials | Services | About | Utilities | Newsletter
       3. footer-copyright-block — dark bar at bottom
     Background: white throughout; copyright bar is bg-secondary
-  -->
+  */
   <footer class="bg-white">
 
     <!-- ── 1. CTA bar ────────────────────────────────── -->
@@ -66,8 +66,8 @@ const arrowWhite   = image('arrow-right.svg');
       ≤767px: py-[30px]
     -->
     <div class="border-b border-[#e5e7eb] py-[60px]
-                max-[991px]:py-[40px]
-                max-[767px]:py-[30px]">
+                max-tablet:py-[40px]
+                max-md:py-[30px]">
       <div class="container-main">
         <!--
           footer-cta-flex
@@ -75,7 +75,7 @@ const arrowWhite   = image('arrow-right.svg');
           ≤767px: flex-col, items-start, gap-[30px]
         -->
         <div class="flex items-center justify-between gap-[60px]
-                    max-[767px]:flex-col max-[767px]:items-start max-[767px]:gap-[30px]">
+                    max-md:flex-col max-md:items-start max-md:gap-[30px]">
 
           <!--
             footer-cta-heading-wrapper
@@ -92,10 +92,10 @@ const arrowWhite   = image('arrow-right.svg');
               ≤767px: 26px
             -->
             <h2 class="text-[42px] font-bold leading-[1.3] tracking-[-0.42px] text-secondary
-                       max-[1279px]:text-[36px]
-                       max-[991px]:text-[32px]
-                       max-[767px]:text-[26px]
-                       max-[479px]:text-[22px]">
+                       max-xl:text-[36px]
+                       max-tablet:text-[32px]
+                       max-md:text-[26px]
+                       max-xs:text-[22px]">
               Ready to experience the future of business technology?
             </h2>
           </div>
@@ -105,7 +105,7 @@ const arrowWhite   = image('arrow-right.svg');
             Default: flex, shrink-0, gap-4
             ≤479px: flex-col, items-start
           -->
-          <div class="flex shrink-0 gap-4 max-[479px]:flex-col max-[479px]:items-start">
+          <div class="flex shrink-0 gap-4 max-xs:flex-col max-xs:items-start">
 
             <!-- outline-button: Book a demo -->
             <a
@@ -114,7 +114,7 @@ const arrowWhite   = image('arrow-right.svg');
                      gap-2 overflow-hidden rounded-full border border-primary px-6
                      text-[18px] font-medium text-primary no-underline
                      transition-colors duration-300 hover:bg-primary/5
-                     max-[767px]:h-12 max-[767px]:min-w-[160px] max-[767px]:text-base"
+                     max-md:h-12 max-md:min-w-[160px] max-md:text-base"
             >
               <span class="translate-x-3 transition-transform duration-300 group-hover:translate-x-0">
                 Book a demo
@@ -135,7 +135,7 @@ const arrowWhite   = image('arrow-right.svg');
                      gap-2 overflow-hidden rounded-full bg-primary px-6
                      text-[18px] font-medium text-white no-underline
                      transition-shadow duration-300 hover:shadow-[0_4px_16px_rgba(255,118,89,0.6)]
-                     max-[767px]:h-12 max-[767px]:min-w-[160px] max-[767px]:text-base"
+                     max-md:h-12 max-md:min-w-[160px] max-md:text-base"
             >
               <span class="translate-x-3 transition-transform duration-300 group-hover:translate-x-0">
                 Get started
@@ -161,7 +161,7 @@ const arrowWhite   = image('arrow-right.svg');
       ≤991px: py-[40px]
       ≤767px: py-[30px]
     -->
-    <div class="py-[60px] max-[991px]:py-[40px] max-[767px]:py-[30px]">
+    <div class="py-[60px] max-tablet:py-[40px] max-md:py-[30px]">
       <div class="container-main">
 
         <!--
@@ -172,9 +172,9 @@ const arrowWhite   = image('arrow-right.svg');
           ≤767px:            1-col
         -->
         <div class="grid grid-cols-[1fr_0.8fr_0.8fr_0.8fr_1.6fr] items-start gap-[60px]
-                    max-[1279px]:gap-[40px]
-                    max-[991px]:grid-cols-[repeat(2,1fr)] max-[991px]:gap-10
-                    max-[767px]:grid-cols-1 max-[767px]:gap-8">
+                    max-xl:gap-[40px]
+                    max-tablet:grid-cols-[repeat(2,1fr)] max-tablet:gap-10
+                    max-md:grid-cols-1 max-md:gap-8">
 
           <!-- ① Brand wrapper: logo + social icons -->
           <!--
@@ -196,12 +196,12 @@ const arrowWhite   = image('arrow-right.svg');
                 const whiteFile = whiteIconMap[social.icon];
                 const whiteIcon = whiteFile ? image(whiteFile) : null;
                 return (
-                  <!--
+                  /*
                     footer-with-cta-social-link
                     36×36 circle, border 1px solid #9da4ae
                     Hover: bg-secondary, border-secondary
                     Dark icon fades out; white icon fades in
-                  -->
+                  */
                   <a
                     href={social.href}
                     target="_blank"
@@ -299,7 +299,7 @@ const arrowWhite   = image('arrow-right.svg');
           </div>
 
           <!-- ⑤ Newsletter column -->
-          <div class="flex flex-col gap-6 max-[991px]:col-span-2 max-[767px]:col-span-1">
+          <div class="flex flex-col gap-6 max-tablet:col-span-2 max-md:col-span-1">
             <p class="text-[20px] font-medium leading-[1.4] tracking-[-0.2px] text-secondary">
               Subscribe to our newsletter to stay updated
             </p>
@@ -420,12 +420,12 @@ const arrowWhite   = image('arrow-right.svg');
             const primaryFile = primaryIconMap[social.icon];
             const primaryIcon = primaryFile ? image(primaryFile) : null;
             return (
-              <!--
+              /*
                 .footer-social-link
                 40×40 circle, border 1px solid #020315
                 Hover: border + bg → #ffe9dc (--color--background-02)
                 Dual-image swap on hover
-              -->
+              */
               <a
                 href={social.href}
                 target="_blank"
@@ -473,7 +473,7 @@ const arrowWhite   = image('arrow-right.svg');
         ≤479px  (max-sm): flex-col, justify-start
       -->
       <div class="grid grid-cols-1 gap-8
-                  min-[540px]:grid-cols-3 min-[540px]:gap-6
+                  compact:grid-cols-3 compact:gap-6
                   lg:grid-cols-[1.5fr_1fr_1fr_1fr] lg:items-start lg:gap-[48px]
                   xl:gap-[64px]">
 
@@ -484,7 +484,7 @@ const arrowWhite   = image('arrow-right.svg');
           ≤767px  (max-md): w-full max-w-none
           ≤479px  (max-sm): max-w-[260px]
         -->
-        <div class="min-[540px]:col-span-3 lg:col-span-1 border-b border-[#e5e7eb] pb-[40px] lg:border-b-0 lg:pb-0">
+        <div class="compact:col-span-3 lg:col-span-1 border-b border-[#e5e7eb] pb-[40px] lg:border-b-0 lg:pb-0">
 
           <!--
             .footer-heading
@@ -496,7 +496,7 @@ const arrowWhite   = image('arrow-right.svg');
             Subscribe to our newsletter to stay updated
           </p>
 
-          <form class="flex flex-col gap-4 min-[540px]:max-w-[400px] lg:max-w-full" novalidate>
+          <form class="flex flex-col gap-4 compact:max-w-[400px] lg:max-w-full" novalidate>
             <!-- Modern pill input row -->
             <div class="flex items-center gap-0 rounded-full border border-[#e0e2e8] bg-surface-alt pr-1.5 transition-colors focus-within:border-[#e05e3f]">
               <label class="sr-only" for="footer-email">Email address</label>
